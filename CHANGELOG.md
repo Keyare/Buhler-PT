@@ -13,4 +13,6 @@
 
 - Streamlined the open research objective to describe the unknown interaction and its target properties without prescribing a physical framework to readers.
 
+- Moved the illustrative orientational partition derivation, exact numerical checks, plot, data and assumption-specific test protocol to `supplements/rotor/`. The effective model, cubic force law, independent gap calibration, quantum derivation, and core numerical results are retained. The supplementary calculation is not a proposed physical carrier.
+
 Earlier 3.51 repository revisions introduced the complete technical hypothesis, the exact rotor and quantum checks, the experimental validation manual, and the independent bibliography.

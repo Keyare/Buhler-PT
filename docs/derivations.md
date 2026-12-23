@@ -74,7 +74,7 @@ The constant term and the term proportional to $v$ are exact differentials aroun
 
 $$\mathcal F=-\frac{G\beta\tanh\delta}{2}\oint u\,dv+O(A_0^9)$$
 
-for fixed finite tags and fixed gate parameters as $A_0\to0$. For the microscopic fifth-order corrected $w$, a new term can enter at $A_0^7$; do not claim the same truncation error for that realization.
+for fixed finite tags and fixed gate parameters as $A_0\to0$.
 
 To evaluate $\oint u\,dv$ without numerical quadrature, translate positions to $z_1=0,z_2=s$ and set $q=e^{-s/\ell}$. Expand $u=\sum_{i+j=2}U_{ij}a^ic^j$ and $v=\sum_{k+l=3}V_{kl}a^kc^l$ from the polynomials above.
 
@@ -124,31 +124,9 @@ If the two cells obey the same linear field-to-charge relation and $r=|q_2/q_1|$
 
 For $t_1=t_0+a\cos(\omega t+\phi_1)$ and $t_2=t_0+a\cos(\omega t+\phi_2)$, replace $\omega t$ by $-\omega t-(\phi_1+\phi_2)$. Cosine is even; the tags exchange. The quasistatic force of a matched two-site geometry is antisymmetric under exchange. Integration over a full period with this measure-preserving reflection gives zero. This is not a finite-rate result.
 
-## 6. Classical orientational partition: cubic and fifth-order coefficients
+## 6. Separate illustrative partition derivation
 
-For uniformly distributed unit vector $n$ in three dimensions, its squared components have the Dirichlet distribution with three parameters $1/2$. This follows, for example, from normalizing three independent zero-mean equal-variance Gaussian components. Diagonalize $H$ with eigenvalues $h_i$ and use the multinomial expansion of $q=n^\mathsf THn=\sum_i h_i n_i^2$. The exact normalized moments obey
-
-$$\sum_{k\ge0}\frac{(3/2)_k}{k!}\langle q^k\rangle t^k=\prod_i(1-h_it)^{-1/2}=(1-ut^2-vt^3)^{-1/2}.$$
-
-Here $(a)_k$ is the rising factorial; this generating series is valid in a neighborhood of zero. Expanding or differentiating the right side gives
-
-$$\langle q\rangle=0,\quad \mu_2=4u/15,\quad \mu_3=8v/35,\quad \mu_5=64uv/231.$$
-
-The canonical partition functions are $Z_\pm=\langle e^{\pm\lambda q}\rangle$. If $\kappa_k$ are the cumulants of $q$, then $\ln Z_\pm=\sum_k(\pm\lambda)^k\kappa_k/k!$. Only odd terms survive their difference. Since $\kappa_3=\mu_3$ and $\kappa_5=\mu_5-10\mu_3\mu_2$,
-
-$$w=\lambda^3\mu_3/3+\lambda^5(\mu_5-10\mu_3\mu_2)/60+O(\lambda^7).$$
-
-Substitution gives $w=(8\lambda^3/105)v[1-(4/55)\lambda^2u+\cdots]$. The leading coefficient and the next term are linked. The exact partition ratio is computed in code without relying on this truncated expansion: if $c_n$ is the coefficient of $t^n$ on the generating-function right side, then
-
-$$c_0=1,\ c_1=0,\quad nc_n=u(n-1)c_{n-2}+v(n-3/2)c_{n-3},$$
-
-with absent negative-index terms zero. Compute $Z_\pm=\sum_n c_n(\pm\lambda)^n/(3/2)_n$ and compare series orders. The full partition functions can alternatively be checked with independent angular quadrature.
-
-For a planar spectrum $(-h,0,h)$ a rotation exchanging opposite eigendirections sends $q\to-q$, preserving the measure; $Z_+=Z_-$ exactly. For weak alignment,
-
-$$\langle n_in_j-\delta_{ij}/3\rangle_s=s\lambda\langle n_in_j n_kn_l\rangle_0 H_{kl}+O(\lambda^2\|H\|^2)=s(2\lambda/15)H_{ij}+\cdots.$$
-
-The isotropic fourth moment is $(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})/15$. Thus $C=2\lambda/15$ gives $G_0=225C^3/7$. Taking the weak-field log derivative of $|w/v|$ at fixed small nonzero $v$ gives the independently constrained slope in the paper. At a given nonzero $v$, one must choose real spectra inside $27v^2\le4u^3$; a joint weak-limit extrapolation is necessary.
+The derivation, exact partition series and higher-order expansion are retained in the [separate mathematical supplement](../supplements/rotor/README.md). This example is not a constitutive assumption of the main PT3.51 model.
 
 ## 7. Quantum counterpart and testable selection rules
 

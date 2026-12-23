@@ -6,7 +6,7 @@ Version 3.51 · 22 December 2026 · Extended technical manuscript (not peer revi
 
 ## 1. Purpose and scope
 
-Consider a solid dielectric with a spatially prepared electrical state. Is it possible for that state to control the momentum exchange between the body and a separately maintained nonequilibrium environment? PT3.51 formulates one specific, falsifiable answer. It is an effective statistical-force hypothesis supplemented by two candidate microscopic constructions. Neither a new elementary field nor a particular material implementation has been identified.
+Consider a solid dielectric with a spatially prepared electrical state. Is it possible for that state to control the momentum exchange between the body and a separately maintained nonequilibrium environment? PT3.51 formulates one specific, falsifiable answer. It is an effective statistical-force hypothesis with a restricted quantum construction. Neither a new elementary field nor a particular material implementation has been identified.
 
 The proposal treats the electrical preparation as a **control of interaction**, not necessarily a source of all the mechanical energy. At thermal equilibrium, or when the relevant drive vanishes, the idealized stationary signed force calculated here is zero. For a moving body doing sustained work, an actual energy supply and opposite momentum transfer are necessary. Ordinary electromagnetic forces, thermal effects, forces on supports, and internal stress must be accounted for separately.
 
@@ -104,7 +104,7 @@ For two layers, $R^2=a_1^2+a_2^2+2a_1a_2\cos[2(\psi_2-\psi_1)]$. This makes rela
 
 ## 5. Driven two-state kinetics and the force law
 
-Let state $s=+,-$ have conditional partition function $Z_s$ and free energy $U_s=-\Theta\ln Z_s$. Define $w=\ln(Z_+/Z_-)=(U_--U_+)/\Theta$. The leading phenomenological model uses $w=Gv$. Sections 8 and 9 give alternatives that derive or modify this assumption.
+Let state $s=+,-$ have conditional partition function $Z_s$ and free energy $U_s=-\Theta\ln Z_s$. Define $w=\ln(Z_+/Z_-)=(U_--U_+)/\Theta$. The leading phenomenological model uses $w=Gv$. Section 9 gives a restricted quantum construction; the leading effective coefficient $G$ is not fixed by the main theory.
 
 For channels $a=\pm1$ choose
 
@@ -193,7 +193,7 @@ All fields sum to zero and their squares sum to 24; all sheet sets sum to 6 and 
 
 ![Matched synthetic field profiles](../figures/profiles.svg)
 
-The full cubic response separates A and B even though the two-face approximation gives zero for all three at zero bias. The classical microscopic full partition response, with $\lambda=(105/8)^{1/3}$ chosen only to match the leading $G=1$, gives approximately $\pm1.94745\times10^{-5}$ for A/B; C remains zero. The correction changes amplitude without changing the mirror rule.
+The full cubic response separates A and B even though the two-face approximation gives zero for all three at zero bias.
 
 ![Full conditional force curves versus applied bias](../figures/bias.svg)
 
@@ -231,33 +231,13 @@ An even-in-field local response to $E_i=E_{i,0}+E_{i,\omega}\cos(\omega t+\phi_i
 
 Beyond the stationary limit integrate $\dot p=\sum_a[k_a^+(1-p)-k_a^-p]$ at each position using measured rates, drive phase and preparation. A moving source at velocity $U$ can require a convective/advection term for local population evolution; the quasistatic limit requires $|U|\tau_p/\ell\ll1$ along with fast intrasection equilibration. Finite-rate momentum, transport, and dissipation must be separately modeled rather than assuming the static formula predicts performance at speed.
 
-## 8. Classical microscopic completion candidate
+## 8. Supplementary mathematical derivation
 
-Postulate two sectors $s=\pm1$ with a rapidly equilibrating continuous orientation $\mathbf n$ (unit vector) and coupling energy
+A separate [mathematical supplement](../supplements/rotor/README.md) preserves an illustrative partition calculation for the cubic invariant and its higher-order correction. Its assumptions and coefficients are not postulates of PT3.51; the effective gap remains $w=Gv$ in the leading model, with $G$ to be independently established.
 
-$$U_s(\mathbf n,H)=-s\Theta\lambda\,\mathbf n^\mathsf TH\mathbf n.$$
+## 9. Quantum rank-two construction
 
-This is a candidate microscopic interaction—not a result of electromagnetic material theory. Set $Z_s=\langle e^{s\lambda\mathbf n^\mathsf TH\mathbf n}\rangle_{\mathbf n\in S^2}$ and $w=\ln(Z_+/Z_-)$. Use the isotropic orientation measure. Direct angular expansion gives
-
-$$\boxed{w=\frac{8\lambda^3}{105}v\left[1-\frac4{55}\lambda^2u+O((|\lambda|\|H\|)^4)\right].}$$
-
-Thus the cubic gap $Gv$ is no longer independently assumed inside this particular rotor construction; $G_0=8\lambda^3/105$. The fifth-order term is a definite correction linked to the same coupling, not a freely fitted coefficient. The factorized asymptotic notation applies in the weak field for nonzero $v$ and extends continuously by polynomial symmetry. For $v=0$ a planar traceless spectrum $(-h,0,h)$ gives exactly $w=0$ at matched signs for all finite couplings. Rotating $H$ while keeping its eigenvalues fixed preserves $w$.
-
-![Classical microscopic correction improves the weak-field approximation](../figures/rotor.svg)
-
-For illustrative eigenvalues $(-0.8,-0.4,1.2)$ and $\lambda=0.4$, the cubic approximation's relative error is 1.30449%; fifth order gives 0.01578% compared with the converged partition series. This is a numerical demonstration of internal mathematical accuracy, not of physical coupling.
-
-A particularly useful **independent spectroscopy test** follows:
-
-$$-\left.\partial_u\ln|w/v|\right|_{\text{weak},\,v\ne0}=\frac4{55}\left(\frac{105|G_0|}{8}\right)^{2/3}.$$
-
-Measure $G_0=\lim_{H\to0}w/v$ without a force measurement and then compare the slope at independently varied $u$ and $v$. The relation requires opposite matched couplings, an isotropic rotor, and controlled temperature. It does not hold for an arbitrary two-state medium. Failure rejects the rotor realization within the tested regime, not every model of nonequilibrium forces. A tensor alignment measurement provides a further cross-check: $\langle nn^\mathsf T-I/3\rangle_s\simeq s C H$, $C=2\lambda/15$, so $G_0=225C^3/7$.
-
-The actual centers, microscopic coupling to the material, and physical rate channels remain unknown. The full $w$ may replace $Gv$ directly in the force calculation while maintaining the gate hypothesis; that substitution does not identify the external field.
-
-## 9. Alternative quantum rank-two completion candidate
-
-Suppose the external sectors are instead identical spin-$j$ manifolds with dimensionless generators $J_k$ and coupling $K_j=H_{kl}\{J_k,J_l\}/2$. The restricted Hamiltonian is $U_s=-s\Theta\lambda K_j$; the conditional partition is $Z_s=\operatorname{Tr}e^{s\lambda K_j}/(2j+1)$. No other splitting or anisotropy is included, and conditional thermal mixing is assumed.
+Suppose the external sectors are identical spin-$j$ manifolds with dimensionless generators $J_k$ and coupling $K_j=H_{kl}\{J_k,J_l\}/2$. The restricted Hamiltonian is $U_s=-s\Theta\lambda K_j$; the conditional partition is $Z_s=\operatorname{Tr}e^{s\lambda K_j}/(2j+1)$. No other splitting or anisotropy is included, and conditional thermal mixing is assumed.
 
 Let $Q=j(j+1)$. Normalized trace moments are
 
@@ -285,7 +265,7 @@ $$w=(\lambda_+^2-\lambda_-^2)\langle K^2\rangle/2+(\lambda_+^3+\lambda_-^3)\lang
 
 At spin 3/2 unequal strengths give a function of $u$ alone, still giving zero closed quasistatic force for the $u$-only gate. For general spin, the odd contrast $[w(H)-w(-H)]/2$ suppresses the even contribution; it must be performed by genuinely reversing the calibrated tensor, not merely flipping voltage. Atomic tensor polarizabilities are independent examples of measurable rank-two responses [8]; they are not identified with this model's centers or force.
 
-In addition to identifying a real material or medium with opposite-coupled sectors, this quantum realization needs independently observed inter-sector rates, conditional equilibration, the same signed population contrast, and an external reaction. It is an alternative to the classical rotor realization, not a mandatory extra mechanism added to it.
+In addition to identifying a real material or medium with opposite-coupled sectors, this quantum realization needs independently observed inter-sector rates, conditional equilibration, the same signed population contrast, and an external reaction. It is a restricted construction, not a mandatory mechanism or an identification of the physical carrier.
 
 ## 10. Absolute magnitude and physical closure
 
@@ -345,7 +325,7 @@ Ordinary nonreciprocal electromagnetic media at different temperatures can excha
 
 ## 12. Discussion and conclusion: conditions for validation
 
-The theory supplies a precise set of conditional predictions: loop-area dependence, equilibrium and mirror nulls, electrical state sensitivity beyond endpoint fields, relative-axis and overlap dependence, linked cubic/fifth-order response, and quantum selection rules. It allows a single carrier with multiple internal states or nonlocal responses; multiple distinct fields are not a requirement.
+The theory supplies a precise set of conditional predictions: loop-area dependence, equilibrium and mirror nulls, electrical state sensitivity beyond endpoint fields, relative-axis and overlap dependence, and conditional quantum selection rules. It allows a single carrier with multiple internal states or nonlocal responses; multiple distinct fields are not a requirement.
 
 The proposed interaction is not established solely by mathematical consistency, by a force fit, or by analogy with independently studied driven media. A successful physical realization must pass the staged [validation manual](validation.md), including carrier identification, spectroscopy and population kinetics, independent electrical-state and SI calibration, blinded force comparisons, conventional control modeling, and complete energy/momentum closure. A failure of a specific microscopic branch can narrow the theory without validating another.
 

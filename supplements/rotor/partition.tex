@@ -1,0 +1,67 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\logistic}{\operatorname{logistic}}
+\title{Mathematical supplement to PT3.51\\[0.35em]\large Illustrative orientational partition}
+\author{Brad Hammerstron\\Independent researcher}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This separate mathematical supplement preserves an illustrative orientational partition calculation of a cubic invariant and its linked fifth-order correction. No element of this calculation is asserted to identify a physical carrier or prescribe the microscopic mechanism of PT3.51.
+\end{abstract}
+Let \(H\) be a real symmetric traceless tensor, \(u=\tr(H^2)/2\), \(v=\tr(H^3)/3\) and \(w=\ln(Z_+/Z_-)\). The following mathematical example adds assumptions not made in the leading effective force law.
+\section{Orientational partition}
+Take two opposite orientational sectors \(s=\pm1\) with unit vector \(\bm n\) and conditional energy \(-s\Theta\lambda\,\bm n^{\mathsf T}H\bm n\). Let \(Q=\bm n^{\mathsf T}H\bm n\), \(Z_s=\langle e^{s\lambda Q}\rangle\) under isotropic orientation measure. Since squared components of a uniformly distributed unit vector have Dirichlet parameters \(1/2\),
+\begin{equation}
+\sum_{k\geq0}\frac{(3/2)_k}{k!}\langle Q^k\rangle t^k
+=\det(I-tH)^{-1/2}=(1-ut^2-vt^3)^{-1/2}.
+\end{equation}
+It follows that \(\mu_2=4u/15,\mu_3=8v/35,\mu_5=64uv/231\). The odd cumulants give
+\begin{align}
+w&=\frac{\lambda^3\mu_3}{3}
++\frac{\lambda^5}{60}(\mu_5-10\mu_2\mu_3)+O(\lambda^7),\\
+\boxed{w&=\frac{8\lambda^3}{105}v
+\left[1-\frac{4\lambda^2u}{55}
++O((|\lambda|\|H\|)^4)\right].}
+\label{eq:rotor}
+\end{align}
+This expansion for fixed tensor identifies \(G_0=8\lambda^3/105\) in the hypothetical rotor and fixes the fifth-order correction without an additional coefficient. A planar spectrum \((-h,0,h)\) has exact matched-sector null \(w=0\). A conditional parameter-consistency identity is
+\begin{equation}
+-\partial_u\ln|w/v|\ \longrightarrow\
+\frac4{55}\left(\frac{105|G_0|}{8}\right)^{2/3}
+\quad\text{in the weak-field limit.}
+\label{eq:slope}
+\end{equation}
+The weak-limit extrapolation uses realizable spectra and a small nonzero \(v\); the slope is fixed by the same mathematical coefficient independently of the force integral. Weak alignment gives \(C=2\lambda/15\) and \(G_0=225C^3/7\). Neither the orientable centers nor their material coupling is identified by the derivation.
+
+\section{Numerical checks}
+For the matched synthetic profiles in PT3.51, setting \(\lambda=(105/8)^{1/3}\) makes the leading coefficient \(G_0=1\). Substitution of the full partition gap into the spatial force integral gives A and B approximately \(\pm1.94745\times10^{-5}\) and C zero. The separate leading cubic model gives approximately \(\pm2.01432\times10^{-5}\) for A and B. These are dimensionless numerical results, not force observations. The fifth-order term can change the weak-amplitude two-site expansion at order \(A_0^7\).
+For the illustrative eigenvalues \((-0.8,-0.4,1.2)\) and \(\lambda=0.4\), the third-order approximation to the rotor partition gap has relative error \(0.0130449\) (1.30449\%); adding the linked fifth-order correction reduces it to \(0.000157816\) (0.0157816\%). Figure~\ref{fig:rotor} shows the error over the declared coupling sweep. The full partition is the converged reference, not experimental data.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=.88\linewidth,height=5.5cm,grid=major,
+ xlabel={Coupling \(\lambda\)},ylabel={Relative approximation error},
+ legend style={at={(0.03,0.97)},anchor=north west,draw=none,font=\small}]
+\addplot[blue!70!black,thick,mark=*] coordinates {(0.05000000,0.0002036394) (0.1000000,0.0008145940) (0.2000000,0.003258956) (0.4000000,0.01304492) (0.8000000,0.05231477)}; \addlegendentry{Cubic}
+\addplot[red!75!black,dashed,thick,mark=square*] coordinates {(0.05000000,3.839713e-8) (0.1000000,6.149802e-7) (0.2000000,0.000009844479) (0.4000000,0.0001578158) (0.8000000,0.002543355)}; \addlegendentry{Fifth order}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{Error relative to the converged orientational partition series for fixed illustrative eigenvalues. The fifth-order correction is derived, not fitted.}
+\label{fig:rotor}
+\end{figure}
+
+\section{Reproduction}
+Run \texttt{python supplements/rotor/reproduce\_rotor.py} from the repository root. The supplementary Markdown document contains the complete moment derivation, exact coefficient recurrence, separate check protocol and data links. All calculations are synthetic and are neither empirical evidence for a field nor required assumptions of PT3.51.
+\end{document}

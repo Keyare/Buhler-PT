@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-A conditional statistical-force model is developed for a spatially prepared dielectric interacting with an independently driven environment. The starting point is Charles Buhler's publicly presented equations distinguishing applied and retained electrical contributions; the present construction is an independent extension, not a derivation or validation of those equations. A symmetric traceless material-response tensor supplies two invariants to a driven two-sector population. Under uniform-density, quasistatic, matched-boundary assumptions, the normalized source force equals a signed spatial loop integral. An isotropic orientational Hamiltonian with hypothetical oppositely coupled sectors yields a cubic invariant in the free-energy difference and a linked fifth-order correction; an alternative quantum rank-two realization supplies spin-dependent selection rules. Numerical examples establish mathematical mirror and equilibrium nulls and exhibit responses to internal charge order and relative material axes at matched electrical readings. The physical carrier remains unidentified; the ongoing search is guided by explicit field-selection requirements for its coupling, kinetics, dynamics, drive, reaction, and absolute force scale. No experimental force measurements are used or fitted. A falsification protocol and deterministic numerical reproduction package accompany the proposal.
+A conditional statistical-force model is developed for a spatially prepared dielectric interacting with an independently driven environment. The starting point is Charles Buhler's publicly presented equations distinguishing applied and retained electrical contributions; the present construction is an independent extension, not a derivation or validation of those equations. A symmetric traceless material-response tensor supplies two invariants to a driven two-sector population. Under uniform-density, quasistatic, matched-boundary assumptions, the normalized source force equals a signed spatial loop integral. The effective free-energy gap is proportional to the cubic invariant; a restricted quantum rank-two construction supplies spin-dependent selection rules. Numerical examples establish mathematical mirror and equilibrium nulls and exhibit responses to internal charge order and relative material axes at matched electrical readings. The physical carrier remains unidentified; the ongoing search is guided by explicit field-selection requirements for its coupling, kinetics, dynamics, drive, reaction, and absolute force scale. No experimental force measurements are used or fitted. A falsification protocol and deterministic numerical reproduction package accompany the proposal.
 \end{abstract}
 \noindent\textbf{Keywords:} nonequilibrium statistical forces; dielectric space charge; tensor invariants; geometric force; momentum conservation; falsifiable hypothesis.
 
@@ -120,32 +120,7 @@ Eq.~\eqref{eq:inv} gives the two-layer transverse cross term \(2a_1a_2\cos[2(\ps
 
 For identical sites with equal sinusoidal tag amplitudes and offsets, time reflection exchanges the tags; antisymmetry makes the quasistatic cycle-average force zero for any relative phase. An asymmetric or dynamically driven case requires the measured finite-rate master equation; in a moving medium the relevant transport must also be specified. Phase alone is not an energy or momentum source.
 
-\section{Hypothetical microscopic realizations}
-\subsection{Classical orientational sectors}
-Take two opposite orientational sectors \(s=\pm1\) with unit vector \(\bm n\) and conditional energy \(-s\Theta\lambda\,\bm n^{\mathsf T}H\bm n\). Let \(Q=\bm n^{\mathsf T}H\bm n\), \(Z_s=\langle e^{s\lambda Q}\rangle\) under isotropic orientation measure. Since squared components of a uniformly distributed unit vector have Dirichlet parameters \(1/2\),
-\begin{equation}
-\sum_{k\geq0}\frac{(3/2)_k}{k!}\langle Q^k\rangle t^k
-=\det(I-tH)^{-1/2}=(1-ut^2-vt^3)^{-1/2}.
-\end{equation}
-It follows that \(\mu_2=4u/15,\mu_3=8v/35,\mu_5=64uv/231\). The odd cumulants give
-\begin{align}
-w&=\frac{\lambda^3\mu_3}{3}
-+\frac{\lambda^5}{60}(\mu_5-10\mu_2\mu_3)+O(\lambda^7),\\
-\boxed{w&=\frac{8\lambda^3}{105}v
-\left[1-\frac{4\lambda^2u}{55}
-+O((|\lambda|\|H\|)^4)\right].}
-\label{eq:rotor}
-\end{align}
-This expansion for fixed tensor identifies \(G_0=8\lambda^3/105\) in the hypothetical rotor and fixes the fifth-order correction without an additional coefficient. A planar spectrum \((-h,0,h)\) has exact matched-sector null \(w=0\). An experimentally discriminating relation is
-\begin{equation}
--\partial_u\ln|w/v|\ \longrightarrow\
-\frac4{55}\left(\frac{105|G_0|}{8}\right)^{2/3}
-\quad\text{in the weak-field limit.}
-\label{eq:slope}
-\end{equation}
-The weak-limit extrapolation uses realizable spectra and a small nonzero \(v\); the coefficient can be predicted from population spectroscopy without a force fit. Weak alignment gives \(C=2\lambda/15\) and \(G_0=225C^3/7\). Neither the orientable centers nor their material coupling is identified by the derivation.
-
-\subsection{Alternative quantum rank-two sectors}
+\section{Quantum rank-two construction}
 Let \(K_j=H_{kl}\{J_k,J_l\}/2\) in a pure spin-\(j\) representation, with dimensionless spin operators and conditional \(Z_s=\tr e^{s\lambda K_j}/(2j+1)\). Rotational invariance and evaluating the spin traces on \(H=\operatorname{diag}(-a,-a,2a)\) give, for \(Q_j=j(j+1)\),
 \begin{align}
 \langle K_j^2\rangle&=Q_j(4Q_j-3)u/15,\\
@@ -157,7 +132,7 @@ G_j=\lambda^3 Q_j(4Q_j-3)(4Q_j-15)/210.
 The rank-two interaction vanishes for \(j=0,1/2\). With fixed sector convention and \(\lambda>0\), \(G_1=-\lambda^3/3\) and \(G_j>0\) for \(j\ge2\). Spin \(3/2\) has \(K_j^2=3u I\) and exact matched-sector \(w=0\) for this pure rank-two Hamiltonian. Unequal positive strengths give the second- and third-order terms \((\lambda_+^2-\lambda_-^2)\langle K^2\rangle/2+(\lambda_+^3+\lambda_-^3)\langle K^3\rangle/6\). Odd contrast under actual calibrated \(H\mapsto-H\) eliminates the even term. For spin \(3/2\) unequal couplings give a function of \(u\) alone, which remains a loop null for the \(u\)-only gate. Tensor polarizability spectroscopy is an independently established measurement area \cite{mitroy}, not evidence for these external sectors.
 
 \section{Numerical methods}
-All results use fixed illustrative inputs, not empirical observations or parameter fits. The supplied Python standard-library program constructs the material tensors through Eq.~\eqref{eq:inv}, integrates the spatial loop using the composite trapezoid rule, and uses outer padding of 16 overlap lengths. The program checks grid refinement, mirror and symmetry nulls, master-equation identities, two-face weak-amplitude convergence, the retention inequality, exact partition-function series through order 24 and its convergence against order 30, and independently constructed spin-generator matrix traces. The rotor series coefficients are generated by the determinant identity, not by fitting Eq.~\eqref{eq:rotor}. All input constants and output tables are available alongside the program. Numerical agreement is a mathematical test of the model assumptions, not an empirical validation.
+All results use fixed illustrative inputs, not empirical observations or parameter fits. The supplied Python standard-library program constructs the material tensors through Eq.~\eqref{eq:inv}, integrates the spatial loop using the composite trapezoid rule, and uses outer padding of 16 overlap lengths. The program checks grid refinement, mirror and symmetry nulls, master-equation identities, two-face weak-amplitude convergence, the retention inequality, and independently constructed spin-generator matrix traces. All input constants and output tables are available alongside the program. Numerical agreement is a mathematical test of the model assumptions, not an empirical validation.
 
 \section{Illustrative results}
 \subsection{Matched-charge profiles}
@@ -179,7 +154,7 @@ C & \(3-\sqrt3,\sqrt3,\sqrt3,3-\sqrt3\) &
 \end{tabular}
 \end{table}
 
-For this example \(A_0=0.25,\,\chi=0.2,\,G=\beta=\delta=1\); normalize the displayed fields by \(\sqrt{24/5}\), place the sites one \(\ell\) apart, and vary applied field \(x\). Figure~\ref{fig:bias} plots the entire bias sequence. The matched leading-gain full rotor (\(\lambda=(105/8)^{1/3}\)) gives A and B approximately \(\pm1.94745\times10^{-5}\) with C still zero, illustrating the correction without a force fit.
+For this example \(A_0=0.25,\,\chi=0.2,\,G=\beta=\delta=1\); normalize the displayed fields by \(\sqrt{24/5}\), place the sites one \(\ell\) apart, and vary applied field \(x\). Figure~\ref{fig:bias} plots the entire bias sequence.
 
 \begin{figure}[htbp]
 \centering
@@ -212,23 +187,7 @@ For two sites at \(\pm\ell/2\) with fixed tags \(0.25,0.75\) and the same illust
 \label{fig:angle}
 \end{figure}
 
-\subsection{Microscopic expansion and numerical convergence}
-For the illustrative eigenvalues \((-0.8,-0.4,1.2)\) and \(\lambda=0.4\), the third-order approximation to the rotor partition gap has relative error \(0.0130449\) (1.30449\%); adding the linked fifth-order correction reduces it to \(0.000157816\) (0.0157816\%). Figure~\ref{fig:rotor} shows the error over the declared coupling sweep. The full partition is the converged reference, not experimental data.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}
-\begin{semilogyaxis}[width=.88\linewidth,height=5.5cm,grid=major,
- xlabel={Coupling \(\lambda\)},ylabel={Relative approximation error},
- legend style={at={(0.03,0.97)},anchor=north west,draw=none,font=\small}]
-\addplot[blue!70!black,thick,mark=*] coordinates {(0.05000000,0.0002036394) (0.1000000,0.0008145940) (0.2000000,0.003258956) (0.4000000,0.01304492) (0.8000000,0.05231477)}; \addlegendentry{Cubic}
-\addplot[red!75!black,dashed,thick,mark=square*] coordinates {(0.05000000,3.839713e-8) (0.1000000,6.149802e-7) (0.2000000,0.000009844479) (0.4000000,0.0001578158) (0.8000000,0.002543355)}; \addlegendentry{Fifth order}
-\end{semilogyaxis}
-\end{tikzpicture}
-\caption{Error relative to the converged orientational partition series for fixed illustrative eigenvalues. The fifth-order correction is derived, not fitted.}
-\label{fig:rotor}
-\end{figure}
-
+\subsection{Numerical convergence}
 The two-face asymptote in Eq.~\eqref{eq:poly} has relative difference from full integration of about \(1.47\times10^{-3}\) at \(A_0=0.25\), \(9.37\times10^{-5}\) at \(0.125\), and \(5.96\times10^{-6}\) at \(0.0625\) for the declared synthetic input. The verification report records exact numerical inputs, grid-refinement values, and the direct quantum trace checks, including the spin-\(3/2\) squared-matrix identity.
 
 \section{Validation strategy}
@@ -243,7 +202,7 @@ A decisive physical test must identify a specific carrier and independently cali
 Hypothesis & Independent measurement and falsification criterion\\
 \midrule
 Material response & Measure depth charge and tensor operator before force. Wrong constitutive law rejects this implementation.\\
-Classical or quantum gap & Measure sector spectroscopy, including planar null or spin selection; test Eq.~\eqref{eq:slope} or \eqref{eq:spin} on held-out states.\\
+Effective gap and quantum gap & Calibrate \(w=Gv\) separately from force and test held-out spectra; if quantum construction applies, test Eq.~\eqref{eq:spin}.\\
 Driven kinetics & Measure all four rates, independent of force; test Eq.~\eqref{eq:population} and drive-off null.\\
 Internal order & Blinded A/B mirror and C zero-bias control at matched boundary fields, energy and charge-state moments. Reject a resolved opposite result when uncertainty is adequate.\\
 Voltage, retention, geometry & Compare fixed-profile symmetry point, Eq.~\eqref{eq:retention} in its regime, calibrated orientation curve and phase null.\\
@@ -285,7 +244,7 @@ We are still looking for the hidden field or force that will complete this theor
 The central constraint is the curvature \(d(p\,dw)=p(1-p)b'(u)\,du\wedge dw\): a single retraced scalar path, zero affinity, or an insensitive gate cannot provide the proposed stationary circulation. A large energy reservoir alone does not realize this particular effective mechanism. No universal field abundance, elementary rank, particle mass, interaction strength, or amplification factor is presently deduced. Independent measurement and frozen, held-out force and reaction predictions are required; a force anomaly alone does not establish a carrier's existence or identity.
 
 \section{Conclusion}
-PT3.51 is a falsifiable theoretical research proposal that treats electrically prepared matter as an interaction control. Its principal mathematical developments are a conditional spatial-loop force, charge-order mirror and null predictions, a microscopic cubic gap with linked fifth-order correction, and restricted quantum rank-two selection rules. The calculations use reproducible assumptions and synthetic data only. A physical realization would require independent carrier identification, calibrated material and kinetic response, frozen quantitative predictions, controlled force measurements, and measured energy/momentum closure.
+PT3.51 is a falsifiable theoretical research proposal that treats electrically prepared matter as an interaction control. Its principal mathematical developments are a conditional spatial-loop force, charge-order mirror and null predictions, an effective cubic gap, and restricted quantum rank-two selection rules. The calculations use reproducible assumptions and synthetic data only. A physical realization would require independent carrier identification, calibrated material and kinetic response, frozen quantitative predictions, controlled force measurements, and measured energy/momentum closure.
 
 \section*{Declarations and availability}
 \textbf{Author and affiliation:} Brad Hammerstron, independent researcher. \textbf{Funding:} no external funding. \textbf{Competing interests:} none declared. \textbf{Ethics:} no human or animal participants or participant data. \textbf{AI assistance:} ChatGPT assisted literature retrieval, mathematical development, numerical implementation, and manuscript drafting; the author should independently review the complete work before formal submission. \textbf{Data and code availability:} all synthetic numerical data, model parameters, source code, extended derivations, original figures and validation manual are accessible at \url{https://github.com/Keyare/Buhler-PT}. No external experimental-force dataset is used. \textbf{License and status:} license undecided; publicly accessible research draft, not submitted to a journal or preprint server and not peer reviewed. No DOI or arXiv identifier is claimed.

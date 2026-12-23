@@ -15,10 +15,10 @@ The suggested physical experiments below are **research protocols for appropriat
 
 3. Confirm the final PASS line and check the automatically written [verification report](../results/verification.json). Verify the stated matched total charge, field energy and endpoint fields independently by summation.
 4. Double the number of spatial intervals and increase the integration margin in a local copy. Check that normalized forces converge and that symmetry nulls tend to numerical roundoff. Compare with an independent quadrature of $-\oint p\,dw$ and, by integration by parts, $+\oint w\,dp$.
-5. For the rotor, calculate the orientation average directly over the sphere using an independent quadrature and compare to the series. For the quantum branch, construct spin matrices separately and calculate the trace and spectrum.
+5. For the quantum branch, construct spin matrices separately and calculate the trace and spectrum.
 6. Verify the three-reading inequality for independently selected positive coefficients only when all its premises hold. Test counterexamples with moving charge profiles or a changed gate to demonstrate the scope, not to tune the model.
 
-**Expected checks:** the A/B mirror has opposite force, C has zero at zero bias, drive-off and equal-tag controls are numerical nulls, the fifth-order correction reduces the weak-field error in the defined example, and the spin-3/2 operator obeys $K^2=3uI$. Failure of a numerical assertion requires debugging or revising the mathematics before moving to experimental claims.
+**Expected checks:** the A/B mirror has opposite force, C has zero at zero bias, drive-off and equal-tag controls are numerical nulls, and the spin-3/2 operator obeys $K^2=3uI$. Failure of a numerical assertion requires debugging or revising the mathematics before moving to experimental claims.
 
 ## Stage 1 — Identify and characterize a real physical interaction
 
@@ -47,17 +47,15 @@ This stage tests the charge-distribution premise without reference to any claime
 
 ## Stage 3 — Measure the population Hamiltonian and driven kinetics
 
-### T1. Cubic and fifth-order classical rotor fingerprint
+### T1. Effective gap independently calibrated
 
-1. Choose a directly measurable candidate for the orientation and two oppositely coupled sectors. Verify the conditional equilibrium approximation by measuring their intrasection relaxation separately from inter-sector mixing.
-2. Independently vary the eigenvalues of the calibrated $H$ while maintaining realizable traceless spectra; sample both signs of $v$ and at least several independent $u$ values. Include matched spectra $(-h,0,h)$ and a common rotation control.
-3. With the drive off, measure equilibrium populations across the two sectors or measure their free-energy difference by a calibrated spectroscopic method. Obtain $w=\log[p/(1-p)]$ at equilibrium after subtracting any independently measured field-independent sector offset. A level splitting alone must be appropriately thermally averaged before it is equated with $w$.
-4. Fit the weak-limit slope $G_0=w/v$ only to these population data. Freeze it and compute $\lambda=(105G_0/8)^{1/3}$ using its signed real cube root. Predict the fifth-order coefficient and the independent alignment $C=2\lambda/15$; do not fit them separately to force.
-5. Hold out higher-amplitude, weak-field data within the series range and a set of matched-u/opposite-v contrasts. Compare the measured slope of $\ln|w/v|$ against the prediction $-4\lambda^2/55$. Also compare the exact orientational partition at finite amplitude, calculated independently from sphere quadrature.
+1. Independently calibrate $H$, the sector free-energy difference or equilibrium log odds $w$, and any field-independent baseline offsets. Do not fit the gap to the force data.
+2. Measure realizable positive and negative $v$ at varied $u$, including $v=0$. Test $w=Gv$ in its stated leading-response regime and estimate $G$ from those data.
+3. Hold out further states and test the measured signed gap and uncertainty against the frozen coefficient. If a different gap law is needed, specify and test it as a declared variant.
 
-**Expected:** planar-spectrum null, odd response under genuine $H\to-H$, common-rotation invariance in isotropic surroundings, linked cubic/fifth-order coefficient. A reproducible departure outside uncertainty rejects this rotor model if its thermal and symmetry assumptions were verified. If the material has another splitting or anisotropy, specify and separately test a modified model rather than retroactively relaxing the original.
+**Expected:** The specified leading gap follows the sign and value of $Gv$ within its calibrated domain; departure rejects that gap ansatz in the tested regime. This test identifies no microscopic mechanism by itself.
 
-### T2. Quantum rank-two fingerprint (alternative to T1)
+### T2. Conditional quantum rank-two fingerprint
 
 1. Independently identify spin-$j$ sectors and calibrate the complete Hamiltonian, including unwanted fields, baseline splittings, possible mixed manifolds and temperature. Verify the rank-two operator $H_{kl}\{J_k,J_l\}/2$ and equal-opposite couplings using spectroscopy.
 2. Select independently realizable positive- and negative-$v$ tensors at matched $u$. Measure the thermal sector log odds under drive-off conditions. Control or subtract measured baseline energy differences without fitting force.
@@ -182,7 +180,7 @@ Keep SI units and sign conventions explicit. Define the statistical model and ex
 | Unproven concept | Primary validation route | Specific failure that matters |
 |---|---|---|
 | Actual carrier and material tensor | Stage 1–2 | No independently measurable carrier or wrong constitutive response in declared domain |
-| Classical cubic/fifth-order connection | T1 | Incorrect coefficient link or planar null under verified matched isotropic coupling |
+| Effective cubic gap | T1 | Incorrect frozen gap response within the calibrated leading-response regime |
 | Quantum counterpart | T2 | Incorrect calibrated rank-two selection rule under stated premises |
 | Driven populations and energy | T3 | Wrong independently measured affinity, gate, relaxation or dissipation |
 | Interior charge sensitivity | T4 | Null or wrong predicted signed response with verified profile and adequate resolution |

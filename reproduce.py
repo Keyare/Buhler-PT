@@ -28,22 +28,6 @@ def b_gate(u, beta=1., delta=1.):
     return 2 * math.atanh(math.tanh(beta*u) * math.tanh(delta))
 
 
-def rotor_w(u, v, lam, order=24):
-    # c_n coefficients of (1-u*t^2-v*t^3)^(-1/2). The orientational
-    # partition functions are sum c_n (+/-lambda)^n / (3/2)_n.
-    c = [1.0, 0.0]
-    term = 1.0
-    plus, minus = 1.0, 1.0
-    for n in range(2, order+1):
-        cn = (u*(n-1)*c[n-2] + (v*(n-1.5)*c[n-3] if n >= 3 else 0))/n
-        c.append(cn)
-        # Explicit product avoids dependence on special functions.
-        term = lam**n / math.prod(k+1.5 for k in range(n))
-        plus += cn*term
-        minus += (-1)**n*cn*term
-    return math.log(plus)-math.log(minus)
-
-
 def invariants(z, sites, tags, angles=None, amplitude=.25, ell=1.):
     if angles is None:
         angles = [0.]*len(sites)
@@ -56,7 +40,7 @@ def invariants(z, sites, tags, angles=None, amplitude=.25, ell=1.):
 
 
 def loop_force(sites, tags, *, angles=None, amplitude=.25, ell=1.,
-               G=1., beta=1., delta=1., lam=None, n=4000, margin=16.):
+               G=1., beta=1., delta=1., gap=None, n=4000, margin=16.):
     """Dimensionless signed force -integral p dw over the spatial loop."""
     lo, hi = min(sites)-margin*ell, max(sites)+margin*ell
     h = (hi-lo)/n
@@ -64,7 +48,7 @@ def loop_force(sites, tags, *, angles=None, amplitude=.25, ell=1.,
     f = 0.
     for i in range(n+1):
         u,v = invariants(lo+h*i, sites, tags, angles, amplitude, ell)
-        w = G*v if lam is None else rotor_w(u,v,lam)
+        w = G*v if gap is None else gap(u,v)
         p = logistic(w+b_gate(u,beta,delta))
         if i:
             f -= .5*(p+last_p)*(w-last_w)
@@ -140,15 +124,15 @@ def spin_partition(K, lam, order=28):
     return Z
 
 
-def write_csv(name, header, rows):
-    with (ROOT/'results'/name).open('w',newline='',encoding='utf-8') as f:
+def write_csv(name, header, rows, *, root=ROOT):
+    with (root/'results'/name).open('w',newline='',encoding='utf-8') as f:
         wr = csv.writer(f); wr.writerow(header); wr.writerows(rows)
 
 
 PALETTE = ['#116b8b','#c14b30','#58735d','#7052a2']
 
 
-def chart(filename, title, subtitle, xlab, ylab, series, *, xlim=None, ylim=None):
+def chart(filename, title, subtitle, xlab, ylab, series, *, xlim=None, ylim=None, root=ROOT):
     """Small editable SVG chart. Series = [(label, [(x,y),...]), ...]."""
     W,H = 1000,560
     l,r,t,b = 104,40,108,104
@@ -186,7 +170,7 @@ def chart(filename, title, subtitle, xlab, ylab, series, *, xlim=None, ylim=None
         el += [f'<path d="M{lx:.2f} 535h28" stroke="{color}" stroke-width="3"/>',
                f'<text x="{lx+37:.2f}" y="540" font-size="15">{escape(label)}</text>']
     el.append('</g></svg>')
-    (ROOT/'figures'/filename).write_text('\n'.join(el),encoding='utf-8')
+    (root/'figures'/filename).write_text('\n'.join(el),encoding='utf-8')
 
 
 def main():
@@ -211,14 +195,11 @@ def main():
         require(abs(sum(f))<1e-13 and abs(sum(e*e for e in f)-24)<1e-13,'mean and energy')
         require(abs(f[0]+3)<1e-13 and abs(f[-1]-3)<1e-13,'face fields')
     sites=[-2,-1,0,1,2]
-    lam=(105/8)**(1/3)  # Match leading G=1, without fitting any force.
     f0=[loop_force(sites,profile_tags(f),n=16000) for f in fields]
-    f0r=[loop_force(sites,profile_tags(f),n=8000,lam=lam) for f in fields]
     require(abs(f0[0]+f0[1])<1e-12 and abs(f0[2])<1e-12 and abs(f0[0])>1e-6,'profile mirror and null')
-    require(abs(f0r[0]+f0r[1])<1e-12 and abs(f0r[2])<1e-12,'rotor mirror and null')
     require(abs(loop_force(sites,profile_tags(fields[0]),delta=0,n=8000))<1e-11,'drive null')
     require(abs(loop_force([-0.5,.5],[.5,.5],n=8000))<1e-11,'equal site null')
-    checks['matched_profiles']={'raw_fields':fields,'cubic_force':f0,'matched_rotor_force':f0r,'lambda':lam}
+    checks['matched_profiles']={'raw_fields':fields,'cubic_force':f0}
     convergence=[loop_force(sites,profile_tags(fields[0]),n=n) for n in (4000,8000,16000,32000)]
     require(abs(convergence[-1]-convergence[-2])<1e-9,'spatial quadrature convergence')
     checks['spatial_convergence']=[[n,f] for n,f in zip((4000,8000,16000,32000),convergence)]
@@ -267,23 +248,13 @@ def main():
         require(abs(avg)<1e-12,'quasistatic equal-amplitude RF phase null')
         frf.append([delay,avg])
     checks['equal_amplitude_phase_null']=frf
-    # Orientational anisotropy and exact rotor correction.
+    # Orientational anisotropy.
     angs=[0,30,45,60,90]
     angvals=[loop_force([-.5,.5],[.25,.75],angles=[0,math.radians(a)],n=16000) for a in angs]
     require(angvals[0]>0 and angvals[2]<0 and angvals[-1]>0,'orientation changes sign')
     require(abs(loop_force([-.5,.5],[.25,.75],angles=[.24,.24+math.pi/4],n=16000)-angvals[2])<1e-12,'common rotation invariance')
     checks['orientation_force']=[[a,f] for a,f in zip(angs,angvals)]
     h=[-.8,-.4,1.2]; u=sum(e*e for e in h)/2; v=sum(e**3 for e in h)/3
-    rot=[]
-    for lam0 in (.05,.1,.2,.4,.8):
-        exact=rotor_w(u,v,lam0,order=24)
-        cubic=8*lam0**3*v/105
-        fifth=cubic*(1-4*lam0*lam0*u/55)
-        rot.append([lam0,exact,cubic,fifth,abs(cubic-exact)/abs(exact),abs(fifth-exact)/abs(exact)])
-        require(abs(fifth-exact)<abs(cubic-exact),'fifth order improvement')
-        require(abs(rotor_w(u,0,lam0))<1e-13,'planar spectrum null')
-        require(abs(exact-rotor_w(u,v,lam0,order=30))<1e-13,'partition series convergence')
-    checks['rotor_expansion']=rot
     # Spin traces from explicit generators; not reliance on the derived formula.
     spin=[]
     for j in (0,.5,1,1.5,2,2.5,3):
@@ -313,7 +284,7 @@ def main():
     T=300.; gamma=sum(k*k*m for k,o,m in ds); Kt=sum(o*o*m for k,o,m in ds)/T; a=sum(k*o*m for k,o,m in ds)/T
     require(T*a*a<=gamma*Kt,'passive kernel Cauchy bound')
     checks['near_field_comparator']={'depth_null_residuals':errors,'Cauchy_ratio':T*a*a/(gamma*Kt)}
-    # Plot data; exact rotor and leading approximation use the same parameterization.
+    # Plot main effective-model data.
     xs=[-.4+i*.04 for i in range(21)]
     curves=[]
     for x in xs:
@@ -324,7 +295,6 @@ def main():
     for a in range(0,91,3):
         angles.append([a,loop_force([-.5,.5],[.25,.75],angles=[0,math.radians(a)],n=6000)*1e6])
     write_csv('orientation.csv',['relative_axis_degrees','normalized_force_times_1e6'],angles)
-    write_csv('rotor_expansion.csv',['lambda','series24_w','cubic_w','fifth_w','relative_error_cubic','relative_error_fifth'],rot)
     write_csv('spin.csv',['spin_j','trace_K2_mean','trace_K3_mean','cubic_coefficient_div_lambda_cubed'],spin)
     write_csv('charge_ratio.csv',['charge_ratio','weak_relative_factor','normalized_full_force'],ratio_rows)
     write_csv('retention.csv',['time_div_charge_lifetime','weak_relative_force','full_relative_force'],decay)
@@ -334,8 +304,6 @@ def main():
           'Applied field / reference field','Normalized force x 100,000',[(s,[(r[0],r[i+1]) for r in curves]) for i,s in enumerate(('A','B (mirror)','C (symmetric)'))])
     chart('orientation.svg','Rotation of relative material axes','Two unequal response tags (0.25, 0.75); all other model parameters held fixed.',
           'Relative material-axis angle (degrees)','Normalized force x 1,000,000',[('Cubic model',angles)],ylim=(-1.8,5.8))
-    chart('rotor.svg','Microscopic expansion: approximation error','Reference: converged 24th-order orientational partition series; illustrative eigenvalues.',
-          'Coupling lambda','log10(relative error)',[('Cubic',[(r[0],math.log10(r[4])) for r in rot]),('Fifth order',[(r[0],math.log10(r[5])) for r in rot])])
     chart('spin.svg','Quantum selection rule','Pure rank-two interaction, equal opposite coupling; sign depends on branch convention.',
           'Spin j','Cubic coefficient / lambda^3',[('Analytical coefficient',[(r[0],r[3]) for r in spin])])
     chart('retention.svg','Conditional retained-charge decay','At clamped zero bias, common exponential charge decay, maintained external drive.',

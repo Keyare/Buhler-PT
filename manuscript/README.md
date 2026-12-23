@@ -2,7 +2,7 @@
 
 **Brad Hammerstron — Independent researcher.** Version 3.51 (22 December 2026).
 
-[main.tex](main.tex) is the standalone scientific paper, with a title and abstract, keywords, numbered equations, methods, illustrative results and plots, discussion, conclusions, declarations and a complete bibliography. [Extended theory](../docs/theory.md), [derivations](../docs/derivations.md) and [validation protocols](../docs/validation.md) are supplementary technical material. The dependency-free [numerical checks](../reproduce.py) regenerate all published synthetic data and figures.
+[main.tex](main.tex) is the standalone scientific paper, with a title and abstract, keywords, numbered equations, methods, illustrative results and plots, discussion, conclusions, declarations and a complete bibliography. [Extended theory](../docs/theory.md), [derivations](../docs/derivations.md) and [validation protocols](../docs/validation.md) are supplementary technical material. The dependency-free [numerical checks](../reproduce.py) regenerate the main model's synthetic data and figures. The [separate mathematical supplement](../supplements/rotor/README.md) has its own standalone LaTeX source and reproduction program.
 
 ## Build
 
