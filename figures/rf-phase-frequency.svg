@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Frequency-dependent directional control</title>
+<rect width="900" height="500" fill="white"/>
+<text x="28" y="34" font-size="24" text-anchor="start" fill="#18354B" font-weight="700">Frequency-dependent directional control</text>
+<text x="28" y="58" font-size="13" text-anchor="start" fill="#526475" font-weight="400">24 sites | equal mean charge magnitudes | RF fraction 0.25 on each group</text>
+<line x1="92" y1="105" x2="92" y2="410" stroke="#DDE6EB" stroke-width="1" />
+<text x="92" y="431" font-size="12" text-anchor="middle" fill="#526475" font-weight="400">0.1</text>
+<line x1="247.20000000000002" y1="105" x2="247.20000000000002" y2="410" stroke="#DDE6EB" stroke-width="1" />
+<text x="247.20000000000002" y="431" font-size="12" text-anchor="middle" fill="#526475" font-weight="400">1</text>
+<line x1="402.40000000000003" y1="105" x2="402.40000000000003" y2="410" stroke="#DDE6EB" stroke-width="1" />
+<text x="402.40000000000003" y="431" font-size="12" text-anchor="middle" fill="#526475" font-weight="400">10</text>
+<line x1="557.5999999999999" y1="105" x2="557.5999999999999" y2="410" stroke="#DDE6EB" stroke-width="1" />
+<text x="557.5999999999999" y="431" font-size="12" text-anchor="middle" fill="#526475" font-weight="400">100</text>
+<line x1="712.8000000000001" y1="105" x2="712.8000000000001" y2="410" stroke="#DDE6EB" stroke-width="1" />
+<text x="712.8000000000001" y="431" font-size="12" text-anchor="middle" fill="#526475" font-weight="400">1000</text>
+<line x1="868" y1="105" x2="868" y2="410" stroke="#DDE6EB" stroke-width="1" />
+<text x="868" y="431" font-size="12" text-anchor="middle" fill="#526475" font-weight="400">10000</text>
+<line x1="92" y1="388.2142857142857" x2="868" y2="388.2142857142857" stroke="#DDE6EB" stroke-width="1" />
+<text x="83" y="392.2142857142857" font-size="12" text-anchor="end" fill="#526475" font-weight="400">-6</text>
+<line x1="92" y1="344.64285714285717" x2="868" y2="344.64285714285717" stroke="#DDE6EB" stroke-width="1" />
+<text x="83" y="348.64285714285717" font-size="12" text-anchor="end" fill="#526475" font-weight="400">-4</text>
+<line x1="92" y1="301.07142857142856" x2="868" y2="301.07142857142856" stroke="#DDE6EB" stroke-width="1" />
+<text x="83" y="305.07142857142856" font-size="12" text-anchor="end" fill="#526475" font-weight="400">-2</text>
+<line x1="92" y1="257.5" x2="868" y2="257.5" stroke="#91A6B1" stroke-width="1" />
+<text x="83" y="261.5" font-size="12" text-anchor="end" fill="#526475" font-weight="400">0</text>
+<line x1="92" y1="213.92857142857142" x2="868" y2="213.92857142857142" stroke="#DDE6EB" stroke-width="1" />
+<text x="83" y="217.92857142857142" font-size="12" text-anchor="end" fill="#526475" font-weight="400">2</text>
+<line x1="92" y1="170.35714285714286" x2="868" y2="170.35714285714286" stroke="#DDE6EB" stroke-width="1" />
+<text x="83" y="174.35714285714286" font-size="12" text-anchor="end" fill="#526475" font-weight="400">4</text>
+<line x1="92" y1="126.78571428571428" x2="868" y2="126.78571428571428" stroke="#DDE6EB" stroke-width="1" />
+<text x="83" y="130.78571428571428" font-size="12" text-anchor="end" fill="#526475" font-weight="400">6</text>
+<rect x="92" y="105" width="776" height="305" stroke="#18354B" stroke-width="1" fill="none"/>
+<text x="480" y="460" font-size="15" text-anchor="middle" fill="#18354B" font-weight="400">Angular modulation frequency / rate scale (ω/k₀, logarithmic)</text>
+<text x="24" y="257.5" font-size="14" text-anchor="middle" fill="#18354B" transform="rotate(-90 24 257.5)">Mean normalized force × 1000</text>
+<polyline points="92.00,256.77 247.20,250.26 402.40,193.66 557.60,125.31 712.80,237.30 868.00,255.47" stroke="#126B78" stroke-width="2.7" fill="none" />
+<circle cx="92.00" cy="256.77" r="3.1" fill="#126B78"/>
+<circle cx="247.20" cy="250.26" r="3.1" fill="#126B78"/>
+<circle cx="402.40" cy="193.66" r="3.1" fill="#126B78"/>
+<circle cx="557.60" cy="125.31" r="3.1" fill="#126B78"/>
+<circle cx="712.80" cy="237.30" r="3.1" fill="#126B78"/>
+<circle cx="868.00" cy="255.47" r="3.1" fill="#126B78"/>
+<line x1="100" y1="83" x2="124" y2="83" stroke="#126B78" stroke-width="2.8" />
+<text x="130" y="88" font-size="13" text-anchor="start" fill="#18354B" font-weight="400">+90° phase</text>
+<polyline points="92.00,258.23 247.20,264.74 402.40,321.34 557.60,389.69 712.80,277.70 868.00,259.53" stroke="#C05B39" stroke-width="2.7" fill="none" stroke-dasharray="7 4"/>
+<circle cx="92.00" cy="258.23" r="3.1" fill="#C05B39"/>
+<circle cx="247.20" cy="264.74" r="3.1" fill="#C05B39"/>
+<circle cx="402.40" cy="321.34" r="3.1" fill="#C05B39"/>
+<circle cx="557.60" cy="389.69" r="3.1" fill="#C05B39"/>
+<circle cx="712.80" cy="277.70" r="3.1" fill="#C05B39"/>
+<circle cx="868.00" cy="259.53" r="3.1" fill="#C05B39"/>
+<line x1="360" y1="83" x2="384" y2="83" stroke="#C05B39" stroke-width="2.8" stroke-dasharray="7 4"/>
+<text x="390" y="88" font-size="13" text-anchor="start" fill="#18354B" font-weight="400">−90° phase</text>
+<polyline points="92.00,257.50 247.20,257.50 402.40,257.50 557.60,257.50 712.80,257.50 868.00,257.50" stroke="#244E78" stroke-width="2.7" fill="none" />
+<circle cx="92.00" cy="257.50" r="3.1" fill="#244E78"/>
+<circle cx="247.20" cy="257.50" r="3.1" fill="#244E78"/>
+<circle cx="402.40" cy="257.50" r="3.1" fill="#244E78"/>
+<circle cx="557.60" cy="257.50" r="3.1" fill="#244E78"/>
+<circle cx="712.80" cy="257.50" r="3.1" fill="#244E78"/>
+<circle cx="868.00" cy="257.50" r="3.1" fill="#244E78"/>
+<line x1="620" y1="83" x2="644" y2="83" stroke="#244E78" stroke-width="2.8" />
+<text x="650" y="88" font-size="13" text-anchor="start" fill="#18354B" font-weight="400">0° and 180° (null)</text>
+<text x="28" y="487" font-size="11" text-anchor="start" fill="#526475" font-weight="400">Synthetic normalized response only; no measured RF enhancement or absolute thrust.</text>
+</svg>

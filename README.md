@@ -22,6 +22,8 @@ PT3.51 predicts that the spatial arrangement of electrically prepared material â
 
 The following **separate exploratory geometry study** illustrates this conditional prediction using relative force calculations for different plate counts. All experimental input data shown in the graphic were obtained from publicly available Exodus Propulsion Technologies research reports by Andrew Aurigema at the Alternative Propulsion Engineering Conference (APEC), cited below. These are inventor-reported values, not independently replicated results. The optimization results, estimated forces, and force multiples are PT3.51 model calculations based on explicitly illustrative inputs, **not measured Exodus thrust**.
 
+**Related technical study:** [Radio-frequency (RF) control and possible thrust enhancement](docs/rf-stack-control.md) â€” time-dependent mathematical extension, phase and frequency-response plots, normalized numerical results, and experimental validation protocols.
+
 [Download or enlarge the complete scientific graphic (SVG)](figures/pt351-plate-configuration-guide.svg)
 
 ![PT3.51 concept study: publicly reported baseline and conditional predictions for charge distribution, plate spacing, collective overlap, and force enhancement](figures/pt351-plate-configuration-guide.svg)

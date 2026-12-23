@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Arial, Helvetica, sans-serif" role="img"><title>Conceptual RF control of alternating plate groups</title><rect width="900" height="440" fill="#FFFFFF"/>
+<text x="28" y="35" font-size="24" fill="#18354B" font-weight="700" text-anchor="start">Conceptual RF control of alternating plate groups</text>
+<text x="28" y="59" font-size="13" fill="#526475" font-weight="400" text-anchor="start">Local electrical waveforms define response tags — not a proposed wiring diagram.</text>
+<rect x="36" y="82" width="385" height="76" fill="#EAF2FA" rx="7"/>
+<text x="52" y="105" font-size="14" fill="#244E78" font-weight="700" text-anchor="start">GROUP L · Local field command</text>
+<text x="52" y="126" font-size="12" fill="#526475" font-weight="400" text-anchor="start">Mean electrical state and RF amplitude</text>
+<text x="52" y="144" font-size="12" fill="#526475" font-weight="400" text-anchor="start">Phase reference: 0°</text>
+<rect x="479" y="82" width="385" height="76" fill="#E8F5F3" rx="7"/>
+<text x="495" y="105" font-size="14" fill="#126B78" font-weight="700" text-anchor="start">GROUP H · Local field command</text>
+<text x="495" y="126" font-size="12" fill="#526475" font-weight="400" text-anchor="start">Mean electrical state and RF amplitude</text>
+<text x="495" y="144" font-size="12" fill="#526475" font-weight="400" text-anchor="start">Relative phase: φ</text>
+<path d="M228 158 L228 185" stroke="#244E78" stroke-width="1.8" fill="none" />
+<path d="M672 158 L672 185" stroke="#126B78" stroke-width="1.8" fill="none" />
+<path d="M80 185 L440 185" stroke="#244E78" stroke-width="1.8" fill="none" stroke-dasharray='5 3'/>
+<path d="M460 185 L820 185" stroke="#126B78" stroke-width="1.8" fill="none" stroke-dasharray='5 3'/>
+<rect x="83" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M87 211 L87 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="114.9" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M118.9 288 L118.9 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="146.8" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M150.8 211 L150.8 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="178.7" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M182.7 288 L182.7 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="210.6" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M214.6 211 L214.6 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="242.5" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M246.5 288 L246.5 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="274.4" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M278.4 211 L278.4 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="306.29999999999995" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M310.29999999999995 288 L310.29999999999995 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="338.2" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M342.2 211 L342.2 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="370.09999999999997" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M374.09999999999997 288 L374.09999999999997 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="402" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M406 211 L406 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="433.9" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M437.9 288 L437.9 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="465.79999999999995" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M469.79999999999995 211 L469.79999999999995 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="497.7" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M501.7 288 L501.7 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="529.5999999999999" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M533.5999999999999 211 L533.5999999999999 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="561.5" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M565.5 288 L565.5 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="593.4" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M597.4 211 L597.4 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="625.3" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M629.3 288 L629.3 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="657.1999999999999" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M661.1999999999999 211 L661.1999999999999 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="689.1" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M693.1 288 L693.1 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="721" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M725 211 L725 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="752.9" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M756.9 288 L756.9 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<rect x="784.8" y="211" width="8" height="77" fill="#60A5FA" rx="1"/>
+<path d="M788.8 211 L788.8 198" stroke="#60A5FA" stroke-width="1.8" fill="none" />
+<rect x="816.6999999999999" y="211" width="8" height="77" fill="#0D9488" rx="1"/>
+<path d="M820.6999999999999 288 L820.6999999999999 309" stroke="#0D9488" stroke-width="1.8" fill="none" />
+<path d="M83 198 L821 198" stroke="#60A5FA" stroke-width="1.8" fill="none" stroke-dasharray='4 3'/>
+<path d="M83 309 L821 309" stroke="#0D9488" stroke-width="1.8" fill="none" stroke-dasharray='4 3'/>
+<text x="450" y="202" font-size="11" fill="#18354B" font-weight="400" text-anchor="start"></text>
+<text x="450" y="331" font-size="14" fill="#18354B" font-weight="700" text-anchor="middle">24 response sites · alternating groups · geometry fixed</text>
+<rect x="56" y="350" width="788" height="55" fill="#F0F5F7" rx="7"/>
+<text x="450" y="372" font-size="14" fill="#18354B" font-weight="700" text-anchor="middle">Time-dependent tags → collective tensor → population lag → signed average force</text>
+<text x="450" y="391" font-size="11" fill="#526475" font-weight="400" text-anchor="middle">Force direction and magnitude depend on calibrated state, phase and relaxation; no actuation is established.</text>
+<text x="28" y="428" font-size="11" fill="#526475" font-weight="400" text-anchor="start">Illustrative grouping only; electrical transfer matrix, actual RF coupling and carrier remain unmeasured.</text>
+</svg>
