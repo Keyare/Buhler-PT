@@ -6,7 +6,7 @@ Consider a solid dielectric with a spatially prepared electrical state. Is it po
 
 The proposal treats the electrical preparation as a **control of interaction**, not necessarily a source of all the mechanical energy. At thermal equilibrium, or when the relevant drive vanishes, the idealized stationary signed force calculated here is zero. For a moving body doing sustained work, an actual energy supply and opposite momentum transfer are necessary. Ordinary electromagnetic forces, thermal effects, forces on supports, and internal stress must be accounted for separately.
 
-Nonequilibrium statistical forces and their sensitivity to transition-path kinetics are established topics in statistical mechanics [1–3]. Space-charge storage and the dependence of electrical relaxation on material conditions have been studied independently [4–6]. These works motivate the mathematical ingredients but do not establish the proposed coupling or any anomalous whole-body force.
+Nonequilibrium statistical forces and their sensitivity to transition-path kinetics are established topics in statistical mechanics [1–3,13]. Space-charge storage and the dependence of electrical relaxation on material conditions have been studied independently [4–6]. These works motivate the mathematical ingredients but do not establish the proposed coupling or any anomalous whole-body force.
 
 ![Model and its system boundary](../figures/concept.svg)
 
@@ -37,7 +37,7 @@ Nonequilibrium statistical forces and their sensitivity to transition-path kinet
 
 Density times energy has pressure units; $\rho_{\rm ext}\Theta A$ has force units. In one-dimensional integration, derivatives with respect to length multiply $dz$. The number of centers in a slab element is $\rho_{\rm ext}A\,dz$.
 
-**Charge terminology.** In ordinary electrodynamics, bound volume charge is $-\nabla\cdot\mathbf P_{\rm pol}$ and surface bound charge is $\mathbf P_{\rm pol}\cdot\hat{\mathbf n}$ [7]. Injected charges immobilized in traps are a different population. This paper treats the latter as explicit $\rho_t$ while incorporating ordinary reversible linear polarization in $\epsilon$. It does not double count polarization charge or equate a trapped electron with an elementary bound-charge density in all contexts. The title refers to electrical charge retained by, or polarized within, the material.
+**Charge terminology.** In ordinary electrodynamics, bound volume charge is $-\nabla\cdot\mathbf P_{\rm pol}$ and surface bound charge is $\mathbf P_{\rm pol}\cdot\hat{\mathbf n}$ [7]. Conventional piezoelectric and flexoelectric polarization can also depend on strain and strain gradients [12]; these are established electromechanical effects that require separate modeling and controls. Injected charges immobilized in traps are a different population. This paper treats the latter as explicit $\rho_t$ while incorporating ordinary reversible linear polarization in $\epsilon$. It does not double count polarization charge or equate a trapped electron with an elementary bound-charge density in all contexts. The title refers to electrical charge retained by, or polarized within, the material.
 
 ## 3. Physical postulates and limits
 
@@ -269,7 +269,7 @@ In addition to identifying a real material or medium with opposite-coupled secto
 
 ## 10. Absolute magnitude and physical closure
 
-The force prediction is in newtons only after independent values of $\rho_{\rm ext},\Theta,A,H,w,b$ and the actual environmental boundary conditions are known. The effective active area is not necessarily the geometric area of each layer and must be defined before prediction. In the simple example that gives $\mathcal F=2.01432\times10^{-5}$, an explicitly hypothetical pressure scale of 1000 Pa and area of 0.01 m² would give $F\approx0.0002014$ N; neither pressure nor coupling is asserted to be available. Inverting a force measurement to obtain that scale and then calling it a prediction is circular.
+The force prediction is in newtons only after independent values of $\rho_{\rm ext},\Theta,A,H,w,b$ and the actual environmental boundary conditions are known. Standard SI constants, including the fine-structure constant, may be taken from NIST/CODATA [14]; the model does not assign the electromagnetic fine-structure constant to any unknown coupling parameter. The effective active area is not necessarily the geometric area of each layer and must be defined before prediction. In the simple example that gives $\mathcal F=2.01432\times10^{-5}$, an explicitly hypothetical pressure scale of 1000 Pa and area of 0.01 m² would give $F\approx0.0002014$ N; neither pressure nor coupling is asserted to be available. Inverting a force measurement to obtain that scale and then calling it a prediction is circular.
 
 For finite regions, interaction-time, population transport, density response, and source motion, add an independently justified transport law. For a complete control volume,
 
