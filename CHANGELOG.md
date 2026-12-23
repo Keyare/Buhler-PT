@@ -9,4 +9,6 @@
 
 - Added an explicit open research objective for the unidentified field or force and thirteen screening requirements, distinguishing mandatory effective responses from optional microscopic realizations. No mathematical assumptions, numerical results or references were changed.
 
+- Removed classical physics and the illustrative microscopic constructions as constraints on the missing-field search. Clarified mechanism-neutral eligibility, effective behavioral targets, separate treatment of nonclassical extensions, and the distinction between experimental controls and search eligibility. Existing equations, simulations, and bibliography are unchanged.
+
 Earlier 3.51 repository revisions introduced the complete technical hypothesis, the exact rotor and quantum checks, the experimental validation manual, and the independent bibliography.
