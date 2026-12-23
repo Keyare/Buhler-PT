@@ -18,6 +18,28 @@ The mathematical results are reproducible consequences of specified assumptions,
 
 ![Concept diagram: separated electrical preparation, interaction model, and external reaction](figures/concept.svg)
 
+## The missing field or force: active research objective
+
+**We are still looking for the hidden field or force that will complete this theory.** PT3.51 describes how an electrically prepared material might control momentum exchange with an independently driven environment, but does not yet identify the physical carrier of that interaction. Here “hidden” means unidentified; it does not imply that a new fundamental field exists. A known field, collective medium, or previously unidentified interaction is eligible if it satisfies the same requirements.
+
+A viable physical completion must have these properties:
+
+- **External momentum exchange.** Carry directed momentum and provide an identifiable opposite reaction.
+- **Coupling to retained electrical states.** Respond to spatially distributed bound and/or trapped charge and the separately calibrated material response, not just terminal voltage or total charge.
+- **Effective tensor response and two independent invariants.** Reproduce the effective rank-two coupling and distinguish its quadratic and cubic invariants; the underlying carrier need not itself be a tensor field.
+- **Internal states and complementary transition pathways.** Provide two distinguishable effective sectors and two forward/reverse transition channels, or equivalent derived dynamics.
+- **Independent energy-gap and kinetic responses.** Allow the energy contrast and transition activity to respond independently, rather than to a single retracing scalar coordinate.
+- **Nonequilibrium activity and energy supply.** Support a maintained drive, measurable dissipation, and zero stationary loop force in the equilibrium or gate-off limit.
+- **Spatial overlap and distinguishable internal charge order.** Have a measurable spatial kernel and range that preserve the asymmetry and overlap driving the signed response.
+- **Directionality and symmetry.** Reproduce signed force, mirror reversal, charge-order sensitivity, and the predicted nulls and orientation symmetries within the model's assumptions.
+- **Charge-history and frequency response.** Respond consistently to retained-charge redistribution and measured relaxation; derive any finite-speed or frequency-dependent response.
+- **Physical accessibility and environmental dependence.** Be present or excitable under the claimed conditions, with predicted shielding, pressure, temperature and boundary dependence; vacuum operation, if proposed, needs a vacuum-compatible carrier.
+- **Adequate independently calibrated force scale.** Predict absolute force in newtons from independently measured coupling, carrier energy/density and geometry, with adequate energy and momentum capacity.
+- **Causal, stable and conservation-consistent dynamics.** Supply physical governing equations, energy balance, momentum transport, a reaction receiver, and a causal domain of validity.
+- **Microscopic consistency and falsifiability.** Pass the branch-specific microscopic tests or derive an alternative model, make independently testable predictions and agree with established physical constraints.
+
+See [the full field-selection criteria](docs/theory.md#10a-the-missing-field-or-force-active-research-objective) for physical qualifications and the [validation manual](docs/validation.md) for tests. These are screening requirements derived from the conditional theory, not observed properties of a discovered field.
+
 ## Read and reproduce
 
 | Material | Contents |
