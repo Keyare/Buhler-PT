@@ -1,0 +1,21 @@
+Source commit: 63875d6bd916d20404bfec32e85195153b04e601
+pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)
+
+Buhler-PT3.51-main
+Pages:           10
+Page size:       612 x 792 pts (letter)
+File size:       369430 bytes
+Underfull \hbox (badness 10000) in paragraph at lines 232--233
+
+Buhler-PT3.51-Supplement-A
+Pages:           2
+Page size:       612 x 792 pts (letter)
+File size:       274495 bytes
+
+Buhler-PT3.51-Supplement-B
+Pages:           2
+Page size:       612 x 792 pts (letter)
+File size:       253792 bytes
+1f4431d25a2798b41d1dee60317837cad6d5532bbddaa63d19c722741f562b7f  pdfs/Buhler-PT3.51-Supplement-A.pdf
+3ada19d77b847b0e7e6361370e3a73da6618ca0e98f1d209f03eb08429779008  pdfs/Buhler-PT3.51-Supplement-B.pdf
+66040ad17b7ee9372a5ed94ab7e93fcdd8bb771998e6e58a655984283ac3f3e4  pdfs/Buhler-PT3.51-main.pdf
