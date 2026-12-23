@@ -1,0 +1,80 @@
+name: PT3.51.2 final documentation and PDF proof
+on:
+  push:
+    branches: ["build/pt3512-pdf-proof"]
+permissions:
+  contents: write
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify final markup
+        run: python scripts/verify_public_markup.py
+      - name: Install LaTeX and PDF inspection tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended lmodern poppler-utils
+          pdflatex --version | head -n 1
+      - name: Compile and render all PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt351-pdfs" "$RUNNER_TEMP/pt351-preview"
+          out="$RUNNER_TEMP/pt351-pdfs"
+          previews="$RUNNER_TEMP/pt351-preview"
+          compile() {
+            local source_dir="$1" file="$2" name="$3"
+            local work="$RUNNER_TEMP/latex-$name"
+            mkdir -p "$work"
+            (cd "$source_dir" && pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory="$work" "$file.tex")
+            (cd "$source_dir" && pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory="$work" "$file.tex")
+            if grep -E 'LaTeX Warning: There were undefined references|LaTeX Warning: Citation .* undefined|LaTeX Warning: Reference .* undefined' "$work/$file.log"; then
+              echo "Unresolved citation or reference: $name"; exit 1
+            fi
+            cp "$work/$file.pdf" "$out/$name.pdf"
+            pdfinfo "$out/$name.pdf"
+            pdftotext -layout "$out/$name.pdf" "$work/text.txt"
+            test -s "$work/text.txt"
+            pdftoppm -r 120 -png "$out/$name.pdf" "$previews/$name"
+            printf '\n%s\n' "$name" >> "$out/latex-build-report.txt"
+            pdfinfo "$out/$name.pdf" | grep -E '^(Pages:|Page size:|File size:)' >> "$out/latex-build-report.txt"
+            grep -E 'Overfull|Underfull' "$work/$file.log" >> "$out/latex-build-report.txt" || true
+          }
+          printf 'Source commit: %s\n' "$GITHUB_SHA" > "$out/latex-build-report.txt"
+          pdflatex --version | head -n 1 >> "$out/latex-build-report.txt"
+          compile manuscript main Buhler-PT3.51-main
+          compile supplements/rotor partition Buhler-PT3.51-Supplement-A
+          compile supplements/quantum rank_two Buhler-PT3.51-Supplement-B
+          (cd "$out"; sha256sum *.pdf) >> "$out/latex-build-report.txt"
+          cp pdfs/python-verification.json "$out/python-verification.json"
+          # Compact page-by-page proof sheets for visual audit; originals remain in the artifact.
+          python -m pip -q install pillow
+          python scripts/make_pdf_proofs.py "$previews"
+      - name: Upload generated native results and PDF preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: pt351-build
+          path: |
+            ${{ runner.temp }}/pt351-pdfs/
+            ${{ runner.temp }}/pt351-preview/
+          retention-days: 14
+      - name: Save generated artifacts on the dedicated build branch
+        if: github.ref == 'refs/heads/build/pt3512-pdf-proof'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pdfs pdf-preview
+          cp "$RUNNER_TEMP/pt351-pdfs/"* pdfs/
+          cp "$RUNNER_TEMP/pt351-preview/"* pdf-preview/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdfs pdf-preview results figures
+          if ! git diff --cached --quiet; then
+            git commit -m "Build PT3.51 revision 3.51.2 PDFs and native numerical references"
+            git push origin HEAD:refs/heads/build/pt3512-pdf-proof
+          fi
