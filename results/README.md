@@ -18,7 +18,7 @@ To write an optional verification report, replace PATH with a report filename:
 
 Use the reference-preserving verification wrapper when checking the prior core and optional mathematical supplement outputs. It runs the calculations and compares them with the **immutable committed reference data** using documented tolerances, rather than overwriting those reference files. The structural model checks address additional mathematical invariance and consistency conditions. See the [claim and evidence register](../docs/claim-register.md) for the scope and limitations of each result.
 
-The previous core and both optional supplement calculations were rerun natively on the identified GitHub Actions runner; their historical native execution report and PDF checks are linked in the [build record](../pdfs/README.md). Results and tool versions verified for an earlier source commit do not certify execution of later code. Consult the revision-specific CI/build records before asserting that the revised implementations or PDFs have passed.
+Revision 3.51.1 was executed natively on the identified GitHub Actions runner. See the [build record](../pdfs/README.md) and [structural checks](model-structure-verification.json) for specific execution provenance.
 
 The dependency-free direct core generator, `python reproduce.py`, creates or overwrites its CSV, JSON and SVG outputs alongside itself. In a disposable checkout or copy, the separate optional generators may be run with `python supplements/rotor/reproduce_rotor.py` and `python supplements/quantum/reproduce_quantum.py`. No random seed or external dataset is needed for the core mathematical examples. Minor floating-point differences across platforms are expected.
 
@@ -39,6 +39,9 @@ The dependency-free direct core generator, `python reproduce.py`, creates or ove
 Run the reproduction program in an explicitly selected output directory (replace PATH with a directory path):
 
     python scripts/reproduce_geometry.py --output-dir PATH
+    python scripts/reproduce_geometry.py --output-dir PATH --verify
+
+[Full screen](geometry-screen.csv) · [Best refined candidates](geometry-best.csv) · [Sensitivity](geometry-sensitivity.csv) · [Verified study record](geometry-study.json)
 
 See [geometry exploration](../docs/geometry-exploration.md) for the inputs, search domains, numerical methodology and output index; [geometry graphic](../figures/pt351-plate-configuration-guide.svg) for the visual explanation. These are best sampled dimensionless results under stated assumptions, not physical plate dimensions, newton-scale predictions, or universally optimal configurations. The [separate source ledger](../docs/comparison-data.md) is not used to infer force in SI units or calibrate the geometry search.
 

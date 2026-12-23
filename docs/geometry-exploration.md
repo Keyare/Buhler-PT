@@ -43,6 +43,18 @@ The subtraction uses the equal far-end values of w. All computations are dimensi
 5. Integrate the signed force using midpoint quadrature with intervals split at every kernel cusp, maximum step 0.09ℓ and 12ℓ tails. Select the five strongest signed candidates per count/policy, refine at 0.025ℓ with 16ℓ tails, and select the best refined candidate among those five. This is not a global optimum, and the code does not optimize all possible site sequences.
 6. Check the selected 2, 8, 12, 24, 48-site cases at half the refined step (0.0125ℓ) and larger tails, together with gate-off, reflection and total-variation bound checks. Compare source amplitude, range, axes, ratio, activity and higher-order gap variants. These are model sensitivity calculations rather than experimental uncertainty estimates.
 
+## Selected numerical results
+
+| Response sites | Per-pair tag proxy (× two-site baseline) | Total tag proxy (× two-site baseline) |
+|---:|---:|---:|
+| 2 | 1.0 | 1.0 |
+| 8 | 168.4 | 46.7 |
+| 12 | 333.6 | 60.0 |
+| 24 | 495.7 | 43.3 |
+| 48 | 517.0 | 22.3 |
+
+These ratios use the small synthetic reference force 0.0000247018. They must not be interpreted as physical improvements, power efficiency, or multiplied by measured thrust. The fixed-per-pair convention permits a larger total tag sum as site count increases, and the fixed-total convention still adds unit structural response weight at every additional site. Neither is a comparison at equal total material, stored electrical energy or drive power. The results demonstrate strong model sensitivity to the chosen geometry and normalization; in this sampled family the 24-site case already achieves about 95.9% of the 48-site normalized force at fixed per-pair tags, while the 12-site case is the largest among these five under fixed total tags.
+
 ## How to read the results
 
 The [layout guide](../figures/pt351-plate-configuration-guide.svg) reports lengths in ℓ units, relative field-magnitude proxy and model force as a **multiple of a two-site reference** optimized within the same search and resource convention. The fixed-total panel uses its own chosen configuration rather than simply rescaling the fixed-per-pair one. The [best-candidate table](../results/geometry-best.csv) includes both configurations and the signed dimensionless force. The [screen](../results/geometry-screen.csv) contains every coarse candidate; the [sensitivity table](../results/geometry-sensitivity.csv) shows changes from the refined reference; the [study record](../results/geometry-study.json) includes assumptions, checks and best candidates.

@@ -1,250 +1,138 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="2240" viewBox="0 0 640 2240" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc"><title id="title">Buhler PT3.51 — Increasing thrust through plate design</title><desc id="desc">Research baseline, conditional charge and thrust estimates, optimized two, eight, twelve and twenty-four plate layouts, collective overlap explanation and glossary.</desc>
-<rect x="0" y="0" width="640" height="2240" rx="12" fill="#FFFFFF"/>
-<rect x="0" y="0" width="640" height="100" rx="12" fill="#18354B"/>
-<rect x="0" y="88" width="640" height="12" rx="0" fill="#18354B"/>
-<text x="25" y="28" font-size="13" fill="#7DD3D7" font-weight="700" text-anchor="start" >BUHLER–PT3.51 · CONCEPT STUDY</text>
-<text x="25" y="60" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="start" >Increasing thrust through plate design</text>
-<text x="25" y="83" font-size="12" fill="#D5E4EC" font-weight="400" text-anchor="start" >Charge distribution, geometric optimization and collective overlap</text>
-<rect x="24" y="115" width="592" height="85" rx="6" fill="#EEF4F7"/>
-<text x="36" y="136" font-size="13" fill="#18354B" font-weight="700" text-anchor="start" >Research question</text>
-<text x="36" y="154" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >Using this theory and sets of typical Exodus plates with their average</text>
-<text x="36" y="170" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >output, how would you increase thrust force? And how high could</text>
-<text x="36" y="186" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >you get it with a maximum of 48 plates?</text>
-<text x="24" y="227" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >1. Establishing the baseline</text>
-<text x="25" y="248" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >Selected modern inventor-reported experiments</text>
-<text x="28" y="272" font-size="12" fill="#18354B" font-weight="700" text-anchor="start" >Test</text>
-<text x="282" y="272" font-size="12" fill="#18354B" font-weight="700" text-anchor="start" >Active elements</text>
-<text x="613" y="272" font-size="12" fill="#18354B" font-weight="700" text-anchor="end" >Force per element</text>
-<rect x="24" y="278" width="592" height="19" rx="0" fill="#F3F7F9"/>
-<text x="28" y="292" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >X036</text>
-<text x="282" y="292" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >1</text>
-<text x="613" y="292" font-size="12" fill="#18354B" font-weight="400" text-anchor="end" >2.00 mN</text>
-<rect x="24" y="297" width="592" height="19" rx="0" fill="#FFFFFF"/>
-<text x="28" y="311" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >X034</text>
-<text x="282" y="311" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >1</text>
-<text x="613" y="311" font-size="12" fill="#18354B" font-weight="400" text-anchor="end" >1.60 mN</text>
-<rect x="24" y="316" width="592" height="19" rx="0" fill="#F3F7F9"/>
-<text x="28" y="330" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >X043</text>
-<text x="282" y="330" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >4</text>
-<text x="613" y="330" font-size="12" fill="#18354B" font-weight="400" text-anchor="end" >2.50 mN</text>
-<rect x="24" y="335" width="592" height="19" rx="0" fill="#FFFFFF"/>
-<text x="28" y="349" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >X044</text>
-<text x="282" y="349" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >2</text>
-<text x="613" y="349" font-size="12" fill="#18354B" font-weight="400" text-anchor="end" >2.26 mN</text>
-<rect x="24" y="354" width="592" height="19" rx="0" fill="#F3F7F9"/>
-<text x="28" y="368" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >X046</text>
-<text x="282" y="368" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >1</text>
-<text x="613" y="368" font-size="12" fill="#18354B" font-weight="400" text-anchor="end" >2.21 mN</text>
-<rect x="24" y="390" width="592" height="64" rx="6" fill="#18354B"/>
-<text x="38" y="410" font-size="11" fill="#D5E4EC" font-weight="400" text-anchor="start" >MEAN PER ACTIVE ELEMENT</text>
-<text x="38" y="440" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="start" >2.11 mN</text>
-<text x="608" y="410" font-size="11" fill="#D5E4EC" font-weight="400" text-anchor="end" >48 ELEMENTS, ADDITIVE ESTIMATE</text>
-<text x="608" y="440" font-size="26" fill="#7DD3D7" font-weight="700" text-anchor="end" >0.1015 N</text>
-<text x="24" y="478" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >2. Improving charge distribution</text>
-<text x="24" y="499" font-size="12" fill="#526475" font-weight="400" text-anchor="start" >Greater unequal retained-charge magnitudes can increase the calculated</text>
-<text x="24" y="515" font-size="12" fill="#526475" font-weight="400" text-anchor="start" >force at a fixed idealized electrical-energy proxy, with diminishing returns.</text>
-<line x1="65" y1="681" x2="611" y2="681" stroke="#DDE6EB" stroke-width="1"/>
-<text x="55" y="685" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >0.0</text>
-<line x1="65" y1="635" x2="611" y2="635" stroke="#DDE6EB" stroke-width="1"/>
-<text x="55" y="639" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >0.1</text>
-<line x1="65" y1="589" x2="611" y2="589" stroke="#DDE6EB" stroke-width="1"/>
-<text x="55" y="593" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >0.2</text>
-<line x1="65" y1="543" x2="611" y2="543" stroke="#DDE6EB" stroke-width="1"/>
-<text x="55" y="547" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >0.3</text>
-<path d="M65 543V681H611" fill="none" stroke="#8096A3"/>
-<text x="29" y="612" font-size="11" fill="#18354B" font-weight="400" text-anchor="middle" transform="rotate(-90 29 612)">Conditional force (N)</text>
-<polyline points="80,634.31 165,608.3199999999999 250,593.6 335,584.4 420,574.74 505,566.92 590,564.62" fill="none" stroke="#0D9488" stroke-width="3"/>
-<circle cx="80" cy="634.31" r="4.5" fill="#0D9488"/>
-<text x="80" y="622.31" font-size="11" fill="#18354B" font-weight="700" text-anchor="middle" >0.102</text>
-<text x="80" y="700" font-size="11" fill="#526475" font-weight="400" text-anchor="middle" >1.5:1</text>
-<circle cx="165" cy="608.3199999999999" r="4.5" fill="#0D9488"/>
-<text x="165" y="596.3199999999999" font-size="11" fill="#18354B" font-weight="700" text-anchor="middle" >0.158</text>
-<text x="165" y="700" font-size="11" fill="#526475" font-weight="400" text-anchor="middle" >2:1</text>
-<circle cx="250" cy="593.6" r="4.5" fill="#0D9488"/>
-<text x="250" y="581.6" font-size="11" fill="#18354B" font-weight="700" text-anchor="middle" >0.190</text>
-<text x="250" y="700" font-size="11" fill="#526475" font-weight="400" text-anchor="middle" >2.5:1</text>
-<circle cx="335" cy="584.4" r="4.5" fill="#0D9488"/>
-<text x="335" y="572.4" font-size="11" fill="#18354B" font-weight="700" text-anchor="middle" >0.210</text>
-<text x="335" y="700" font-size="11" fill="#526475" font-weight="400" text-anchor="middle" >3:1</text>
-<circle cx="420" cy="574.74" r="4.5" fill="#0D9488"/>
-<text x="420" y="562.74" font-size="11" fill="#18354B" font-weight="700" text-anchor="middle" >0.231</text>
-<text x="420" y="700" font-size="11" fill="#526475" font-weight="400" text-anchor="middle" >4:1</text>
-<circle cx="505" cy="566.92" r="4.5" fill="#0D9488"/>
-<text x="505" y="554.92" font-size="11" fill="#18354B" font-weight="700" text-anchor="middle" >0.248</text>
-<text x="505" y="700" font-size="11" fill="#526475" font-weight="400" text-anchor="middle" >6:1</text>
-<circle cx="590" cy="564.62" r="4.5" fill="#0D9488"/>
-<text x="590" y="552.62" font-size="11" fill="#18354B" font-weight="700" text-anchor="middle" >0.253</text>
-<text x="590" y="700" font-size="11" fill="#526475" font-weight="400" text-anchor="middle" >8:1</text>
-<text x="335" y="718" font-size="12" fill="#18354B" font-weight="400" text-anchor="middle" >Ratio of retained-charge magnitudes</text>
-<text x="25" y="744" font-size="13" fill="#18354B" font-weight="700" text-anchor="start" >How would you increase thrust?</text>
-<text x="25" y="763" font-size="12" fill="#526475" font-weight="400" text-anchor="start" >• Redistribute retained charge to strengthen the asymmetric response.</text>
-<text x="25" y="780" font-size="12" fill="#526475" font-weight="400" text-anchor="start" >• Optimize plate spacing and the alignment of material axes.</text>
-<text x="25" y="797" font-size="12" fill="#526475" font-weight="400" text-anchor="start" >• Improve charge retention and investigate collective reinforcement.</text>
-<text x="24" y="829" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >3. How high could 48 plates go?</text>
-<text x="24" y="849" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >Original conditional scenarios, scaled to the selected experimental baseline</text>
-<text x="25" y="879" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >Additive baseline</text>
-<text x="613" y="879" font-size="12" fill="#18354B" font-weight="700" text-anchor="end" >0.102 N</text>
-<rect x="25" y="885" width="588" height="7" rx="2" fill="#E4EEF0"/>
-<rect x="25" y="885" width="6.631333333333334" height="7" rx="2" fill="#60A5FA"/>
-<text x="25" y="911" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >Charge redistribution</text>
-<text x="613" y="911" font-size="12" fill="#18354B" font-weight="700" text-anchor="end" >0.210 N</text>
-<rect x="25" y="917" width="588" height="7" rx="2" fill="#E4EEF0"/>
-<rect x="25" y="917" width="13.719999999999999" height="7" rx="2" fill="#60A5FA"/>
-<text x="25" y="943" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >Optimized pair spacing</text>
-<text x="613" y="943" font-size="12" fill="#18354B" font-weight="700" text-anchor="end" >0.339 N</text>
-<rect x="25" y="949" width="588" height="7" rx="2" fill="#E4EEF0"/>
-<rect x="25" y="949" width="22.148000000000003" height="7" rx="2" fill="#60A5FA"/>
-<text x="25" y="975" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >Collective overlap</text>
-<text x="613" y="975" font-size="12" fill="#18354B" font-weight="700" text-anchor="end" >0.786 N</text>
-<rect x="25" y="981" width="588" height="7" rx="2" fill="#E4EEF0"/>
-<rect x="25" y="981" width="51.352000000000004" height="7" rx="2" fill="#0D9488"/>
-<text x="25" y="1007" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >Strong collective overlap</text>
-<text x="613" y="1007" font-size="12" fill="#18354B" font-weight="700" text-anchor="end" >2.400 N</text>
-<rect x="25" y="1013" width="588" height="7" rx="2" fill="#E4EEF0"/>
-<rect x="25" y="1013" width="156.8" height="7" rx="2" fill="#0D9488"/>
-<text x="25" y="1039" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >Extreme collective overlap</text>
-<text x="613" y="1039" font-size="12" fill="#18354B" font-weight="700" text-anchor="end" >9.000 N</text>
-<rect x="25" y="1045" width="588" height="7" rx="2" fill="#E4EEF0"/>
-<rect x="25" y="1045" width="588" height="7" rx="2" fill="#0D9488"/>
-<rect x="24" y="1070" width="592" height="42" rx="5" fill="#FFF2DD"/>
-<text x="36" y="1087" font-size="12" fill="#854D0E" font-weight="700" text-anchor="start" >9 N is a speculative simulation, not a demonstrated maximum.</text>
-<text x="36" y="1103" font-size="11" fill="#854D0E" font-weight="400" text-anchor="start" >Absolute force depends on unmeasured field properties and calibration assumptions.</text>
-<text x="24" y="1140" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >4. Optimized plate layouts</text>
-<rect x="25" y="1156" width="11" height="16" rx="1" fill="#60A5FA"/>
-<text x="43" y="1169" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >1Q · Low charge</text>
-<rect x="210" y="1156" width="11" height="16" rx="1" fill="#0D9488"/>
-<text x="228" y="1169" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >8Q · High charge</text>
-<text x="613" y="1169" font-size="12" fill="#18354B" font-weight="700" text-anchor="end" >1:8 ratio</text>
-<text x="25" y="1190" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >Plate face: 10 in² · 80.3 × 80.3 mm square equivalent · Parallel material axes</text>
-<text x="25" y="1224" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >2 plates</text>
-<text x="25" y="1240" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >1 pair</text>
-<rect x="27" y="1247" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="68.5" y="1247" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<text x="25" y="1286" font-size="12" fill="#18354B" font-weight="700" text-anchor="start" >Within: 0.415ℓ · Between: — · Span: 0.415ℓ</text>
-<text x="25" y="1300" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >At ℓ = 10 mm: 4.15 / — / 4.15 mm</text>
-<text x="612" y="1230" font-size="25" fill="#0D9488" font-weight="700" text-anchor="end" >1.0×</text>
-<text x="612" y="1247" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >Optimized single-pair force</text>
-<text x="612" y="1262" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >Additive only: 1×</text>
-<line x1="24" y1="1305" x2="616" y2="1305" stroke="#DDE6EB" stroke-width="1"/>
-<text x="25" y="1326" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >8 plates</text>
-<text x="25" y="1342" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >4 pairs</text>
-<rect x="27" y="1349" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="50" y="1349" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="55" y="1349" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="78" y="1349" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="83" y="1349" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="106" y="1349" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="111.00000000000001" y="1349" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="134" y="1349" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<text x="25" y="1388" font-size="12" fill="#18354B" font-weight="700" text-anchor="start" >Within: 0.230ℓ · Between: 0.05ℓ · Span: 1.070ℓ</text>
-<text x="25" y="1402" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >At ℓ = 10 mm: 2.30 / 0.50 / 10.70 mm</text>
-<text x="612" y="1332" font-size="25" fill="#0D9488" font-weight="700" text-anchor="end" >170.1×</text>
-<text x="612" y="1349" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >Optimized single-pair force</text>
-<text x="612" y="1364" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >Additive only: 4×</text>
-<line x1="24" y1="1407" x2="616" y2="1407" stroke="#DDE6EB" stroke-width="1"/>
-<text x="25" y="1428" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >12 plates</text>
-<text x="25" y="1444" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >6 pairs</text>
-<rect x="27" y="1451" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="51" y="1451" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="56" y="1451" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="80" y="1451" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="85" y="1451" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="109" y="1451" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="113.99999999999999" y="1451" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="138" y="1451" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="143" y="1451" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="167" y="1451" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="172" y="1451" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="196" y="1451" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<text x="25" y="1490" font-size="12" fill="#18354B" font-weight="700" text-anchor="start" >Within: 0.240ℓ · Between: 0.05ℓ · Span: 1.690ℓ</text>
-<text x="25" y="1504" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >At ℓ = 10 mm: 2.40 / 0.50 / 16.90 mm</text>
-<text x="612" y="1434" font-size="25" fill="#0D9488" font-weight="700" text-anchor="end" >342.2×</text>
-<text x="612" y="1451" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >Optimized single-pair force</text>
-<text x="612" y="1466" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >Additive only: 6×</text>
-<line x1="24" y1="1509" x2="616" y2="1509" stroke="#DDE6EB" stroke-width="1"/>
-<text x="25" y="1530" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >24 plates</text>
-<text x="25" y="1546" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >12 pairs</text>
-<rect x="27" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="53.5" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="58.5" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="85" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="90" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="116.5" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="121.5" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="148" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="153" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="179.5" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="184.5" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="211" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="216" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="242.50000000000003" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="247.5" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="274" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="279" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="305.5" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="310.5" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="337" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="342" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="368.5" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<rect x="373.5" y="1553" width="2.6" height="24" rx="0" fill="#60A5FA"/>
-<rect x="400" y="1553" width="2.6" height="24" rx="0" fill="#0D9488"/>
-<text x="25" y="1592" font-size="12" fill="#18354B" font-weight="700" text-anchor="start" >Within: 0.265ℓ · Between: 0.05ℓ · Span: 3.730ℓ</text>
-<text x="25" y="1606" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >At ℓ = 10 mm: 2.65 / 0.50 / 37.30 mm</text>
-<text x="612" y="1536" font-size="25" fill="#0D9488" font-weight="700" text-anchor="end" >504.7×</text>
-<text x="612" y="1553" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >Optimized single-pair force</text>
-<text x="612" y="1568" font-size="11" fill="#526475" font-weight="400" text-anchor="end" >Additive only: 12×</text>
-<line x1="24" y1="1611" x2="616" y2="1611" stroke="#DDE6EB" stroke-width="1"/>
-<text x="25" y="1633" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >These multiples use the optimized 1:8 pair as reference. They cannot be</text>
-<text x="25" y="1648" font-size="11" fill="#526475" font-weight="400" text-anchor="start" >directly applied to the earlier experimental baseline without new calibration.</text>
-<text x="24" y="1679" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >5. What is collective overlap?</text>
-<text x="169" y="1700" font-size="13" fill="#18354B" font-weight="700" text-anchor="middle" >Independent responses</text>
-<text x="468" y="1700" font-size="13" fill="#18354B" font-weight="700" text-anchor="middle" >Overlapping responses</text>
-<ellipse cx="69" cy="1750" rx="36" ry="39" fill="#0D9488" opacity="0.12"/>
-<ellipse cx="69" cy="1750" rx="23" ry="31" fill="#0D9488" opacity="0.16"/>
-<rect x="66" y="1718" width="6" height="64" rx="0" fill="#0D9488"/>
-<ellipse cx="169" cy="1750" rx="36" ry="39" fill="#0D9488" opacity="0.12"/>
-<ellipse cx="169" cy="1750" rx="23" ry="31" fill="#0D9488" opacity="0.16"/>
-<rect x="166" y="1718" width="6" height="64" rx="0" fill="#0D9488"/>
-<ellipse cx="269" cy="1750" rx="36" ry="39" fill="#0D9488" opacity="0.12"/>
-<ellipse cx="269" cy="1750" rx="23" ry="31" fill="#0D9488" opacity="0.16"/>
-<rect x="266" y="1718" width="6" height="64" rx="0" fill="#0D9488"/>
-<ellipse cx="422" cy="1750" rx="65" ry="39" fill="#0D9488" opacity="0.13"/>
-<ellipse cx="422" cy="1750" rx="42" ry="31" fill="#0D9488" opacity="0.16"/>
-<ellipse cx="468" cy="1750" rx="65" ry="39" fill="#0D9488" opacity="0.13"/>
-<ellipse cx="468" cy="1750" rx="42" ry="31" fill="#0D9488" opacity="0.16"/>
-<ellipse cx="514" cy="1750" rx="65" ry="39" fill="#0D9488" opacity="0.13"/>
-<ellipse cx="514" cy="1750" rx="42" ry="31" fill="#0D9488" opacity="0.16"/>
-<rect x="419" y="1718" width="6" height="64" rx="0" fill="#0D9488"/>
-<rect x="465" y="1718" width="6" height="64" rx="0" fill="#0D9488"/>
-<rect x="511" y="1718" width="6" height="64" rx="0" fill="#0D9488"/>
-<text x="25" y="1811" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >The hypothetical field interactions extend beyond each plate. When these</text>
-<text x="25" y="1827" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >regions overlap, the nonlinear response can reinforce or cancel. The shaded</text>
-<text x="25" y="1843" font-size="12" fill="#18354B" font-weight="400" text-anchor="start" >regions illustrate the concept, not a measured field shape.</text>
-<text x="24" y="1870" font-size="15" fill="#18354B" font-weight="700" text-anchor="start" >Is an odd or even number of plates better?</text>
-<text x="24" y="1890" font-size="12" fill="#526475" font-weight="400" text-anchor="start" >Even numbers preserve complete asymmetric pairs. Odd numbers may create</text>
-<text x="24" y="1906" font-size="12" fill="#526475" font-weight="400" text-anchor="start" >mirror symmetry and cancellation. Charge order matters more than parity.</text>
-<text x="24" y="1937" font-size="19" fill="#18354B" font-weight="700" text-anchor="start" >6. Understanding the terminology</text>
-<text x="25" y="1960" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Thrust (N or mN)</text>
-<text x="193" y="1960" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >Directional force; 1 N equals 1,000 millinewtons.</text>
-<text x="25" y="1982" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Retained charge</text>
-<text x="193" y="1982" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >Charge held within or by the dielectric material.</text>
-<text x="25" y="2004" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Charge ratio (1:8)</text>
-<text x="193" y="2004" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >One plate has eight times the charge magnitude of the other.</text>
-<text x="25" y="2026" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Pair or set</text>
-<text x="193" y="2026" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >One low-charge plate and one high-charge plate.</text>
-<text x="25" y="2048" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Interaction range (ℓ)</text>
-<text x="193" y="2048" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >Unknown characteristic distance of the proposed interaction.</text>
-<text x="25" y="2070" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Centre spacing / span</text>
-<text x="193" y="2070" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >Distances between response sites; not actual surface clearance.</text>
-<text x="25" y="2092" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Material axes</text>
-<text x="193" y="2092" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >Preferred directions of a material's anisotropic response.</text>
-<text x="25" y="2114" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Additive / nonlinear</text>
-<text x="193" y="2114" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >Independent forces sum; interacting responses can amplify or cancel.</text>
-<text x="25" y="2136" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Force multiple</text>
-<text x="193" y="2136" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >Calculated normalized force divided by optimized pair response.</text>
-<text x="25" y="2158" font-size="11.5" fill="#18354B" font-weight="700" text-anchor="start" >Energy proxy</text>
-<text x="193" y="2158" font-size="11.5" fill="#526475" font-weight="400" text-anchor="start" >Sum of squared local fields, not verified total device energy.</text>
-<rect x="24" y="2183" width="592" height="42" rx="6" fill="#18354B"/>
-<text x="36" y="2200" font-size="12" fill="#7DD3D7" font-weight="700" text-anchor="start" >PT3.51 is an unvalidated theoretical model.</text>
-<text x="36" y="2216" font-size="11" fill="#FFFFFF" font-weight="400" text-anchor="start" >Interaction range is unknown. All example dimensions and enhancements are conditional.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="920" viewBox="0 0 1160 920" font-family="Arial,sans-serif" role="img"><title>Conditional geometry study</title><rect width="1160" height="920" fill="#f8fafc"/>
+<text x="36" y="44" fill="#16324a" font-size="30" font-weight="700">PT3.51 | spatial layout, charge contrast and overlap</text>
+<text x="36" y="74" fill="#16324a" font-size="17" font-weight="400">Best sampled layouts (fixed per-pair response proxy) · lengths in unknown interaction range ℓ</text>
+<text x="36" y="100" fill="#16324a" font-size="14" font-weight="400">L = weak response tag     H = strong response tag     Each colored bar = one mathematical response site, not necessarily a physical plate.</text>
+<rect x="36" y="115" width="14" height="18" rx="4" fill="#277da1" stroke="none"/>
+<text x="56" y="129" fill="#16324a" font-size="13" font-weight="400">L</text>
+<rect x="83" y="115" width="14" height="18" rx="4" fill="#d97732" stroke="none"/>
+<text x="103" y="129" fill="#16324a" font-size="13" font-weight="400">H</text>
+<text x="250" y="129" fill="#16324a" font-size="13" font-weight="400">Within-pair distance / between-pair distance</text>
+<text x="733" y="129" fill="#16324a" font-size="13" font-weight="400">Ratio | normalized force vs 2-site set</text>
+<rect x="30" y="150" width="1100" height="82" rx="4" fill="white" stroke="#d5dfe8"/>
+<text x="48" y="177" fill="#16324a" font-size="20" font-weight="700">2 sites</text>
+<rect x="215.0" y="163" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="305.0" y="163" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<text x="215" y="208" fill="#16324a" font-size="15" font-weight="400">within 0.45 ℓ / between 0.00 ℓ</text>
+<text x="735" y="180" fill="#16324a" font-size="18" font-weight="700">8:1 field magnitude proxy | 1×</text>
+<text x="735" y="208" fill="#16324a" font-size="14" font-weight="400">Fixed total tag proxy: 1× (separate layout)</text>
+<rect x="30" y="244" width="1100" height="82" rx="4" fill="white" stroke="#d5dfe8"/>
+<text x="48" y="271" fill="#16324a" font-size="20" font-weight="700">8 sites</text>
+<rect x="215.0" y="257" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="255.0" y="257" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="265.0" y="257" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="305.0" y="257" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="315.0" y="257" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="355.0" y="257" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="365.0" y="257" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="405.0" y="257" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<text x="215" y="302" fill="#16324a" font-size="15" font-weight="400">within 0.20 ℓ / between 0.05 ℓ</text>
+<text x="735" y="274" fill="#16324a" font-size="18" font-weight="700">8:1 field magnitude proxy | 168×</text>
+<text x="735" y="302" fill="#16324a" font-size="14" font-weight="400">Fixed total tag proxy: 46.7× (separate layout)</text>
+<rect x="30" y="338" width="1100" height="82" rx="4" fill="white" stroke="#d5dfe8"/>
+<text x="48" y="365" fill="#16324a" font-size="20" font-weight="700">12 sites</text>
+<rect x="215.0" y="351" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="255.0" y="351" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="265.0" y="351" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="305.0" y="351" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="315.0" y="351" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="355.0" y="351" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="365.0" y="351" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="405.0" y="351" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="415.0" y="351" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="455.0" y="351" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="465.0" y="351" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="505.0" y="351" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<text x="215" y="396" fill="#16324a" font-size="15" font-weight="400">within 0.20 ℓ / between 0.05 ℓ</text>
+<text x="735" y="368" fill="#16324a" font-size="18" font-weight="700">8:1 field magnitude proxy | 334×</text>
+<text x="735" y="396" fill="#16324a" font-size="14" font-weight="400">Fixed total tag proxy: 60× (separate layout)</text>
+<rect x="30" y="432" width="1100" height="82" rx="4" fill="white" stroke="#d5dfe8"/>
+<text x="48" y="459" fill="#16324a" font-size="20" font-weight="700">24 sites</text>
+<rect x="215.0" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="246.0843373493976" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="251.26506024096386" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="282.34939759036143" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="287.5301204819277" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="318.6144578313253" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="323.7951807228916" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="354.87951807228916" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="360.06024096385545" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="391.144578313253" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="396.3253012048193" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="427.4096385542168" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="432.5903614457831" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="463.6746987951807" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="468.855421686747" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="499.93975903614455" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="505.12048192771084" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="536.2048192771084" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="541.3855421686746" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="572.4698795180723" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="577.6506024096386" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="608.7349397590361" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="613.9156626506024" y="445" width="5" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="645.0" y="445" width="5" height="22" rx="4" fill="#d97732" stroke="none"/>
+<text x="215" y="490" fill="#16324a" font-size="15" font-weight="400">within 0.30 ℓ / between 0.05 ℓ</text>
+<text x="735" y="462" fill="#16324a" font-size="18" font-weight="700">8:1 field magnitude proxy | 496×</text>
+<text x="735" y="490" fill="#16324a" font-size="14" font-weight="400">Fixed total tag proxy: 43.3× (separate layout)</text>
+<rect x="30" y="526" width="1100" height="82" rx="4" fill="white" stroke="#d5dfe8"/>
+<text x="48" y="553" fill="#16324a" font-size="20" font-weight="700">48 sites</text>
+<rect x="215.0" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="230.44910179640718" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="233.0239520958084" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="248.47305389221557" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="251.04790419161677" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="266.49700598802394" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="269.07185628742513" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="284.52095808383234" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="287.09580838323353" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="302.54491017964074" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="305.11976047904193" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="320.5688622754491" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="323.14371257485027" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="338.5928143712575" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="341.16766467065867" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="356.6167664670659" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="359.19161676646706" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="374.6407185628742" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="377.21556886227546" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="392.66467065868267" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="395.23952095808386" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="410.688622754491" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="413.2634730538922" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="428.7125748502994" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="431.2874251497006" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="446.7365269461078" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="449.311377245509" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="464.76047904191614" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="467.33532934131733" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="482.78443113772454" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="485.3592814371258" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="500.80838323353294" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="503.3832335329341" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="518.8323353293413" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="521.4071856287426" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="536.8562874251497" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="539.4311377245509" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="554.8802395209582" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="557.4550898203593" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="572.9041916167664" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="575.4790419161677" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="590.9281437125749" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="593.502994011976" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="608.9520958083833" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="611.5269461077844" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="626.9760479041915" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<rect x="629.5508982035929" y="539" width="3" height="22" rx="4" fill="#277da1" stroke="none"/>
+<rect x="645.0" y="539" width="3" height="22" rx="4" fill="#d97732" stroke="none"/>
+<text x="215" y="584" fill="#16324a" font-size="15" font-weight="400">within 0.30 ℓ / between 0.05 ℓ</text>
+<text x="735" y="556" fill="#16324a" font-size="18" font-weight="700">8:1 field magnitude proxy | 517×</text>
+<text x="735" y="584" fill="#16324a" font-size="14" font-weight="400">Fixed total tag proxy: 22.3× (separate layout)</text>
+<text x="36" y="650" fill="#16324a" font-size="22" font-weight="700">What do these results mean?</text>
+<text x="36" y="682" fill="#16324a" font-size="16" font-weight="400">Collective overlap: kernels from different sites add before nonlinear response; overlap can reinforce or cancel.</text>
+<text x="36" y="709" fill="#16324a" font-size="16" font-weight="400">How do we increase the modeled force?  Vary site separation, relative tag magnitude and ordered orientation together.</text>
+<text x="36" y="736" fill="#16324a" font-size="16" font-weight="400">Odd or even?  No universal advantage. Odd counts leave one group unmatched; see sampled neighbor-count results.</text>
+<text x="36" y="763" fill="#16324a" font-size="16" font-weight="400">100% of what?  1× = best sampled two-site set under the same resource convention, not measured thrust.</text>
+<text x="36" y="800" fill="#16324a" font-size="16" font-weight="700">No manufacturing dimensions or newtons can be inferred without the unknown interaction range and force scale.</text>
+<text x="36" y="830" fill="#16324a" font-size="15" font-weight="400">Geometry in ℓ units is illustrative; plate dimensions, relative absolute charge, efficiency and operating limits are uncalibrated.</text>
+<text x="36" y="867" fill="#16324a" font-size="15" font-weight="400">Full grid, fixed-total comparisons, sensitivity, and convergence checks: docs/geometry-exploration.md</text>
 </svg>

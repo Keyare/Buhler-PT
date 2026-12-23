@@ -38,6 +38,8 @@ PT3.51 predicts that changing the arrangement of electrically prepared layers �
 
 ![Separate geometry exploration: conditional predictions for charge asymmetry, layer spacing, and collective overlap](figures/pt351-plate-configuration-guide.svg)
 
+The finite grid tested 2,376 static configurations. The best sampled 48-site candidate yields approximately 517 times the tiny two-site model baseline with constant per-pair tag proxy; with constant total tag proxy it yields 22.3 times that baseline, less than the corresponding 12-site candidate (60.0 times). These large ratios are normalized mathematical responses, not measured force gains or efficiency; their dependence on the hypothetical interaction and the small denominator is substantial.
+
 The independent preprint and its original verification package use only synthetic model inputs. The comparison data and the geometry exploration are separate from the core theory.
 
 **Related technical study — [Proposed radio-frequency (RF) control](docs/rf-stack-control.md).** RF means periodically changing an electrical drive; phase describes the timing difference between layer groups. In one assumed finite-rate response model, varying phase can reinforce, suppress or reverse the calculated signed mean force. An original sampled 24-site configuration gives a 1.870× normalized response relative to its own moderately imbalanced static baseline. The expanded joint geometry/RF screen found 2.529× relative to that candidate's own static baseline; both remain below the original strongly imbalanced static example in absolute normalized force. No universal enhancement or established physical operating frequency follows. See the linked supplement for mathematics, comparison plots and tests.
@@ -128,7 +130,7 @@ Here the angle between the modeled preferred material directions changes while t
 
 | Claim | Status |
 |---|---|
-| Native Python verification and PDF compilation | Passed; all three papers built and inspected ([record](pdfs/README.md)) |
+| Native Python verification and PDF compilation | Passed; all three papers compiled and every page rendered ([record](pdfs/README.md)) |
 | Closed-loop force and symmetry conditions | Derived within the assumed open-system model |
 | Electrostatic endpoint and charge-profile constraints | Derived for ideal planar geometry |
 | Actual coupling between trapped charge and the proposed tensor | Hypothesis; measure independently |
