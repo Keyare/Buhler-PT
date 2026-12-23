@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="630" viewBox="0 0 980 630" font-family="Arial,sans-serif" role="img"><title>Conditional RF waveform-shape response</title><rect width="980" height="630" fill="white"/>
+<text x="28" y="38" font-size="27" fill="#18354b" font-weight="700" text-anchor="start">RF waveform shape changes the calculated response</text>
+<text x="28" y="66" font-size="16" fill="#18354b" font-weight="400" text-anchor="start">24 response sites · equal mean tags · within 0.265ℓ, between 0.05ℓ · normalized quantities only</text>
+<text x="28" y="101" font-size="15" fill="#18354b" font-weight="400" text-anchor="start">Solid: quasistatic (Ω=0)     Dashed: finite rate (Ω=100)</text>
+<line x1="92.0" y1="132" x2="92.0" y2="554" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="92.0" y="578" font-size="13" fill="#18354b" font-weight="400" text-anchor="middle">-90</text>
+<line x1="186.0" y1="132" x2="186.0" y2="554" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="186.0" y="578" font-size="13" fill="#18354b" font-weight="400" text-anchor="middle">-60</text>
+<line x1="280.0" y1="132" x2="280.0" y2="554" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="280.0" y="578" font-size="13" fill="#18354b" font-weight="400" text-anchor="middle">-30</text>
+<line x1="374.0" y1="132" x2="374.0" y2="554" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="374.0" y="578" font-size="13" fill="#18354b" font-weight="400" text-anchor="middle">0</text>
+<line x1="468.0" y1="132" x2="468.0" y2="554" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="468.0" y="578" font-size="13" fill="#18354b" font-weight="400" text-anchor="middle">30</text>
+<line x1="562.0" y1="132" x2="562.0" y2="554" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="562.0" y="578" font-size="13" fill="#18354b" font-weight="400" text-anchor="middle">60</text>
+<line x1="656.0" y1="132" x2="656.0" y2="554" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="656.0" y="578" font-size="13" fill="#18354b" font-weight="400" text-anchor="middle">90</text>
+<line x1="750.0" y1="132" x2="750.0" y2="554" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="750.0" y="578" font-size="13" fill="#18354b" font-weight="400" text-anchor="middle">120</text>
+<line x1="938.0" y1="132" x2="938.0" y2="554" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="938.0" y="578" font-size="13" fill="#18354b" font-weight="400" text-anchor="middle">180</text>
+<line x1="92" y1="554.0" x2="938" y2="554.0" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="84" y="559.0" font-size="13" fill="#18354b" font-weight="400" text-anchor="end">-6.85</text>
+<line x1="92" y1="448.5" x2="938" y2="448.5" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="84" y="453.5" font-size="13" fill="#18354b" font-weight="400" text-anchor="end">-3.43</text>
+<line x1="92" y1="343.0" x2="938" y2="343.0" stroke="#91a6b1" stroke-width="1" stroke-dasharray=""/>
+<text x="84" y="348.0" font-size="13" fill="#18354b" font-weight="400" text-anchor="end">0.00</text>
+<line x1="92" y1="237.5" x2="938" y2="237.5" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="84" y="242.5" font-size="13" fill="#18354b" font-weight="400" text-anchor="end">3.43</text>
+<line x1="92" y1="132.0" x2="938" y2="132.0" stroke="#d3dfe4" stroke-width="1" stroke-dasharray=""/>
+<text x="84" y="137.0" font-size="13" fill="#18354b" font-weight="400" text-anchor="end">6.85</text>
+<text x="480" y="100" font-size="13" fill="#274c77" font-weight="700" text-anchor="start">sinusoid</text>
+<polyline points="92.00,343.00 186.00,343.00 280.00,343.00 374.00,343.00 468.00,343.00 562.00,343.00 656.00,343.00 750.00,343.00 938.00,343.00" fill="none" stroke="#274c77" stroke-width="2.7" stroke-dasharray=""/>
+<polyline points="92.00,529.73 186.00,511.46 280.00,442.73 374.00,343.00 468.00,243.27 562.00,174.54 656.00,156.27 750.00,188.56 938.00,343.00" fill="none" stroke="#274c77" stroke-width="2.7" stroke-dasharray="7 4"/>
+<text x="635" y="100" font-size="13" fill="#c55a32" font-weight="700" text-anchor="start">asymmetric +90</text>
+<polyline points="92.00,349.41 186.00,346.07 280.00,343.51 374.00,343.00 468.00,342.49 562.00,339.93 656.00,336.59 750.00,335.18 938.00,343.00" fill="none" stroke="#c55a32" stroke-width="2.7" stroke-dasharray=""/>
+<polyline points="92.00,483.34 186.00,499.17 280.00,451.89 374.00,343.00 468.00,234.11 562.00,186.83 656.00,202.66 750.00,245.98 938.00,343.00" fill="none" stroke="#c55a32" stroke-width="2.7" stroke-dasharray="7 4"/>
+<text x="790" y="100" font-size="13" fill="#187f79" font-weight="700" text-anchor="start">asymmetric -90</text>
+<polyline points="92.00,336.59 186.00,339.93 280.00,342.49 374.00,343.00 468.00,343.51 562.00,346.07 656.00,349.41 750.00,350.82 938.00,343.00" fill="none" stroke="#187f79" stroke-width="2.7" stroke-dasharray=""/>
+<polyline points="92.00,510.45 186.00,517.02 280.00,458.06 374.00,343.00 468.00,227.94 562.00,168.98 656.00,175.55 750.00,218.84 938.00,343.00" fill="none" stroke="#187f79" stroke-width="2.7" stroke-dasharray="7 4"/>
+<text x="515.0" y="606" font-size="16" fill="#18354b" font-weight="400" text-anchor="middle">Relative waveform phase (degrees)</text>
+<text x="23" y="343.0" transform="rotate(-90 23 343.0)" font-size="16" text-anchor="middle" fill="#18354b">Signed normalized force × 1000</text>
+<text x="28" y="625" font-size="12" fill="#18354b" font-weight="400" text-anchor="start">Prescribed local electrical proxy, not a measured RF operating frequency, force, or energy efficiency.</text>
+</svg>
