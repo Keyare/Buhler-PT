@@ -6,6 +6,21 @@ The hypothesis has three distinct levels. A mathematical demonstration verifies 
 
 The suggested physical experiments below are **research protocols for appropriately equipped, qualified laboratories**, not construction instructions. Work with charged dielectrics, vacuum equipment, optical sources, radio-frequency equipment and stored electrical energy requires institutionally approved equipment, risk assessment, procedures and trained operators. The synthetic charge patterns are mathematical targets, not instructions for injecting charge or selecting a voltage. Use the simulation program if the necessary lab and safety controls are unavailable. No required physical apparatus has yet been established.
 
+
+## Validation roadmap
+
+![Validation roadmap: verify mathematics, characterize preparation and candidate response, freeze predictions, compare blinded forces, close energy and momentum accounts, then replicate](../figures/validation-roadmap.svg)
+
+1. **Mathematical verification:** reproduce the stated computational results and symmetry checks.
+2. **Precursors and candidate characterization:** establish measurable electrical profiles and instrument limits, identify a candidate interaction, and determine its material coupling, state dynamics and rate/force scales independently. Some precursor work can proceed before a carrier is identified.
+3. **Discriminating experiment:** freeze a signed prediction and its uncertainty, then measure only with blinded controls and matched configurations.
+4. **Independent replication:** account for reaction and energy, retain and report negative outcomes, and have another laboratory reproduce the result.
+
+If a candidate carrier is not yet identified, useful preliminary work includes checking the charge-depth preparation and matching, documenting sensor sensitivity and parasitic couplings, testing the deterministic mathematics against an independent implementation, and measuring real dielectric frequency response. None of those steps alone validates the proposed force. The roadmap is an evidence sequence, not an assertion that a specific facility or device exists.
+
+The initial physical research can follow several lines of investigation without presupposing the carrier. Once a particular implementation is claimed as a test of PT3.51, freeze its measurable interpretation and domain.
+
+
 ## Stage 0 — Reproduce the mathematics
 
 1. Clone the repository or download its source. Install Python 3.10 or newer. No third-party packages are required.
@@ -19,9 +34,20 @@ The suggested physical experiments below are **research protocols for appropriat
 
 **Expected checks:** the A/B mirror has opposite force, C has zero at zero bias, and drive-off and equal-tag controls are numerical nulls. Failure of a numerical assertion requires debugging or revising the mathematics before moving to experimental claims.
 
+### Independent precursor checks before a field is identified
+
+These checks can proceed without making a PT3.51 force claim; stop any extrapolation from their results to absolute thrust until the corresponding coupling has been identified.
+
+| Precursor | Measure and compare | What it establishes |
+|---|---|---|
+| Charge-state measurement | Compare independently calibrated depth-profile reconstructions, electrode charge, terminal voltage, and retention over time. Demonstrate repeatability and spatial resolution with known or otherwise characterized preparations. | Electrical input to a later model is measurable; no carrier implied. |
+| Geometry and preparation | Record actual site candidates, electrode/dielectric geometry, charge order, material axes, relative spacing, repeatability and losses. Test whether equal-overall-property preparations can be assembled and verified. | Geometry and matching constraints; no interaction-length calibration or thrust prediction yet. |
+| Instrument false-positive map | Characterize inactive fixture and instrument response to voltage/current/RF leakage, temperature, vibration, pressure and support/cable configuration using approved calibration procedures. Define minimum resolvable signed contrasts and drift. | A control/equivalence budget for a future force test, not detection of an anomalous channel. |
+| Dielectric frequency response | Measure complex electrical transfer functions, dissipation and actual local fields/phase across the instrument's calibrated band. Compare independently measured response with terminal readings. | Relevant electrical preparation and artifact characterization; no hidden-field rate or force scale. |
+
 ## Stage 1 — Identify and characterize a real physical interaction
 
-Before any proposed force test, identify a **candidate carrier** and a concrete material-sensitive response operator. This is the major unresolved prerequisite; neither the theory nor any of its charts identifies such a carrier. The following checklist concerns verification of a sufficiently developed candidate. Where a candidate requires a different effective model, document it as a separate variant with its own quantitative verification and falsification criteria.
+Before attributing a force test to an identified implementation of PT3.51, identify a **candidate carrier** and a concrete material-sensitive response operator. Exploratory force measurements may characterize backgrounds or generate hypotheses, but they do not calibrate an unidentified carrier or independently validate the proposed magnitude. This is the major unresolved prerequisite; neither the theory nor any of its charts identifies such a carrier. The following checklist concerns verification of a sufficiently developed candidate. Where a candidate requires a different effective model, document it as a separate variant with its own quantitative verification and falsification criteria.
 
 1. State what the carrier is, the relevant physical degrees of freedom, microscopic interaction Hamiltonian, governing equation or other explicitly defined dynamical framework (when available), and its predicted spatial range, symmetries and propagation behavior. A known externally supported driven medium can be an analogue; do not relabel it as a new field.
 2. Identify observable states plus and minus, how they are prepared and detected, their conditional mixing time, and means of separately varying two invariant controls. Establish a calibrated map from a real tensor observable to the hypothesis's dimensionless $`H`$; measuring an ordinary dielectric constant alone does not establish that map.
@@ -43,6 +69,10 @@ This stage tests the charge-distribution premise without reference to any claime
 6. Verify preparation at each bias and characterize its time dependence. Distinguish a floating isolated state from a verified zero-voltage clamp. Do not assume that removal of supply means zero electric field inside the dielectric.
 
 **Falsifiable premise:** for a specific calibrated implementation, if the material response is not consistent with the proposed even-in-local-field tag and structural tensor within declared uncertainty, reject that constitutive branch. If comparable charge states cannot be realized or independently measured at the required resolution, the matched-profile force test is inconclusive, not positive or negative evidence of the interaction.
+
+For charge-profile calibration, see Huang et al. (2014), [Calibration of pulsed electroacoustic method considering electrode–dielectric interface status and porosity](https://doi.org/10.7567/JJAP.53.106601). Electrode/interface contact, acoustic propagation and porosity can cause profile reconstruction errors. Deconvolve electrode and image-charge peaks where supported; quantify acoustic attenuation, dispersion, interface contact and spatial resolution, and validate against electrode charge and dielectric/trap measurements. Do not identify reversible polarization-bound charge and trapped injected charge solely from one depth trace.
+
+Independent controlled force studies useful for designing apparatus controls include [Tajmar and Schreiber (2020), Journal of Electrostatics 107, 103477](https://doi.org/10.1016/j.elstat.2020.103477) and [Tajmar et al. (2024), Scientific Reports 14, 19427](https://doi.org/10.1038/s41598-024-70286-w). Their steady-field tests provide comparison methods, limits and instrument/control lessons under their specific tested conditions. They do not test every possible retained-charge or externally driven implementation of PT3.51, identify its carrier, or select which physical framework is admissible. Use such studies for experimental discrimination, not as assumptions of the model.
 
 ## Stage 3 — Measure the population Hamiltonian and driven kinetics
 
@@ -77,6 +107,22 @@ F_{\rm pred}=-\rho_{\rm ext}\Theta A\oint p\,dw.
 ```
 
 The absolute scale must not be obtained by forcing this equation to reproduce the force data. The normalized response and the absolute normalization should be tested separately. If the scale cannot be independently measured, label the test sign/null-only and do not claim magnitude prediction. Preregister a reasonable uncertainty model, including calibration correlations. Do not change signs, geometry, model branch or unknown parameters after unblinding.
+
+### Preregistration and uncertainty plan
+
+Freeze the following in an immutable timestamped record before acquiring the confirmatory force dataset. Keep exploratory and confirmatory datasets distinct. When a model is revised after unblinding, test the revised version using new independently prepared, blinded holdout conditions.
+
+| Record | What to specify |
+|---|---|
+| Model and calibration | Exact commit, variant, parameter estimates from non-force measurements, operating regime, geometry, model equations, sign convention and predicted observables; include calculated uncertainty and numerical integration/convergence. |
+| Held-out contrasts | Which configurations are used for calibration, which are held out, one or more primary signed comparisons, null equivalence margins, predicted magnitudes or sign-only classes, and secondary exploratory analyses. |
+| Design and analysis | Independent preparation as the experimental replicate; randomized sequences, blinding, sample-size/power or resolution rationale, stopping rule, treatment of drift and temporal correlation, missing-data rules, predefined exclusions and multiplicity handling. |
+| Calibration and error budget | Instrument calibration, repeatability, mounting/alignment, environmental effects, common and independent uncertainties, covariance or sensitivity analysis, and margins for alternative artifact signals. Report measurement and model-prediction uncertainty separately and jointly where appropriate. |
+| Decision rules | Explicit pass/reject/inconclusive rules per frozen hypothesis; require adequate resolution for both nonzero contrasts and symmetry nulls. Report effect estimate, signed units, uncertainty, confidence or credible interval and all relevant raw data. |
+
+For uncertainty reporting, an independent methodological reference is the [JCGM Guide to the expression of uncertainty in measurement (JCGM 100:2008)](https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf/cb0ef43f-baa5-11cf-3f85-4dcd86f77bd6). It provides a framework for defining the quantity being measured and handling uncertainty components, not evidence for the proposed response. See also [NIST Technical Note 1297 (Taylor and Kuyatt, 1994)](https://www.nist.gov/pml/nist-technical-note-1297/nist-guidelines-evaluating-and-expressing-uncertainty-nist-measurement).
+
+Declare the required resolution before testing. A result is not a validated null merely because a difference is statistically nonsignificant. If the interval is too wide to discriminate the frozen prediction from zero, comparator effects or a protocol violation, classify it as inconclusive. If independent calibration is inadequate, do not use measured force to tune the absolute scale and then call that same force a validation.
 
 ## Stage 5 — Force tests and apparatus controls
 
@@ -124,6 +170,10 @@ Construct independently verified conditions with anisotropic response sites and 
 3. Where two cells are independently addressable and have a common verified linear relation between charge and field, vary the charge ratio at fixed total electric-field energy. Include equal charge as a null. Compare to the full integrals and the weak-response ratio limit; measure energy expenditure instead of treating ratios as efficiency.
 4. Compare aligned stacks and different spacings to separate additive independent responses from cross-cell interactions. Control external supports and dielectric/fringing fields; simple layer-count scaling does not identify an external interaction.
 
+5. Test plate/response-site parity as a **separate ordering contrast**, not a blanket odd-versus-even rule. Define beforehand how the modeled low/high response tags correspond to the realized physical elements. Select matched even and odd configurations, including a symmetric odd example, an asymmetric odd example, symmetric equal-tag controls, complete pairs, and order-reversed configurations. Compare within declared energy/proxy, end conditions, interaction area, and geometry groups. A comparison that necessarily changes element count, electrical preparation, stored energy or spacing is a distinct contrast; record these changes and calculate its own signed prediction. Include add-one and remove-one configurations with controlled endpoint preparation where feasible. Freeze model predictions for every configuration before force measurement.
+
+The [separate geometry exploration](geometry-exploration.md) proposes dimensionless layout hypotheses, not a fabrication prescription. Parity alone does not imply direction, a universal optimum or a fixed force multiplier.
+
 **Decision:** a valid physical mapping that fails the signed angle curve or symmetry controls rejects that calibrated branch. A measured direction change induced only by altered fixture or charging is not a material-axis test. A favorable relative ratio is not a prediction of absolute force or improved efficiency.
 
 ### T7. Finite-frequency and phase null
@@ -132,6 +182,9 @@ Construct independently verified conditions with anisotropic response sites and 
 2. Test a frozen set of phase lags; compare cycle-averaged signed response to the predicted all-phase null and characterize all frequency-dependent ordinary forces and pickup.
 3. Independently vary amplitude asymmetry, DC offset and frequency. For nonquasistatic cases integrate the measured master equation with specified phase and independently tested population dynamics. Record the actual drive dissipation, power, reaction, harmonic content, and matched mean/RMS electrical preparations.
 4. Remove the measured RF drive or gate separately from stored charge if they are experimentally separable, then observe relaxation.
+5. Characterize actual local waveforms, phase transfer, harmonics, reflected/accepted power and electrical cross-coupling with calibrated instrumentation. Monitor temperature gradients, dielectric losses, leakage current and changes in retained charge. Use independent phase-reversal and frequency order randomization to account for settling and history effects. Independent technical background on characterization is Geyer and Krupka (2001), [Microwave Dielectric Property Measurements](https://www.nist.gov/publications/microwave-dielectric-property-measurements); it does not identify the hypothetical coupling.
+6. Establish separately calibrated RF-artifact controls with the complete instrument configuration: a representative inactive or matched dummy load, RF off/on controls, measurements of pickup and rectification in instrumentation, changes in cable feedthrough/support loading and external coupling, thermal-cycle comparisons with monitored temperature, and checks of emitted momentum and grounding/shield reaction. Do not assume a shield eliminates every alternative source. Quantify phase-dependent pickup as a possible signed signal rather than relying on subtracting a single uncontrolled baseline.
+7. Compare static and RF-driven states at independently verified electrical preparation and known RF power, reporting a mean-state proxy distinctly from actual stored energy and losses. Include both moderate and strong static charge imbalance and hold out phase/frequency combinations. The RF extension's illustrative 1.870× response is a ratio to its own moderate baseline, not an experimental target in newtons or a universal multiplier. See [the time-dependent extension and its separate predictions](rf-stack-control.md).
 
 **Decision:** equal-amplitude quasistatic phase-induced mean force after verified symmetry and conventional control subtraction directly conflicts with the scoped null. A nonzero response in an asymmetric or finite-rate system is not automatically predicted; it requires a frozen dynamic calculation and independent source/reaction.
 
@@ -155,6 +208,10 @@ Even a convincing interior-order force contrast is insufficient to establish phy
 
 **Acceptance:** the particular physical realization must pass its predeclared state/operator tests; signed, null and absolute-force predictions on conditions not fitted to force; conventional-force controls; and momentum/energy balances consistent with conservation. If no external reaction is established or the measurement uncertainty cannot distinguish expected force from ordinary artifacts, keep the result provisional. Never call a missing reaction proof of a new field.
 
+## Separate comparison with public force reports
+
+If a specific implementation is eventually independently calibrated and force-tested, compare its documented measurements with other apparatus results only under defined comparable conditions. The [public report ledger](comparison-data.md) preserves five descriptive inventor-reported force readings outside the core proposal. These lack independently established matching, raw records and uncertainty estimates in this repository. Do not treat a descriptive average as a standard plate calibration, infer an unidentified carrier from that average, or multiply reported force by synthetic geometry/RF ratios.
+
 ## Data record and analysis checklist
 
 Use one row per force sample or synchronized sample group. Keep larger raw profile, spectroscopy and calibration records by immutable file identifiers. An empty template is included in [results/measurement-template.csv](../results/measurement-template.csv). At minimum record:
@@ -163,9 +220,10 @@ Use one row per force sample or synchronized sample group. Keep larger raw profi
 |---|---|
 | Provenance | run and blinded specimen ID, UTC time, operator, independent preparation ID, calibration IDs, version/hash of frozen prediction |
 | Electrical | signed terminal voltage and current, electrode charges, depth-profile reference, $`S,M,x`$, $`E_{\ast}`$, clamp/floating state, stored-energy estimate and uncertainty |
-| Material | layer positions/angles, dielectric properties, geometry, response tags, $`H`$ calibration, environmental conditions |
+| Material | layer positions/angles, actual site mapping and charge order (including parity/end conditions), dielectric properties, geometry, response tags, $`H`$ calibration, environmental conditions |
 | State and drive | measured $`u,v,w,p`$, four rates, drive/affinity, $`\Theta,\rho_{\rm ext}`$ or independent equivalent normalization, time since preparation |
 | Force | signed force and torque, sensor coordinate, all relevant support/receiver forces, uncertainty, baseline, blind analysis flags |
+| RF and instrument controls (where applicable) | measured local waveforms/phase, drive and actual accepted/reflected power, signal pickup, cable/fixture controls, thermal/loss and dummy-load readings |
 | Energy and reaction | actual supplied powers, stored-energy changes, heat/flux data, displacement/velocity, pressure, residual reaction and uncertainty |
 
 Keep SI units and sign conventions explicit. Define the statistical model and exclusion criteria in advance; report absolute errors, confidence or credible intervals with assumptions, and correlations among measurements. For nulls, use a declared equivalence margin tied to instrumental resolution and the frozen contrasting prediction, rather than interpreting a nonsignificant test as proof of zero. Report failed validity checks and data insufficient to test a claim.

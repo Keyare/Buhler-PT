@@ -76,18 +76,30 @@ D&=\frac{\operatorname{diag}(1,-1,0)}{\sqrt 2},&
 P&=\frac{\operatorname{diag}(-1,-1,2)}{\sqrt 6},\\
 D_i&=R_z(\psi_i)D R_z(\psi_i)^{\mathsf T},&
 t_i&=\chi_i(E_i/E_*)^2,\\
-H(z)&=A_0\sum_i e^{-|z-z_i|/\ell}(D_i+t_iP).
+H(z)&=A_0\sum_i \nu_i e^{-|z-z_i|/\ell}(D_i+t_iP).
 \label{eq:tensor}
 \end{align}
-The local field \(E_i\) and independent reference \(E_*\) have units V m\(^{-1}\); the layer coefficient \(\chi_i\), tag \(t_i\), amplitude \(A_0\), and tensor \(H\) are dimensionless; \(\ell\) is a hypothesized overlap length in metres. The form of \(H\), exponential kernel and even-in-field tags are postulates requiring independent calibration. Permittivity does not establish \(\chi_i\).
+The local field \(E_i\) and independent reference \(E_*\) have units V m\(^{-1}\); the layer coefficient \(\chi_i\), tag \(t_i\), amplitude \(A_0\), and tensor \(H\) are dimensionless; \(\ell\) is a hypothesized overlap length in metres. The form of \(H\), exponential kernel and even-in-field tags are postulates requiring independent calibration. Permittivity does not establish \(\chi_i\). Each dimensionless nonnegative weight \(\nu_i\) represents a physically specified response amount, not an arbitrary mesh node. All original finite-site examples take unit weights; a physical plate is not necessarily one site.
 
-Let the invariant controls be \(u=\tr(H^2)/2\) and \(v=\tr(H^3)/3=\det H\). With \(a_i=A_0e^{-|z-z_i|/\ell}\), \(Y=\sum_i a_it_i\) and \(R^2=|\sum_i a_i e^{2i\psi_i}|^2\),
+\paragraph{Physical weighting and continuum limit.}
+Replacing one site by co-located subelements with identical material response and weights summing to the original weight leaves \(H\) unchanged exactly. For a fixed, independently defined longitudinal response-weight density \(n_s(z')\) (m\(^{-1}\)), the corresponding continuum ansatz is
+\begin{equation}
+H(z)=A_0\int n_s(z') e^{-|z-z'|/\ell}
+  [D(z')+t(z')P]\,dz'.
+\label{eq:weightedcontinuum}
+\end{equation}
+A partition into cells \(C_i\) must use \(\nu_i=\int_{C_i}n_s(z')dz'\) and representative site positions and local responses; refining the partition then approximates a fixed integral, instead of multiplying the source amplitude. Distinguish physical site count from numerical resolution. The existence and calibration of such weights remain assumptions.
+
+Let the invariant controls be \(u=\tr(H^2)/2\) and \(v=\tr(H^3)/3=\det H\). With \(a_i=A_0\nu_i e^{-|z-z_i|/\ell}\), \(Y=\sum_i a_it_i\) and \(R^2=|\sum_i a_i e^{2i\psi_i}|^2\),
 \begin{equation}
 u=(R^2+Y^2)/2,\qquad
 v=\frac{Y(Y^2-3R^2)}{3\sqrt 6}.
 \label{eq:inv}
 \end{equation}
 The real traceless eigenvalue condition requires \(27v^2\leq4u^3\). A common transverse rotation preserves the invariants; relative axis rotation can alter both.
+
+\paragraph{Parameter normalization.}
+At fixed relative weights, tags and kernel, \(A_0\mapsto cA_0\) for \(c>0\) implies \(u\mapsto c^2u\) and \(v\mapsto c^3v\). The simultaneous transformations \(G\mapsto G/c^3\) and \(\beta\mapsto\beta/c^2\) leave the gap, rates, population and normalized force invariant. Absent an independent tensor normalization, only combinations such as \(GA_0^3\) and \(\beta A_0^2\) are identifiable. A common rescaling of site weights can likewise be absorbed into \(A_0\); fix the reference weight and field convention (\(\chi_i/E_*^2\) sets the tag) before calibration. Force readings alone also cannot separate the factors \(\rho_{\rm ext}\Theta A\).
 
 \subsection{Driven sector dynamics and force}
 Assume the source interacts with an independently maintained external population of number density \(\rho_{\rm ext}\) (m\(^{-3}\)), with two conditional sectors of free energy \(U_s=-\Theta\ln Z_s\), energy scale \(\Theta\) (J), and \(w=\ln(Z_+/Z_-)\). In a thermal realization \(\Theta=k_BT\). The leading effective model takes \(w=Gv\). Assume fast equilibration within sectors and two transition channels \(a=\pm1\), with dimensionless parameters \(\beta,\delta,G\) and rate scale \(k_0\) (s\(^{-1}\)):
@@ -109,16 +121,21 @@ The cycle affinity is \(4\delta\). For a common thermal scale and local detailed
 J_+=\frac{2k_0^2\sinh(2\delta)}
 {\sum_a(k_a^++k_a^-)}.
 \end{equation}
-No source of the drive is assumed established; a real implementation must identify it and measure its cost.
+No source of the drive is assumed established; a real implementation must identify it and measure its cost. At \(H=0\), the rate sum is \(4k_0\cosh\delta\) and the current is \(J_+^{(0)}=k_0\sinh\delta\). In this thermal interpretation the background dissipation per center is \(q_0=4\Theta\delta k_0\sinh\delta\). For nonzero drive, a uniform infinite driven volume would thus require divergent total power even though the localized force integral remains finite. A physical realization needs a finite active driven volume and its energy budget. For a finite reference volume \(V_d\) with the same uniform background, an excess may be computed as
+\begin{equation}
+\Delta Q(V_d)=\int_{V_d}\rho_{\rm ext}[q(H)-q_0]d^3x,\qquad q(H)=4\Theta\delta J_+(H).
+\label{eq:backgroundpower}
+\end{equation}
+The excess decays away from an exponentially localized source, may have either sign, and is not total power or a measure of usable energy.
 
-The force on the slowly translated source is the population-weighted generalized derivative of the sector free energies. For uniform \(\rho_{\rm ext},\Theta\), defined planar area \(A\) (m\(^2\)), matched remote endpoints and fixed preparation,
+We assume the modeled force contribution on the slowly translated source is the population-weighted generalized derivative of the sector free energies; direct drive-related forces and other interactions must be absent or separately accounted for. For uniform \(\rho_{\rm ext},\Theta\), defined planar area \(A\) (m\(^2\)), matched remote endpoints and fixed preparation,
 \begin{align}
 F &=-\rho_{\rm ext}\Theta A\int_{-\infty}^{\infty}
   [\partial_z\ln Z_-+p\,\partial_z w]\,dz,\\
 \boxed{\F\equiv F/(\rho_{\rm ext}\Theta A)=-\oint p\,dw.}
 \label{eq:force}
 \end{align}
-The integral of the first term vanishes by matched endpoints. \(\rho_{\rm ext}\Theta A\) has units N. The loop is the spatial path of the local state variables; it is not a cyclic mechanical-energy source. In the leading model \(\F=-G\oint p\,dv\).
+The integral of the first term vanishes by matched endpoints at uniform density and energy scale. A finite window must be checked for residual endpoint terms. If a prescribed external density or energy scale is nonuniform, the factor \(\rho_{\rm ext}(z)\Theta(z)A\) lies inside the integral and the baseline term generally does not vanish. A source-dependent response of the environment requires its own dynamical closure. \(\rho_{\rm ext}\Theta A\) has units N. The loop is the spatial path of the local state variables; it is not a cyclic mechanical-energy source. In the leading model \(\F=-G\oint p\,dv\).
 
 From \(d(p\,dw)=p(1-p)b'(u)\,du\wedge dw\), a retraced path or one with zero activity affinity has zero circulation; mirroring the whole calibrated profile reverses the spatial orientation and the signed force. Since \(d\ln(1+e^{w+b})=p(dw+db)\), one also has \(\oint p\,dw=-\oint p\,db\) and \(|\F|\leq\operatorname{TV}(b)/2\). The bound is in normalized force, not newtons. A single scalar equilibrium state cannot give this stationary loop. The opposite reaction is required on an external carrier and its supports or through a field-momentum flux.
 
@@ -134,7 +151,7 @@ E_L/E_*&=x+M-S/2,& E_R/E_*&=x+M+S/2.
 \end{align}
 Thus both boundary fields fix only two charge moments when the applied bias is known. Identical boundary fields need not determine the interior.
 
-For two matched response sites separated by \(s\), equal \(\chi\) and fixed charge profile, let \(q=e^{-s/\ell}\), \(D_q=1+10q+q^2\), \(B=1/2+(1-q)^2/D_q\), \(y=x+M\) and \(K=4G\beta\tanh\delta\,A_0^5 q(1-q)D_q\chi/(15\sqrt6)\). Expanding the leading model at small \(A_0\) gives
+For two matched unit-weight response sites separated by \(s\), equal \(\chi\) and fixed charge profile, let \(q=e^{-s/\ell}\), \(D_q=1+10q+q^2\), \(B=1/2+(1-q)^2/D_q\), \(y=x+M\) and \(K=4G\beta\tanh\delta\,A_0^5 q(1-q)D_q\chi/(15\sqrt6)\). Expanding the leading model at small \(A_0\) gives
 \begin{align}
 \F&\simeq KSy[1-3\chi^2(y^4+BS^2y^2+S^4/16)],\label{eq:poly}\\
 \frac{d^2\F}{dx^2}&\simeq-6KS\chi^2y(10y^2+3BS^2).
@@ -150,12 +167,12 @@ With \(M>0\) and the fixed polynomial branch increasing at \(M+x\), write \(F_+=
 The bound assumes the same charge state and stationary drive at the three readings, and the specified two-face limit. It is not a universal retention law. Disconnecting the supply rather than clamping the terminal voltage to zero is a different condition. If all trapped charges decay proportionally to \(e^{-t/\tau_q}\), then at weak electrical response the leading nonzero linear-in-tag force scales as \(e^{-2t/\tau_q}\), provided the external drive remains. Removing the sole external drive instead produces an equilibrium stationary null.
 
 \subsection{Geometry and finite-frequency nulls}
-Eq.~\eqref{eq:inv} gives the two-layer transverse cross term \(2a_1a_2\cos[2(\psi_2-\psi_1)]\). Consequently relative axis angle can change the curve and sign, even without changing the local electrical state. Common rotation, reversal of the relative angle and a \(180^\circ\) axis flip preserve the ideal model; exchanging two unequal tags reverses the sign in matched geometries. At equal tags the symmetric geometry has a null. The predicted extrema and zeros are parameter dependent. There is no general monotonic thickness or layer-count amplification.
+Eq.~\eqref{eq:inv} gives the two-layer transverse cross term \(2a_1a_2\cos[2(\psi_2-\psi_1)]\). Consequently relative axis angle can change the curve and sign, even without changing the local electrical state. Common rotation, reversal of the relative angle and a \(180^\circ\) axis flip preserve the ideal model; exchanging two unequal tags reverses the sign in matched geometries. At equal tags the symmetric geometry has a null. The predicted extrema and zeros are parameter dependent. There is no general monotonic thickness or layer-count amplification. Overlap of many sites can drive the total invariants outside the weak-amplitude regime: treating the cubic gap as a declared phenomenological law over a numerical sweep does not establish its physical accuracy at large total response. Test sensitivity to higher-order gap functions, physical weight uncertainty and saturation.
 
 For identical sites with equal sinusoidal tag amplitudes and offsets, time reflection exchanges the tags; antisymmetry makes the quasistatic cycle-average force zero for any relative phase. An asymmetric or dynamically driven case requires the measured finite-rate master equation; in a moving medium the relevant transport must also be specified. Phase alone is not an energy or momentum source.
 
 \section{Numerical methods}
-All results use fixed illustrative inputs, not empirical observations or parameter fits. The supplied Python standard-library program constructs the material tensors through Eq.~\eqref{eq:inv}, integrates the spatial loop using the composite trapezoid rule, and uses outer padding of 16 overlap lengths. The program checks grid refinement, mirror and symmetry nulls, master-equation identities, two-face weak-amplitude convergence, and the retention inequality. All input constants and output tables are available alongside the program. Numerical agreement is a mathematical test of the model assumptions, not an empirical validation.
+All results use fixed illustrative inputs, not empirical observations or parameter fits. The supplied Python standard-library program uses unit weights and constructs the material tensor invariants through Eq.~\eqref{eq:inv}, integrates the spatial loop using the composite trapezoid rule, and uses outer padding of 16 overlap lengths. The program checks grid refinement, mirror and symmetry nulls, master-equation identities, two-face weak-amplitude convergence, and the retention inequality. All input constants and output tables are available alongside the program. Numerical agreement is a mathematical test of the model assumptions, not an empirical validation. A separate script, \texttt{scripts/verify\_model\_structure.py}, constructs full \(3\times3\) matrices without importing the original implementation and checks invariant identities, fixed-weight subdivision and continuum refinement, normalization equivalence, and integration-by-parts agreement. These synthetic structural checks are independent of the original numerical reference files.
 
 \clearpage
 \section{Illustrative results}
@@ -238,6 +255,7 @@ SI magnitude and reaction & Predict N from independent pressure scale; measure r
 Independent parameter estimation must precede force measurements; a force fit cannot independently determine pressure scale. Test a frozen model and state sign conventions before unblinding. Failure to establish a candidate carrier or produce matched preparations gives an inconclusive implementation, not a general disproof or proof of the premise.
 
 \section{Discussion and limitations}
+The following distinctions organize the claims: the weighted tensor, kernel, tag, cubic gap, rate law, sector-force derivative and external population are assumptions; the invariant identities, stationary distribution, symmetry nulls, conditional force bounds and normalization equivalences follow mathematically under those assumptions. The computed profiles and curves are synthetic illustrations. Carrier identity, material and site-weight calibration, finite driven volume, actual gap at strong collective response, transport, absolute scale and measurable geometry remain open physical questions.
 The conditional model has exact sign/null rules and greater spatial-state resolution than a scalar electric-pressure expression, but is not a completed physical field theory. The two postulated material-response invariants, environmental population, drive, and coupling need independently measured realizations. A conventional nonreciprocal thermal near-field force between supported bodies \cite{nearfield} is an alternative comparator; the supplementary analysis supplies a conditional same-kernel capacity bound and layer-order filter for that distinct mechanism. It is not evidence for this proposal.
 
 For the complete control volume momentum conservation must take the form
@@ -249,6 +267,7 @@ For the complete control volume momentum conservation must take the form
 where \(\bm\Pi_{\rm out}\) is outward momentum flux and the last term accounts for external forces. Conventional electromagnetic momentum and Maxwell stress provide an independently established baseline \cite{mit}. If all terms are included and no external force or flux exists, total momentum is constant. A static force is not a power measurement; for a body moving at speed \(U\) along the force, mechanical power is \(FU\), which must be covered by measured energy transfer and losses. A separate carrier transport and causal dynamical law is required at finite speed or if density and strain fields vary. No absolute force figure, field identity, reactionless propulsion, or unlimited energy claim follows from Eq.~\eqref{eq:force}.
 
 \section{The missing field or force: active research objective}
+A companion mechanism-neutral \href{https://github.com/Keyare/Buhler-PT/blob/main/docs/missing-field.md}{missing-field research guide} supplies actionable screening questions and candidate submission criteria; no particular physical field or framework is selected by this guide.
 We are still looking for the hidden field or force that will complete this theory. PT3.51 predicts conditional interaction behavior but leaves the physical carrier and its dynamical equations unresolved. The following are effective properties of the proposed interaction for which a physical explanation is sought.
 \begin{itemize}
 \item \textbf{External momentum exchange} --- The carrier must be capable of transferring directed linear momentum to the prepared body and carrying the opposite momentum to an identifiable receiver, stress, or outgoing flux. A wholly internal, co-moving interaction cannot provide sustained net force on an isolated assembly.

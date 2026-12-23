@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title description">
+  <title id="title">PT3.51 validation roadmap</title>
+  <desc id="description">Four sequential evidence milestones: reproduce the mathematics; characterize the electrical preparation and candidate interaction independently; freeze predictions and measure signed force with blinded controls; close energy and reaction accounts and replicate independently. Failure or inadequate resolution must be reported.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4L0 8Z" fill="#52636f"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="600" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="28" y="42" font-size="30" font-weight="bold" fill="#183c4d">From mathematical proposal to independent test</text>
+    <text x="28" y="72" font-size="17" fill="#384d5a">Four evidence milestones — not a claim of observed propulsion</text>
+    <rect x="28" y="104" width="440" height="168" rx="12" fill="#eef6fa" stroke="#7097a9" stroke-width="2"/>
+    <rect x="532" y="104" width="440" height="168" rx="12" fill="#eef6fa" stroke="#7097a9" stroke-width="2"/>
+    <rect x="532" y="320" width="440" height="168" rx="12" fill="#f0f6f3" stroke="#7a9b8c" stroke-width="2"/>
+    <rect x="28" y="320" width="440" height="168" rx="12" fill="#f0f6f3" stroke="#7a9b8c" stroke-width="2"/>
+    <g font-size="20" font-weight="bold" fill="#183c4d">
+      <text x="48" y="141">1. Reproduce the mathematics</text>
+      <text x="552" y="141">2. Characterize the physical inputs</text>
+      <text x="552" y="357">3. Test frozen predictions</text>
+      <text x="48" y="357">4. Close accounts and replicate</text>
+    </g>
+    <g font-size="17" fill="#273f4d">
+      <text x="48" y="176">Check equations and code independently.</text>
+      <text x="48" y="202">Verify symmetry, signs and limiting cases.</text>
+      <text x="48" y="228" font-weight="bold">A pass verifies computation only.</text>
+      <text x="552" y="176">Measure preparation and instrument limits.</text>
+      <text x="552" y="202">Identify candidate coupling and dynamics.</text>
+      <text x="552" y="228" font-weight="bold">Calibrate without fitting to force.</text>
+      <text x="552" y="392">Declare force/sign, uncertainty and nulls.</text>
+      <text x="552" y="418">Measure using blinded, matched controls.</text>
+      <text x="552" y="444" font-weight="bold">Keep held-out and failed measurements.</text>
+      <text x="48" y="392">Account for momentum and energy transfer.</text>
+      <text x="48" y="418">Repeat in an independent laboratory.</text>
+      <text x="48" y="444" font-weight="bold">Publish passes, failures and limits.</text>
+    </g>
+    <g stroke="#52636f" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <path d="M475 188H524"/>
+      <path d="M752 280V311"/>
+      <path d="M524 404H477"/>
+    </g>
+    <rect x="28" y="510" width="944" height="65" rx="8" fill="#f9f3e6" stroke="#b28a45" stroke-width="1.5"/>
+    <text x="48" y="537" font-size="17" font-weight="bold" fill="#624817">Decision:</text>
+    <text x="133" y="537" font-size="17" fill="#493b25">reject a scoped prediction when a resolved result conflicts;</text>
+    <text x="48" y="560" font-size="17" fill="#493b25">classify missing calibration or inadequate resolution as inconclusive.</text>
+  </g>
+</svg>

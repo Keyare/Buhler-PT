@@ -1,40 +1,82 @@
 # Numerical results
 
-All numerical values and figures in this directory are synthetic predictions, limiting checks, or algebraic verification results. They are not observations.
+Model PT3.51 · repository revision 3.51.1
 
-## Reproduce
+The core and optional supplementary datasets are synthetic predictions, limiting checks or algebraic verification results. They are not observations. The separate [public comparison ledger](../docs/comparison-data.md) consists of descriptive inventor-reported values and is not a fitting or calibration dataset.
 
-From the repository root:
+## Reproduction and verification
+
+From the repository root, with Python 3.10+:
 
     python --version
-    python reproduce.py
+    python scripts/verify_reproduction.py
+    python scripts/verify_model_structure.py
 
-For a verification of the complete package, run `python scripts/verify_reproduction.py` from the repository root. See the [native execution report](../pdfs/python-verification.json) and [build record](../pdfs/README.md) for the successful rerun of the main and both optional supplementary calculations.
+To write an optional verification report, replace PATH with a report filename:
 
-Python 3.10 or newer; only the standard library is used. The program creates or overwrites its generated CSV, JSON and SVG outputs alongside itself, and raises an exception if an assertion fails. The published outputs were calculated using Python 3.12.10. No random seed is needed and no network or external dataset is accessed. Minor floating-point differences across platforms are expected.
+    python scripts/verify_reproduction.py --report PATH
+
+Use the reference-preserving verification wrapper when checking the prior core and optional mathematical supplement outputs. It runs the calculations and compares them with the **immutable committed reference data** using documented tolerances, rather than overwriting those reference files. The structural model checks address additional mathematical invariance and consistency conditions. See the [claim and evidence register](../docs/claim-register.md) for the scope and limitations of each result.
+
+The previous core and both optional supplement calculations were rerun natively on the identified GitHub Actions runner; their historical native execution report and PDF checks are linked in the [build record](../pdfs/README.md). Results and tool versions verified for an earlier source commit do not certify execution of later code. Consult the revision-specific CI/build records before asserting that the revised implementations or PDFs have passed.
+
+The dependency-free direct core generator, `python reproduce.py`, creates or overwrites its CSV, JSON and SVG outputs alongside itself. In a disposable checkout or copy, the separate optional generators may be run with `python supplements/rotor/reproduce_rotor.py` and `python supplements/quantum/reproduce_quantum.py`. No random seed or external dataset is needed for the core mathematical examples. Minor floating-point differences across platforms are expected.
+
+## Core reference files
 
 | File | Description |
 |---|---|
-| [verification.json](verification.json) | Result of the numerical checks: rate consistency, matched profiles, spatial convergence, analytic limit, curvature inequality, retention, RF phase null, angle, near-field comparator |
+| [verification.json](verification.json) | Preserved reference checks: rate consistency, matched profiles, spatial convergence, analytic limit, curvature inequality, retention, RF phase null, angle, near-field comparator |
 | [profile_fields.csv](profile_fields.csv) | Three idealized equal-energy internal field profiles |
-| [profile_bias.csv](profile_bias.csv) | Full cubic-model normalized force versus normalized applied field for A/B/C |
+| [profile_bias.csv](profile_bias.csv) | Full leading-cubic-model normalized force versus normalized applied field for A/B/C |
 | [orientation.csv](orientation.csv) | Signed orientation curve at fixed synthetic tags |
-| [charge_ratio.csv](charge_ratio.csv) | Weak-response factor and full synthetic force at fixed field energy |
+| [charge_ratio.csv](charge_ratio.csv) | Weak-response factor and full synthetic force at fixed idealized total field energy |
 | [retention.csv](retention.csv) | Weak/full model force decay under a common exponential charge lifetime |
-| [measurement-template.csv](measurement-template.csv) | Empty data schema for a future physical study; not generated or populated with data |
+| [measurement-template.csv](measurement-template.csv) | Empty data schema for a future physical study; not generated or populated with observations |
+
+## Geometry exploration — separate conditional model extension
+
+Run the reproduction program in an explicitly selected output directory (replace PATH with a directory path):
+
+    python scripts/reproduce_geometry.py --output-dir PATH
+
+See [geometry exploration](../docs/geometry-exploration.md) for the inputs, search domains, numerical methodology and output index; [geometry graphic](../figures/pt351-plate-configuration-guide.svg) for the visual explanation. These are best sampled dimensionless results under stated assumptions, not physical plate dimensions, newton-scale predictions, or universally optimal configurations. The [separate source ledger](../docs/comparison-data.md) is not used to infer force in SI units or calibrate the geometry search.
+
+## RF exploration — separate finite-rate model extension
+
+With a suitable Node.js installation, run from the repository root (replace PATH with a directory path for separately generated files):
+
+    node scripts/reproduce_rf.mjs --output-dir PATH
+
+See the [RF supplement](../docs/rf-stack-control.md) for the local waveform model, assumptions, dynamical response, comparison outputs and validation tests. Relevant outputs:
+
+| File | Interpretation |
+|---|---|
+| [rf-control.json](rf-control.json) | Assumptions, static and periodic-response calculations, frequency/phase comparisons, convergence and checks. The matched-average electrical-state comparison is identified by the `matchedMeanTagProxy` key; it is **not** equality of independently measured stored energy or power. |
+| [rf-joint-screen.csv](rf-joint-screen.csv) | Joint configuration screen under declared model parameters; not hardware operating limits. |
+| [rf-sensitivity.csv](rf-sensitivity.csv) | Sensitivity of conditional model results to varied parameters; not experimental uncertainties. |
+| [rf-retention.csv](rf-retention.csv) | Retention-control model results; no physical lifetime or drive-off thrust is established. |
+
+The synthetic finite-rate results do not identify an operating RF frequency or a physical force normalization. A force ratio depends on its specified static reference and assumptions; it is not a universal multiplier, a measured force, or demonstrated efficiency.
 
 ## Figures
 
-The figures are standalone SVG graphics. The four numerical figures are generated by the Python script from the model data. The concept diagram is a qualitative original schematic. All graphs label normalized quantities; no absolute force measurements are present.
+The core numerical SVG figures are generated by the Python script. The concept diagram and validation roadmap are qualitative schematics. The geometry and RF figures are separately scoped model visualizations.
 
-| Figure | Source |
+| Figure | Source or interpretation |
 |---|---|
 | [Model components and system boundary](../figures/concept.svg) | Explanatory schematic |
 | [Matched internal profiles](../figures/profiles.svg) | profile_fields.csv |
 | [Force vs bias](../figures/bias.svg) | profile_bias.csv |
 | [Relative axes](../figures/orientation.svg) | orientation.csv |
 | [Charge retention](../figures/retention.svg) | retention.csv |
+| [Validation roadmap](../figures/validation-roadmap.svg) | Proposed evidence and test stages; not experimental results |
+| [Geometry graphic](../figures/pt351-plate-configuration-guide.svg) | Separate model search and geometry explanation |
+| [RF response grouping](../figures/rf-stack-control.svg) | Conceptual grouping, not a wiring diagram |
+| [RF charge modulation](../figures/rf-charge-modulation.svg) | Synthetic local response-tag waveforms |
+| [RF phase frequency](../figures/rf-phase-frequency.svg) and [phase control](../figures/rf-phase-control.svg) | Normalized signed response curves under declared assumptions |
+| [RF retention control](../figures/rf-retention-control.svg) | Conditional finite-rate retention-control model |
 
-Numerical results for the separate illustrative derivations are indexed in the [mathematical supplements](../supplements/README.md).
+The separate illustrative mathematical derivations and their outputs are indexed in the [supplements](../supplements/README.md).
 
-See the [validation manual](../docs/validation.md) before interpreting or attempting to test any physical prediction.
+See the [independent validation manual](../docs/validation.md) before interpreting or attempting to test a physical prediction. Report any discrepancies with the precise source commit, numerical inputs and observed error using the [review/contribution path](../docs/start-here.md#how-to-contribute).
