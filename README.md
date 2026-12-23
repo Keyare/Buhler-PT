@@ -16,13 +16,42 @@ Version 3.51 · 22 December 2026 · Physics preprint draft; not submitted, peer 
 
 All three native Python reproduction programs and LaTeX builds passed. See the [build and verification record](pdfs/README.md). The supplements remain separate from the main theory.
 
+## Predicted dependence of thrust on spatial geometry and charge distribution
+
+PT3.51 predicts that the spatial arrangement of electrically prepared material — including interlayer spacing, charge asymmetry, material-axis alignment, and overlap of the hypothesized interactions — can substantially influence the model's signed force. In particular, nonlinear collective overlap can cause reinforcement or cancellation rather than simple addition of individual plate contributions.
+
+The following **separate exploratory geometry study** illustrates this conditional prediction using relative force calculations for different plate counts. All experimental input data shown in the graphic were obtained from publicly available Exodus Propulsion Technologies research reports by Andrew Aurigema at the Alternative Propulsion Engineering Conference (APEC), cited below. These are inventor-reported values, not independently replicated results. The optimization results, estimated forces, and force multiples are PT3.51 model calculations based on explicitly illustrative inputs, **not measured Exodus thrust**.
+
+[Download or enlarge the complete scientific graphic (SVG)](figures/pt351-plate-configuration-guide.svg)
+
+![PT3.51 concept study: publicly reported baseline and conditional predictions for charge distribution, plate spacing, collective overlap, and force enhancement](figures/pt351-plate-configuration-guide.svg)
+
+<details>
+<summary>Public experimental sources and interpretation</summary>
+
+| Report | Public source | Reported on-state force |
+|---|---|---:|
+| X036, 24 June 2023 | [APEC laboratory update, 36:34](https://www.youtube.com/watch?v=MmdyO_fVsMk&t=2194s) | ~2 mN, one plate |
+| X034, 8 December 2023 (reported 9 December) | [APEC laboratory update, 5:33](https://www.youtube.com/watch?v=RPpVEKkNTkg&t=333s) | ~1.6 mN, one plate |
+| X043, 6 January 2024 | [APEC laboratory update, 4:37](https://www.youtube.com/watch?v=72wl7HNOeB4&t=277s) | ~10 mN, four cells (~2.5 mN per cell); reported area ~10 in² per cell |
+| X044, 3 February 2024 | [APEC laboratory update, 1:53:59](https://www.youtube.com/watch?v=o1TdNA9ac2k&t=6839s) | ~4.525 mN, two plates (~2.2625 mN per plate) |
+| X046, 30 March 2024 | [APEC laboratory update, 3:55:53](https://www.youtube.com/watch?v=rR5poHy9djY&t=14153s) | ~2.21 mN, one active plate |
+
+The 2.1145 mN baseline is the unweighted mean of these five descriptive per-element rates; these differently prepared plates/cells are not a controlled statistical sample, and equivalent active interfaces are not established. The 48-element additive estimate (~0.1015 N) assumes that the mean per-element output is retained during stacking.
+
+The dimensionless calculations use the integral and tensor superposition of the [effective theory](docs/theory.md#4-material-response-and-spatial-order), with illustrative coefficients (A_0=0.25), (G=\beta=\delta=1), aligned material axes and alternating response tags (t_L=0.4/(1+r^2)), (t_H=0.4r^2/(1+r^2)), where (r) is the modeled charge-magnitude ratio under a common charge-to-field mapping. The displayed refined layouts use (r=8) and a minimum sampled between-pair centre spacing of (0.05\ell). Their relative forces are normalized to a single optimized pair with (r=8) and (0.415\ell) centre spacing; the earlier newton-scale scenarios use a different illustrative baseline calibration and are not directly interchangeable with those multiples. The charge and spacing limits are search boundaries, not physical limits; (\ell) remains unknown, the 10 mm length example is hypothetical, and true stored electrical energy in a dense stack is not determined by the local squared-field proxy.
+
+This comparison is a proposed test of the effective model, not experimental validation, an identified physical carrier, or a claim that a particular thrust magnitude is achievable. The independent preprint, supplementary derivations, and original synthetic verification package remain unchanged and do not use the reported experimental readings.
+
+</details>
+
 ## Abstract
 
 PT3.51 asks whether an electrically prepared solid can control a directional statistical force by coupling to an independently maintained, nonequilibrium environment. The model represents the material response by a symmetric, traceless three-dimensional tensor and uses two independent scalar invariants to determine a two-state transition process. A signed force follows from a closed spatial integral of the state population against the state free-energy difference. The proposal differs from a scalar electric-pressure law: the order, depth, and orientation of the material's internal electrical state can matter even when the terminal electrical readings and total stored energy agree.
 
 The central construction is the tensor-dependent effective spatial-loop force and its charge-order predictions. The theory also gives tests for charge retention, polarity, layer axes, interaction length, charge redistribution, and driven-state kinetics.
 
-The mathematical results are reproducible consequences of specified assumptions, not evidence of an unidentified field. The physical carrier, material coupling, drive, momentum receiver, and absolute force remain unestablished. No measured anomalous force or historical experimental dataset is used or fitted.
+The mathematical results are reproducible consequences of specified assumptions, not evidence of an unidentified field. The physical carrier, material coupling, drive, momentum receiver, and absolute force remain unestablished. No measured anomalous force or historical experimental dataset is used or fitted in the independent preprint or core numerical verification; the separate geometry comparison above uses only publicly reported comparison values.
 
 ![Concept diagram: separated electrical preparation, interaction model, and external reaction](figures/concept.svg)
 
