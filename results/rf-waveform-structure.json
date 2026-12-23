@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "scope": "Independent time integration of same assumed population dynamics; high-frequency limits are diagnostic, not validated physical rates.",
+  "records": [
+    {
+      "rank": "signed",
+      "params": {
+        "n": 24,
+        "within": 0.2,
+        "between": 0.05,
+        "r": 8,
+        "eta": 0.25,
+        "shape": "even bichromatic",
+        "phase_deg": 90,
+        "omega_over_k0": 1000,
+        "F": 0.030788805101736712,
+        "static": 0.011460738556424583,
+        "relative": 2.6864590750547515,
+        "half_TV": 2.319604757046783,
+        "ratio_slope_per_omega": 0.016569500942436532
+      },
+      "exponential_refined": 0.030756969290523514,
+      "implicit_midpoint": 0.030757050682654826,
+      "relative_difference": 0.0000026462988125948898,
+      "fast_limit": 0.030561816406707305,
+      "high_frequency_samples": {
+        "10000": 0.030622398147552684,
+        "100000": 0.030569759250135813
+      },
+      "diagnostics": {
+        "kappa_min_over_k0": 6.172322539260974,
+        "kappa_max_over_k0": 11664.105295462503,
+        "peak_tag_L": 0.02026529266474024,
+        "peak_tag_H": 1.2969787305433753,
+        "omega_over_max_kappa": 0.08573310808408201
+      },
+      "pass_check": true
+    },
+    {
+      "rank": "ratio",
+      "params": {
+        "n": 24,
+        "within": 0.2,
+        "between": 0.05,
+        "r": 1.5,
+        "eta": 0.25,
+        "shape": "even bichromatic",
+        "phase_deg": 90,
+        "omega_over_k0": 1000,
+        "F": 0.023723205026380177,
+        "static": 0.004550684265072634,
+        "relative": 5.213107226194592,
+        "half_TV": 2.407315413356824,
+        "ratio_slope_per_omega": 0.01200716097362169
+      },
+      "exponential_refined": 0.02370533440457468,
+      "implicit_midpoint": 0.023705450314222845,
+      "relative_difference": 0.000004889601900823692,
+      "fast_limit": 0.01877242684526642,
+      "high_frequency_samples": {
+        "10000": 0.019485234127958998,
+        "100000": 0.01884533821743356
+      },
+      "diagnostics": {
+        "kappa_min_over_k0": 6.172322539260974,
+        "kappa_max_over_k0": 2220.230202485341,
+        "peak_tag_L": 0.40530585329480484,
+        "peak_tag_H": 0.9119381699133109,
+        "omega_over_max_kappa": 0.45040374591814536
+      },
+      "pass_check": true
+    },
+    {
+      "rank": "asymmetric signed",
+      "params": {
+        "n": 24,
+        "within": 0.2,
+        "between": 0.05,
+        "r": 8,
+        "eta": 0.25,
+        "shape": "asymmetric -90",
+        "phase_deg": 90,
+        "omega_over_k0": 1000,
+        "F": 0.024381728833148163,
+        "static": 0.011460738556424583,
+        "relative": 2.127413404739123,
+        "half_TV": 2.373879424804152,
+        "ratio_slope_per_omega": 0.01640526459065647
+      },
+      "exponential_refined": 0.024335601522829906,
+      "implicit_midpoint": 0.024335632168376555,
+      "relative_difference": 0.000001259288644260332,
+      "fast_limit": 0.023520652081451265,
+      "high_frequency_samples": {
+        "10000": 0.023693290140679543,
+        "100000": 0.02354223831491266
+      },
+      "diagnostics": {
+        "kappa_min_over_k0": 6.172322539260974,
+        "kappa_max_over_k0": 5051.812920260786,
+        "peak_tag_L": 0.017526022046693266,
+        "peak_tag_H": 1.121665410988369,
+        "omega_over_max_kappa": 0.19794873954841102
+      },
+      "pass_check": true
+    }
+  ]
+}

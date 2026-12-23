@@ -557,7 +557,7 @@ The relative phase advances the H waveform, with L's phase zero. A second harmon
 **Quasistatic validity.** For local target occupation and actual occupation, let e=p−p*. Then
 
 ```math
-\dot e=-\kappa e-\dot p_*.
+\dot e=-\kappa e-\dot p_{\ast}.
 ```
 
 For a smooth periodic steady solution with κ positive, the integrating-factor representation bounds the tracking error by the supremum of |dot p*|/κ. The bound follows because the normalized positive exponential relaxation kernel integrates to one when the derivative term is written as κ times this ratio. Thus small frequency relative to a base rate alone is insufficient; rapidly changing target waveforms can fail quasistatic tracking. The new calculation reports a **sampled** target-slope/rate diagnostic per normalized angular frequency; it is not an exact derivative supremum.
@@ -589,6 +589,8 @@ The coarse-screen winners, subsequently refined (not all candidates refined), ar
 | Largest signed asymmetric-waveform candidate | 8:1 | Time-asymmetric −90° harmonic shape | 1000 | 0.02433560 | 2.124× |
 
 All three use the 24-site 0.20ℓ / 0.05ℓ preset and +90° group phase. The reflection-even bichromatic waveform gives the highest sampled value; its enhancement is not evidence that time asymmetry is necessary for finite-rate enhancement. The 8:1 case now exceeds the original strongly imbalanced static illustrative force of 0.01249559, but the comparison is not at independently matched power, material-response resources or a characterized physical carrier. The frequency of each winning sampled candidate lies at the upper boundary of this grid; its peak frequency has not been established. Higher-order gap dependence and saturation can change the comparison, as in the earlier sensitivity study. The new results do not validate the constitutive law at the high overlapping tensor amplitudes sampled.
+
+**Independent high-frequency audit.** An implicit midpoint population step at 768 phase samples reproduced the three refined responses with relative differences no greater than 0.000489% (maximum across the three cases). For the 8:1 and 1.5:1 reflection-even candidates, the high-frequency limiting normalized responses based on the rate-weighted population p∞ are 0.03056182 and 0.01877243; dividing by their own static references gives approximately 2.667× and 4.126×. The simulations at Ω=10,000 and 100,000 approach these limits. At Ω=1,000 the sampled peak local κ/k₀ is approximately 11,664 or 2,220 respectively, so this frequency is not fast relative to all local transition rates. The peak high-group tags are 1.297 and 0.912, substantially above their respective static mean tags 0.394 and 0.277. Fixed mean tags do not fix peak tags or real input power. A nonzero fast-limit mean can arise from the rate-weighted effective occupation even without population tracking of the individual oscillations. These diagnostics are in [the independent audit](../results/rf-waveform-structure.json).
 
 See [the full screen CSV](../results/rf-asymmetric.csv) and [the refined cases and verification report](../results/rf-asymmetric.json). A physical test should characterize both fundamental and harmonic local phasors, waveform sign and time origin, actual accepted power and loss, and preregister the exchange, reflection-even, asymmetric and time-reversed controls. Use a randomized phase sequence, matched dummy and RF-off comparisons; no particular field identity is required by this test.
 

@@ -142,7 +142,7 @@ Here the angle between the modeled preferred material directions changes while t
 
 | Claim | Status |
 |---|---|
-| Native Python verification and PDF compilation | Previous v3.51.1 passed; use the [revision-specific record](pdfs/README.md) for the current source and artifacts |
+| Native Python verification and PDF compilation | Passed for revision 3.51.2; see [revision-specific record](pdfs/README.md) for the source and artifacts |
 | Closed-loop force and symmetry conditions | Derived within the assumed open-system model |
 | Electrostatic endpoint and charge-profile constraints | Derived for ideal planar geometry |
 | Actual coupling between trapped charge and the proposed tensor | Hypothesis; measure independently |

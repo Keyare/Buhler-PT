@@ -45,7 +45,9 @@ Run the reproduction program in an explicitly selected output directory (replace
 
 See [geometry exploration](../docs/geometry-exploration.md) for the inputs, search domains, numerical methodology and output index; [geometry graphic](../figures/pt351-plate-configuration-guide.svg) for the visual explanation. These are best sampled dimensionless results under stated assumptions, not physical plate dimensions, newton-scale predictions, or universally optimal configurations. The [separate source ledger](../docs/comparison-data.md) is not used to infer force in SI units or calibrate the geometry search.
 
-The extended geometry calculation distinguishes additional weighting and fixed-span controls from simply adding modeled sites. Refer to the [geometry supplement's expanded methods and output index](../docs/geometry-exploration.md) for its declared span and structural-weight definitions. The separate extension can be regenerated without replacing the original references:
+The extended geometry calculation distinguishes additional weighting and fixed-span controls from simply adding modeled sites. Refer to the [geometry supplement's expanded methods and output index](../docs/geometry-exploration.md) for its declared span and structural-weight definitions. [Extended complete grid](geometry-extended-screen.csv) · [Extended best candidates](geometry-extended-best.csv) · [Extended sensitivity](geometry-extended-sensitivity.csv) · [Study record](geometry-extended.json)
+
+The separate extension can be regenerated without replacing the original references:
 
     python scripts/reproduce_geometry_extended.py --output-dir PATH
     python scripts/reproduce_geometry_extended.py --output-dir PATH --verify
@@ -74,6 +76,9 @@ A separate quasistatic waveform-symmetry example tests a reflection-even control
 |---|---|
 | [rf-asymmetric.json](rf-asymmetric.json) | Defined waveform examples, quasistatic exchange-symmetry/null checks and conditional numerical results |
 | [rf-asymmetric.csv](rf-asymmetric.csv) | Synthetic waveform/phase response data |
+| [rf-waveform-structure.json](rf-waveform-structure.json) | Independent implicit-midpoint temporal check of selected high-response samples, with peak-tag, local-rate and fast-limit diagnostics |
+
+The independent time-integration audit is reproducible with `python scripts/verify_rf_waveform_structure.py`; it verifies numerical behavior of the declared ODE, not a separate physical field model.
 
 The synthetic finite-rate results do not identify an operating RF frequency or a physical force normalization. A force ratio depends on its specified static reference and assumptions; it is not a universal multiplier, a measured force, or demonstrated efficiency.
 

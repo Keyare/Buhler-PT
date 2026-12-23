@@ -2,7 +2,7 @@
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "comparison": {
-    "relative_tolerance": 2e-08,
+    "relative_tolerance": 2e-8,
     "absolute_tolerance": 2e-12
   },
   "reference_policy": "Read-only committed JSON/CSV; regeneration in isolated temporary directory; SVG structure checked.",
@@ -32,7 +32,7 @@
       "script": "supplements/rotor/reproduce_rotor.py",
       "passed": true,
       "max_absolute_numeric_difference": 8.402566836762613e-19,
-      "max_absolute_csv_difference": 0.0,
+      "max_absolute_csv_difference": 0,
       "csv_files": [
         "supplements/rotor/results/rotor_expansion.csv"
       ],
@@ -44,8 +44,8 @@
       "name": "quantum_rank_two",
       "script": "supplements/quantum/reproduce_quantum.py",
       "passed": true,
-      "max_absolute_numeric_difference": 0.0,
-      "max_absolute_csv_difference": 0.0,
+      "max_absolute_numeric_difference": 0,
+      "max_absolute_csv_difference": 0,
       "csv_files": [
         "supplements/quantum/results/spin.csv"
       ],
