@@ -2,8 +2,6 @@
 
 **A conditional theory of spatial charge order and driven-medium momentum exchange**
 
-**Brad Hammerstron** · Independent researcher
-
 Model PT3.51 · Repository revision 3.51.2 · Physics preprint draft; not submitted, peer reviewed, or experimentally established.
 
 **The starting point of this theory was Charles Buhler’s equations**, as publicly presented in his [29 August 2026 conference presentation (12:35)](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=755s), with earlier mathematical motivation in his [2 August 2025 interview (23:22)](https://www.youtube.com/watch?v=VuOx7n77G78&t=1402s). PT3.51 is an independent theoretical development; it does not claim to reproduce, verify, or receive endorsement of Buhler’s physical proposal.
