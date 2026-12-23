@@ -4,7 +4,7 @@
 
 **Brad Hammerstron** · Independent researcher
 
-Model PT3.51 · Repository revision 3.51.1 · Physics preprint draft; not submitted, peer reviewed, or experimentally established.
+Model PT3.51 · Repository revision 3.51.2 · Physics preprint draft; not submitted, peer reviewed, or experimentally established.
 
 **The starting point of this theory was Charles Buhler’s equations**, as publicly presented in his [29 August 2026 conference presentation (12:35)](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=755s), with earlier mathematical motivation in his [2 August 2025 interview (23:22)](https://www.youtube.com/watch?v=VuOx7n77G78&t=1402s). PT3.51 is an independent theoretical development; it does not claim to reproduce, verify, or receive endorsement of Buhler’s physical proposal.
 
@@ -26,7 +26,16 @@ The proposal is a mathematical model for the *response*, not a discovery of the 
 
 ## Predicted dependence of thrust on spatial geometry and charge distribution
 
-PT3.51 predicts that changing the arrangement of electrically prepared layers — including their spacing, charge asymmetry, material-axis alignment, and overlapping hypothetical interaction regions — can influence its signed normalized force. Independent contributions would add; when the interaction regions overlap, the model permits reinforcement or cancellation instead.
+Within its conditional mathematical model, PT3.51 predicts that changing the arrangement of electrically prepared layers — including their spacing, charge asymmetry, material-axis alignment, and overlapping hypothetical interaction regions — can influence its signed normalized force. Independent contributions would add; when the interaction regions overlap, the model permits reinforcement or cancellation instead.
+
+**Evidence at a glance**
+
+| Established in the mathematical study | Still hypothetical or unmeasured |
+|---|---|
+| Conditional algebra, symmetry/null predictions and reproducible synthetic numerical examples | The physical carrier, its independent force scale and actual plate-to-response coupling |
+| Specified mathematical parameters, geometries and comparison ratios | Physical thrust in newtons, manufacturing dimensions, energy efficiency or a universal optimization rule |
+
+The current draft does not establish a measured new force. See the [claim and evidence register](docs/claim-register.md) and [build record](pdfs/README.md) for the exact claim and verification scope.
 
 **How to read the geometry study:**
 
@@ -34,15 +43,17 @@ PT3.51 predicts that changing the arrangement of electrically prepared layers �
 - **Conditional model calculation:** dimensionless forces and ratios for specified mathematical response sites, not measured thrust.
 - **Unknown physical quantities:** the interaction length, material coupling, calibrated relation between charge and local field, rate scale and force normalization. Illustrative spacings are not manufacturing dimensions; the model does not tell us how to build a prescribed-output device.
 
+The resource comparison needs particular care: fixing the tag sum **per pair** allows the total tag budget to grow as sites are added. Fixing the **total** tag sum holds that particular model proxy constant but can still add structural response weight. Fixing physical span or total material contribution is a separate control: the same specimen must not acquire extra coupling merely because it is divided into more mathematical sites. No one of these conventions establishes equal physical material, electrical energy, or drive power.
+
 [Read the geometry exploration, calculation methods and assumptions](docs/geometry-exploration.md) · [Download or enlarge the geometry graphic (SVG)](figures/pt351-plate-configuration-guide.svg)
 
 ![Separate geometry exploration: conditional predictions for charge asymmetry, layer spacing, and collective overlap](figures/pt351-plate-configuration-guide.svg)
 
-The finite grid tested 2,376 static configurations. The best sampled 48-site candidate yields approximately 517 times the tiny two-site model baseline with constant per-pair tag proxy; with constant total tag proxy it yields 22.3 times that baseline, less than the corresponding 12-site candidate (60.0 times). These large ratios are normalized mathematical responses, not measured force gains or efficiency; their dependence on the hypothetical interaction and the small denominator is substantial.
+The original finite grid tested 2,376 static configurations. Its best sampled 48-site candidate at fixed per-pair tag proxy yielded approximately 517 times the small two-site model reference (dimensionless force 0.0000247018); at fixed total tag proxy it yielded 22.3 times the corresponding reference, less than the corresponding 12-site example (60.0 times). These are conditional ratios for that search, not measured gains or efficiency. The geometry supplement also distinguishes fixed material weighting and fixed-span controls from simply adding sites. Interpret each ratio only against its stated reference and resource convention.
 
 The independent preprint and its original verification package use only synthetic model inputs. The comparison data and the geometry exploration are separate from the core theory.
 
-**Related technical study — [Proposed radio-frequency (RF) control](docs/rf-stack-control.md).** RF means periodically changing an electrical drive; phase describes the timing difference between layer groups. In one assumed finite-rate response model, varying phase can reinforce, suppress or reverse the calculated signed mean force. An original sampled 24-site configuration gives a 1.870× normalized response relative to its own moderately imbalanced static baseline. The expanded joint geometry/RF screen found 2.529× relative to that candidate's own static baseline; both remain below the original strongly imbalanced static example in absolute normalized force. No universal enhancement or established physical operating frequency follows. See the linked supplement for mathematics, comparison plots and tests.
+**Related technical study — [Proposed radio-frequency (RF) control](docs/rf-stack-control.md).** RF means periodically changing an electrical drive; phase describes the timing difference between layer groups. In one assumed finite-rate response model, varying phase can reinforce, suppress or reverse the calculated signed mean force. An original sampled 24-site configuration gives a 1.870× normalized response relative to its own moderately imbalanced static baseline; an expanded joint geometry/RF screen found 2.529× relative to that candidate's own static baseline. Both remain below the original strongly imbalanced static example in absolute normalized force. The phase-null result for identical symmetric preparations requires an exchange-symmetric joint waveform distribution, as with suitable sinusoidal waveforms; arbitrary time-asymmetric waveforms need a separate calculation. No universal enhancement or established physical operating frequency follows. See the linked supplement for mathematics, comparison plots and tests.
 
 ## Download the research papers
 
@@ -50,7 +61,7 @@ The independent preprint and its original verification package use only syntheti
 - [Mathematical Supplement A (PDF)](pdfs/Buhler-PT3.51-Supplement-A.pdf) — illustrative orientational partition derivation.
 - [Mathematical Supplement B (PDF)](pdfs/Buhler-PT3.51-Supplement-B.pdf) — illustrative quantum rank-two operator derivation.
 
-See the [build and verification record](pdfs/README.md) for the exact native execution and compilation status. The supplements remain separate from the main theory.
+See the [build and verification record](pdfs/README.md) for the exact native execution and compilation status, and the [previous published prerelease v3.51.1](https://github.com/Keyare/Buhler-PT/releases/tag/v3.51.1) for its immutable citation target. The [revision 3.51.2 notes](docs/release-3.51.2.md) identify the current changes; consult the recorded revision-specific checks and artifacts. The supplements remain separate from the main theory.
 
 ## Technical abstract
 
@@ -97,7 +108,8 @@ See the dedicated [missing-field research and candidate-submission guide](docs/m
 | [Validation manual](docs/validation.md) | Ordered experiments, controls, independent parameter estimation, uncertainty, data schema, and rejection conditions |
 | [Claim and evidence register](docs/claim-register.md) | Traceable statements, assumptions, evidence level and rejection criteria |
 | [References](docs/references.md) | Independent scientific literature plus the publicly available starting-point recordings |
-| [Reproduction program](reproduce.py) | Dependency-free Python numerical checks; regenerates data and graphics |
+| [Reference-preserving verification](scripts/verify_reproduction.py) | Dependency-free Python numerical checks against immutable references; run from the repository root |
+| [Reproduction program](reproduce.py) | Direct generator; use a disposable checkout to regenerate data and graphics |
 | [Verification output](results/verification.json) | Preserved reference results for the conditional tests |
 | [Native Python verification](pdfs/python-verification.json) | Executed all three programs and compared all values against their committed references |
 | [Results and figure files](results/README.md) | Reproduction commands, CSV data, and figure index |
@@ -130,7 +142,7 @@ Here the angle between the modeled preferred material directions changes while t
 
 | Claim | Status |
 |---|---|
-| Native Python verification and PDF compilation | Passed; all three papers compiled and every page rendered ([record](pdfs/README.md)) |
+| Native Python verification and PDF compilation | Previous v3.51.1 passed; use the [revision-specific record](pdfs/README.md) for the current source and artifacts |
 | Closed-loop force and symmetry conditions | Derived within the assumed open-system model |
 | Electrostatic endpoint and charge-profile constraints | Derived for ideal planar geometry |
 | Actual coupling between trapped charge and the proposed tensor | Hypothesis; measure independently |

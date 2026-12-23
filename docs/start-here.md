@@ -35,7 +35,7 @@ See [the full model](theory.md#6-trapped-charge-depth-voltage-and-retention) and
 ## Why geometry and RF might matter
 
 - **Internal charge order:** One high-response region followed by one low-response region can have a different calculated result from the reversed order.
-- **Spacing and collective overlap:** The model assumes hypothetical interaction regions extending around mathematical response sites. Overlapping regions can reinforce or cancel the combined response. Their actual physical extent, if any, is not known.
+- **Spacing and collective overlap:** The model assumes hypothetical interaction regions extending around mathematical response sites. Overlapping regions can reinforce or cancel the combined response. Their actual physical extent, if any, is not known. A numerical site is only a way to represent a response: splitting the same specimen into more computational sites must not create extra physical coupling. Comparisons with more material, more total prepared electrical response, or unchanged overall span must be distinguished.
 - **Layer direction:** The preferred direction of a material's response can alter the calculated sign. This is not a universal angle rule for real plates.
 - **Radio-frequency (RF) excitation:** A periodic electrical drive could change the timing of responses. Under the additional finite-rate assumptions in the RF supplement, changing relative phase can reinforce, suppress or reverse the calculated force; it does not always increase it.
 
@@ -57,7 +57,7 @@ See [the full model](theory.md#6-trapped-charge-depth-voltage-and-retention) and
 No. A mathematically consistent response can be derived from stated assumptions even if its proposed physical realization is absent. A successful Python reproduction is verification of the calculation, not evidence for a new field.
 
 **What is the hidden field?**  
-It remains unidentified. The [research criteria](../README.md#the-missing-field-or-force-active-research-objective) describe the effective behavior a candidate interaction needs to explain. They do not select a specific mechanism.
+It remains unidentified. The [missing-field research guide](missing-field.md) and [research criteria](../README.md#the-missing-field-or-force-active-research-objective) describe the effective behavior a candidate interaction needs to explain. They do not select a specific mechanism.
 
 **Can this tell me how much thrust a physical plate stack will produce?**  
 Not yet. There are conditional normalized force ratios but no independently established physical force normalization. The [geometry exploration](geometry-exploration.md) identifies layouts in the mathematical model, not a manufacturing plan. Published inventor-reported force numbers, recorded separately in the [comparison ledger](comparison-data.md), are not a calibration dataset.
@@ -66,7 +66,10 @@ Not yet. There are conditional normalized force ratios but no independently esta
 An even number can form complete low/high-response pairs in a selected arrangement. An odd number can, but need not, create a symmetric ordering that cancels parts of the model response. Parity alone does not determine force. The relevant tests compare explicitly specified charge order, endpoint conditions, geometry and independent response measurements.
 
 **Does RF always increase force?**  
-No. In one sampled 24-response-site calculation, a specific phase and normalized rate give 1.870 times the moderate static reference. The opposite phase reverses the calculated direction, while the more strongly imbalanced static example is larger than the RF-enhanced moderate example. These ratios depend on an assumed model and cannot be translated into newtons or a particular operating frequency.
+No. In an original sampled 24-response-site calculation, one phase and normalized rate give 1.870 times that moderate configuration's own static reference. An expanded geometry/RF screen found a candidate with a 2.529-times ratio to its own static reference. Both conditional forces remain below the previously selected strongly imbalanced static example. Their ratios are not universal gains or absolute newton predictions. Also, a phase-null argument for identical symmetric preparations assumes suitably symmetric joint local waveforms (for instance sinusoidal, reflection-even waveforms); arbitrary time-asymmetric waveforms can alter the mean response and have to be computed separately. See the [RF study](rf-stack-control.md).
+
+**Does the stationary model tell us how much energy a real device saves?**  
+No. In the stationary thermal branch with fixed background rate, drive and energy scale, a conditional inequality bounds local dissipation by the uniform reference dissipation. A smaller local rate of energy dissipation in this calculation is not net energy production or a measure of device efficiency. The bound does not cover periodically driven RF or independently changing rate/drive/energy parameters.
 
 **Do the rotor and quantum supplements identify the hidden interaction?**  
 No. They are independent mathematical illustrations of how certain invariants could arise under additional assumptions. Neither is required by the effective model; neither is presented as a physical explanation. They can be read separately in the [supplements](../supplements/README.md).
@@ -88,4 +91,6 @@ Sharing an idea is not the same as establishing it. The project welcomes explici
 - [Core paper with all assumptions and formulas](theory.md)
 - [Verified mathematical derivations](derivations.md)
 - [Independent validation roadmap](validation.md)
+- [Claim and evidence register](claim-register.md)
+- [Missing-field research guide](missing-field.md)
 - [Independent literature and source provenance](references.md)
