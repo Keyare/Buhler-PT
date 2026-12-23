@@ -20,9 +20,9 @@ The mathematical results are reproducible consequences of specified assumptions,
 
 ## The missing field or force: active research objective
 
-**We are still looking for the hidden field or force that will complete this theory.** PT3.51 describes how an electrically prepared material might control momentum exchange with an independently driven environment, but does not yet identify the physical carrier of that interaction. Here “hidden” means unidentified; it does not imply that a new fundamental field exists. **The search is intentionally unrestricted by classical physics.** Classical, quantum, relativistic, nonclassical, emergent, and presently unknown field or force theories are eligible. A candidate is not excluded because its microscopic dynamics are incompatible with a classical model or are not yet understood. No particular carrier, classical equation of motion, or microscopic interaction is required.
+**We are still looking for the hidden field or force that will complete this theory.** PT3.51 describes how an electrically prepared material might control momentum exchange with an independently driven environment, but does not yet identify the physical carrier of that interaction.
 
-The following are target **effective behaviors of PT3.51**, not requirements that a candidate obey classical laws at the fundamental level. Equivalent mechanisms may reproduce these behaviors by entirely different physics:
+The following are the effective properties of the proposed interaction that a physical completion of PT3.51 would need to explain:
 
 - **External momentum exchange.** Carry directed momentum and provide an identifiable opposite reaction.
 - **Coupling to retained electrical states.** Respond to spatially distributed bound and/or trapped charge and the separately calibrated material response, not just terminal voltage or total charge.
@@ -35,10 +35,10 @@ The following are target **effective behaviors of PT3.51**, not requirements tha
 - **Charge-history and frequency response.** Respond consistently to retained-charge redistribution and measured relaxation; derive any finite-speed or frequency-dependent response.
 - **Physical accessibility and environmental dependence.** Be present or excitable under the claimed conditions, with predicted shielding, pressure, temperature and boundary dependence; vacuum operation, if proposed, needs a vacuum-compatible carrier.
 - **Adequate independently calibrated force scale.** Predict absolute force in newtons from independently measured coupling, carrier energy/density and geometry, with adequate energy and momentum capacity.
-- **Self-consistent dynamics.** Supply a mathematically defined interaction, its regime of validity, and accountable energy and momentum exchange; the underlying law need not be classical.
-- **Independent testability.** Derive the effective response or identify precisely where it differs, give quantitative predictions and comparison tests, and explain any departures from experimentally established results. The existing microscopic examples are optional and are not selection filters.
+- **Self-consistent dynamics.** Supply a mathematically defined interaction, its regime of validity, and accountable energy and momentum exchange.
+- **Independent testability.** Derive the effective response or identify precisely where it differs, provide quantitative predictions and comparison tests, and make the proposed interaction experimentally falsifiable.
 
-See [the full field-selection criteria](docs/theory.md#10a-the-missing-field-or-force-active-research-objective) for physical qualifications and the [validation manual](docs/validation.md) for tests. These criteria describe the behavior to explain, not restrictions on what physical mechanism may explain it. Ordinary forces remain experimental controls, not eligibility constraints. Candidates that require a revised effective law are retained as distinct research variants; none is accepted as established without evidence.
+See [the full field-selection criteria](docs/theory.md#10a-the-missing-field-or-force-active-research-objective) for physical qualifications and the [validation manual](docs/validation.md) for tests. These are properties of the conditional model, not measurements of an identified field.
 
 ## Read and reproduce
 
