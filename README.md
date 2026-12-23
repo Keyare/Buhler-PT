@@ -12,7 +12,7 @@ Version 3.51 · 22 December 2026 · Physics preprint draft; not submitted, peer 
 
 PT3.51 asks whether an electrically prepared solid can control a directional statistical force by coupling to an independently maintained, nonequilibrium environment. The model represents the material response by a symmetric, traceless three-dimensional tensor and uses two independent scalar invariants to determine a two-state transition process. A signed force follows from a closed spatial integral of the state population against the state free-energy difference. The proposal differs from a scalar electric-pressure law: the order, depth, and orientation of the material's internal electrical state can matter even when the terminal electrical readings and total stored energy agree.
 
-The central construction is the tensor-dependent effective spatial-loop force and its charge-order predictions. A restricted quantum rank-two construction gives spin-dependent selection rules and a strict cancellation for a pure spin-3/2 interaction. The theory also gives tests for charge retention, polarity, layer axes, interaction length, charge redistribution, and driven-state kinetics.
+The central construction is the tensor-dependent effective spatial-loop force and its charge-order predictions. The theory also gives tests for charge retention, polarity, layer axes, interaction length, charge redistribution, and driven-state kinetics.
 
 The mathematical results are reproducible consequences of specified assumptions, not evidence of an unidentified field. The physical carrier, material coupling, drive, momentum receiver, and absolute force remain unestablished. No measured anomalous force or historical experimental dataset is used or fitted.
 
@@ -47,13 +47,15 @@ See [the full field-selection criteria](docs/theory.md#10a-the-missing-field-or-
 | [Preprint manuscript (LaTeX source)](manuscript/main.tex) | Standalone arXiv-style paper with author, numbered equations, results, figures, declarations, and bibliography |
 | [Preparing the preprint](manuscript/README.md) | Build commands, submission checklist, authorship and license status |
 | [Theory paper](docs/theory.md) | Definitions, physical assumptions, full equations, limiting cases, predictions, and scope |
-| [Mathematical derivations](docs/derivations.md) | Step-by-step electrostatics, statistical kinetics, geometric force and quantum derivations |
-| [Separate mathematical supplement](supplements/rotor/README.md) | Optional orientational partition calculation, exact series, numerical comparison and its separate conditional tests |
+| [Mathematical derivations](docs/derivations.md) | Step-by-step electrostatics, statistical kinetics and the geometric force law |
+| [Mathematical supplements](supplements/README.md) | Separate, optional mathematical constructions, derivations, numerical results and their conditional tests |
 | [Validation manual](docs/validation.md) | Ordered experiments, controls, independent parameter estimation, uncertainty, data schema, and rejection conditions |
 | [References](docs/references.md) | Independent scientific literature plus the publicly available starting-point recordings |
 | [Reproduction program](reproduce.py) | Dependency-free Python numerical checks; regenerates data and graphics |
 | [Verification output](results/verification.json) | Locally executed conditional checks and numerical results |
 | [Results and figure files](results/README.md) | Reproduction commands, CSV data, and figure index |
+
+The mathematical supplements illustrate how a cubic invariant can arise under additional assumptions. They are not necessary assumptions of PT3.51 and do not identify the physical interaction.
 
 ## Two defining predictions
 
@@ -77,7 +79,6 @@ With two differently prepared anisotropic layers, changing only the relative mat
 |---|---|
 | Closed-loop force and symmetry conditions | Derived within the assumed open-system model |
 | Electrostatic endpoint and charge-profile constraints | Derived for ideal planar geometry |
-| Quantum rank-two selection rule | Derived for the specified isolated spin Hamiltonian |
 | Actual coupling between trapped charge and the proposed tensor | Hypothesis; measure independently |
 | Actual nonequilibrium population and its rates | Hypothesis; identify and measure |
 | Net measurable body force and its absolute magnitude | Unvalidated; must close momentum and energy balance |

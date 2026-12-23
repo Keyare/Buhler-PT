@@ -15,10 +15,9 @@ The suggested physical experiments below are **research protocols for appropriat
 
 3. Confirm the final PASS line and check the automatically written [verification report](../results/verification.json). Verify the stated matched total charge, field energy and endpoint fields independently by summation.
 4. Double the number of spatial intervals and increase the integration margin in a local copy. Check that normalized forces converge and that symmetry nulls tend to numerical roundoff. Compare with an independent quadrature of $-\oint p\,dw$ and, by integration by parts, $+\oint w\,dp$.
-5. For the quantum branch, construct spin matrices separately and calculate the trace and spectrum.
-6. Verify the three-reading inequality for independently selected positive coefficients only when all its premises hold. Test counterexamples with moving charge profiles or a changed gate to demonstrate the scope, not to tune the model.
+5. Verify the three-reading inequality for independently selected positive coefficients only when all its premises hold. Test counterexamples with moving charge profiles or a changed gate to demonstrate the scope, not to tune the model.
 
-**Expected checks:** the A/B mirror has opposite force, C has zero at zero bias, drive-off and equal-tag controls are numerical nulls, and the spin-3/2 operator obeys $K^2=3uI$. Failure of a numerical assertion requires debugging or revising the mathematics before moving to experimental claims.
+**Expected checks:** the A/B mirror has opposite force, C has zero at zero bias, and drive-off and equal-tag controls are numerical nulls. Failure of a numerical assertion requires debugging or revising the mathematics before moving to experimental claims.
 
 ## Stage 1 — Identify and characterize a real physical interaction
 
@@ -47,6 +46,8 @@ This stage tests the charge-distribution premise without reference to any claime
 
 ## Stage 3 — Measure the population Hamiltonian and driven kinetics
 
+The main tests below require independently measured effective quantities and do not assume either of the additional constructions in the [mathematical supplements](../supplements/README.md). Those constructions have separate, conditional tests.
+
 ### T1. Effective gap independently calibrated
 
 1. Independently calibrate $H$, the sector free-energy difference or equilibrium log odds $w$, and any field-independent baseline offsets. Do not fit the gap to the force data.
@@ -55,17 +56,7 @@ This stage tests the charge-distribution premise without reference to any claime
 
 **Expected:** The specified leading gap follows the sign and value of $Gv$ within its calibrated domain; departure rejects that gap ansatz in the tested regime. This test identifies no microscopic mechanism by itself.
 
-### T2. Conditional quantum rank-two fingerprint
-
-1. Independently identify spin-$j$ sectors and calibrate the complete Hamiltonian, including unwanted fields, baseline splittings, possible mixed manifolds and temperature. Verify the rank-two operator $H_{kl}\{J_k,J_l\}/2$ and equal-opposite couplings using spectroscopy.
-2. Select independently realizable positive- and negative-$v$ tensors at matched $u$. Measure the thermal sector log odds under drive-off conditions. Control or subtract measured baseline energy differences without fitting force.
-3. For each independently characterized spin, compare the extracted cubic coefficient to $G_j$. For pure spin 3/2, independently check the predicted two doublets and $K^2=3uI$; matched sectors must give zero $w$.
-4. If strengths differ, measure both $\lambda_\pm$ separately. Form the odd log-odds contrast at actual $H$ and $-H$, holding temperature and all other parameters fixed; compare to the cubic coefficient calculated from those strengths.
-5. Establish whether there are actual closed driven transitions between those sectors. Separate spectral lines or different decay rates of unrelated states do not establish a driven two-channel population.
-
-**Expected:** the specified matched spin-zero and spin-half rank-two operators vanish, spin one has the declared negative cubic coefficient, spin 3/2 has the exact null, higher spins have the calculated coefficients. Other splittings can break the restricted predictions; their presence means the ideal branch is not the appropriate physical implementation, not that the null is disproved universally.
-
-### T3. Rate gate, drive, and relaxation
+### T2. Rate gate, drive, and relaxation
 
 1. Use the independently identified channels to prepare and monitor the two-state population at several calibrated $u,v$ values. Estimate channel-resolved forward/backward rates with an appropriate time-resolved measure; merely fitting a total relaxation time does not identify four rates.
 2. Establish stationary rates separately for each drive configuration, including sign reversal and removal. Fit $k_0,\beta,\delta$ using the **rate data only**. Compare the independent rate ratios to $w+2a\delta$, and the summed log odds to $w+b(u)$.
@@ -96,7 +87,7 @@ The absolute scale must not be obtained by forcing this equation to reproduce th
 5. Unblind only after signal processing, baseline, filter settings, model prediction, uncertainty and exclusion rules are frozen. Compare each predicted contrast with the signed measurement and report estimates with intervals and residuals.
 6. Repeat with physical inversion and with the external receiver/support monitored independently. Change external boundary conditions in controlled ways and compare to conventional force calculations. A difference that vanishes under controlled isolation of a fixture may identify an apparatus effect rather than a new interaction.
 
-### T4. Matched interior order at fixed boundary readings
+### T3. Matched interior order at fixed boundary readings
 
 Use the verified A/B/C preparations from Stage 2, randomized within the same geometry. At clamped zero applied bias the model predicts A and B of opposite sign and C zero. If the bath drift is negligible, measure both applied bias signs as well. At a matched $|x|$, form
 
@@ -106,13 +97,13 @@ At zero this is half the signed A-minus-B difference. The contrast cancels a com
 
 **Decision:** a resolved predicted contrast is an interior-order signal, not by itself evidence of new-field coupling. A result consistent with zero with uncertainty substantially smaller than a frozen nonzero prediction rejects the specific implementation in that regime. A sign contrary to the frozen prediction rejects its signed response, subject to validated convention and controls. Failure to match fields, profiles, or direction is inconclusive.
 
-### T5. Bias curvature and the two-face symmetry point
+### T4. Bias curvature and the two-face symmetry point
 
 With verified unchanged charge profile and equal response sites, schedule a randomized grid around the independently derived $x=-M$. The full stationary two-face model is odd around this center; record the sign zero within the combined uncertainty on $M$ and bias. In the weak-amplitude regime compare the local slope and negative curvature branch with the analytical polynomial and full integral. Use repeated matched preparations to test profile stability instead of equating slow-sweep history with fixed state.
 
 **Decision:** reject the fixed two-face variant if a stable profile gives the wrong symmetry point or curvature beyond uncertainty in the valid regime. A systematic need for interior sites is a reason to test the separately specified full spatial model, not to change the fixed variant after unblinding.
 
-### T6. Retention and rapid polarity change
+### T5. Retention and rapid polarity change
 
 Use the same preparation and validated state readout. In one defined condition with maintained external drive, collect $F_+,F_0,F_-$ at matched applied biases and a verified clamp, allowing sufficient population settling without meaningful charge redistribution. Use reversed randomized sequences on independently matched preparations to estimate history bias. Apply the difference inequality only in the declared two-face rising regime. Separately track the profile and predicted force as a function of time at clamped zero bias; compare decay to measured $\tau_q$ when common exponential charge decay holds.
 
@@ -120,7 +111,7 @@ Perform equivalent measurements with a genuinely disconnected/floating supply an
 
 **Decision:** sustained force after verified equilibration with $\delta=0$ conflicts with this driven mechanism; look for background forces or a different independently evidenced drive. A mismatched decay alone may indicate nonuniform trap kinetics; apply the predicted exponential only after verifying its premises.
 
-### T7. Layer-axis angle, spacing, and charge ratio
+### T6. Layer-axis angle, spacing, and charge ratio
 
 Construct independently verified conditions with anisotropic response sites and different calibrated tags. Measure each material's axis and charge state separately; changes of mechanical geometry are not allowed to masquerade as rotation of the material tensor alone.
 
@@ -131,7 +122,7 @@ Construct independently verified conditions with anisotropic response sites and 
 
 **Decision:** a valid physical mapping that fails the signed angle curve or symmetry controls rejects that calibrated branch. A measured direction change induced only by altered fixture or charging is not a material-axis test. A favorable relative ratio is not a prediction of absolute force or improved efficiency.
 
-### T8. Finite-frequency and phase null
+### T7. Finite-frequency and phase null
 
 1. Use measured local fields and state rates, not just source voltage or nominal phase. First establish two symmetric identical sites with equal tag amplitudes and offsets, quasistatic relative to relaxation, otherwise matched preparation and fixed drive.
 2. Test a frozen set of phase lags; compare cycle-averaged signed response to the predicted all-phase null and characterize all frequency-dependent ordinary forces and pickup.
@@ -140,13 +131,13 @@ Construct independently verified conditions with anisotropic response sites and 
 
 **Decision:** equal-amplitude quasistatic phase-induced mean force after verified symmetry and conventional control subtraction directly conflicts with the scoped null. A nonzero response in an asymmetric or finite-rate system is not automatically predicted; it requires a frozen dynamic calculation and independent source/reaction.
 
-### T9. Distinguish a conventional thermal near-field channel
+### T8. Distinguish a conventional thermal near-field channel
 
 For a specifically identified passive, linear, near-equilibrium two-body nonreciprocal thermal channel, measure $\gamma,\kappa_T$ and $a_T$ in the same geometry, state, temperature, and calibrated response definitions. Reverse the relevant in-plane bias and temperature difference with fixed mean temperature according to the actual system's symmetries. Compare the odd-odd stationary contrast to the same-kernel bound $Ta_T^2\le\gamma\kappa_T$. Scalar heat flow and far-field optical contrast measured on another device do not supply this signed response.
 
 If testing the ideal depth filter from the mathematical appendix, use matched weak perturbations on identical layers and separately vary receiver gap by $2h$. Form the four signed N/D contrasts under comparable conditions and check the broadband null. First measure any changes in spectra, attenuation, multiple scattering, and ordinary boundary forces. Failure under its verified premises rejects that ideal filter, not all thermal force mechanisms.
 
-This is a comparator, not a substitute for T1–T8 or proof of the PT field. For an actual electromagnetic channel, close reaction and supplied heat with the separately supported counterpart and the environment.
+This is a comparator, not a substitute for T1–T7 or proof of the PT field. For an actual electromagnetic channel, close reaction and supplied heat with the separately supported counterpart and the environment.
 
 ## Stage 6 — Whole-system momentum and energy closure
 
@@ -181,14 +172,13 @@ Keep SI units and sign conventions explicit. Define the statistical model and ex
 |---|---|---|
 | Actual carrier and material tensor | Stage 1–2 | No independently measurable carrier or wrong constitutive response in declared domain |
 | Effective cubic gap | T1 | Incorrect frozen gap response within the calibrated leading-response regime |
-| Quantum counterpart | T2 | Incorrect calibrated rank-two selection rule under stated premises |
-| Driven populations and energy | T3 | Wrong independently measured affinity, gate, relaxation or dissipation |
-| Interior charge sensitivity | T4 | Null or wrong predicted signed response with verified profile and adequate resolution |
-| Fixed two-face voltage curve | T5 | Incorrect symmetry origin or scoped curvature |
-| Retained charge and polarity | T6 | Failure of scoped difference/decay rule or sustained stationary response with only drive removed |
-| Material axes/range/ratios | T7 | Wrong frozen angle/spacing/sign or symmetry null |
-| Frequency mechanism | T8 | Wrong scoped phase null or dynamic prediction |
-| Conventional thermal channel | T9 | Fails its scoped same-state bound or depth null after validation of assumptions |
+| Driven populations and energy | T2 | Wrong independently measured affinity, gate, relaxation or dissipation |
+| Interior charge sensitivity | T3 | Null or wrong predicted signed response with verified profile and adequate resolution |
+| Fixed two-face voltage curve | T4 | Incorrect symmetry origin or scoped curvature |
+| Retained charge and polarity | T5 | Failure of scoped difference/decay rule or sustained stationary response with only drive removed |
+| Material axes/range/ratios | T6 | Wrong frozen angle/spacing/sign or symmetry null |
+| Frequency mechanism | T7 | Wrong scoped phase null or dynamic prediction |
+| Conventional thermal channel | T8 | Fails its scoped same-state bound or depth null after validation of assumptions |
 | Absolute force/whole body | Stages 4, 6 | Independent force mismatch, unresolved conventional artifact, or missing energy/momentum closure |
 
 Until those tests are completed, PT3.51 remains a conditional mathematical research proposal. The manuscript and reproducibility package deliberately contain no experimentally measured anomalous-force dataset.

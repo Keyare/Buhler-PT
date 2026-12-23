@@ -15,4 +15,6 @@
 
 - Moved the illustrative orientational partition derivation, exact numerical checks, plot, data and assumption-specific test protocol to `supplements/rotor/`. The effective model, cubic force law, independent gap calibration, quantum derivation, and core numerical results are retained. The supplementary calculation is not a proposed physical carrier.
 
+- Relocated the rank-two spin-operator illustration and its conditional identities, data, figure, reproduction program, reference and assumption-specific test protocol to `supplements/quantum/`. The main manuscript now states the effective theory without either optional microscopic construction. Main validation tests are renumbered T1–T8; all core equations, assumptions and numerical values are unchanged. All original literature references remain available across the main work and supplements.
+
 Earlier 3.51 repository revisions introduced the complete technical hypothesis, the exact rotor and quantum checks, the experimental validation manual, and the independent bibliography.

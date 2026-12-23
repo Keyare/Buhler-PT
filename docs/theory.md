@@ -6,7 +6,7 @@ Version 3.51 · 22 December 2026 · Extended technical manuscript (not peer revi
 
 ## 1. Purpose and scope
 
-Consider a solid dielectric with a spatially prepared electrical state. Is it possible for that state to control the momentum exchange between the body and a separately maintained nonequilibrium environment? PT3.51 formulates one specific, falsifiable answer. It is an effective statistical-force hypothesis with a restricted quantum construction. Neither a new elementary field nor a particular material implementation has been identified.
+Consider a solid dielectric with a spatially prepared electrical state. Is it possible for that state to control the momentum exchange between the body and a separately maintained nonequilibrium environment? PT3.51 formulates one specific, falsifiable answer. It is an effective statistical-force hypothesis. Neither a new elementary field nor a particular material implementation has been identified.
 
 The proposal treats the electrical preparation as a **control of interaction**, not necessarily a source of all the mechanical energy. At thermal equilibrium, or when the relevant drive vanishes, the idealized stationary signed force calculated here is zero. For a moving body doing sustained work, an actual energy supply and opposite momentum transfer are necessary. Ordinary electromagnetic forces, thermal effects, forces on supports, and internal stress must be accounted for separately.
 
@@ -51,7 +51,7 @@ Nonequilibrium statistical forces and their sensitivity to transition-path kinet
 | $w,b$ | Dimensionless free-energy difference and activity gate | 1 |
 | $p$ | Occupation probability of the plus state | 1 |
 | $k_0,k_a^\pm$ | Rate scale and channel transition rates | s⁻¹ |
-| $G,\beta,\delta,\lambda$ | Dimensionless gap, activity, drive and microscopic couplings | 1 |
+| $G,\beta,\delta$ | Dimensionless gap, activity and drive coefficients | 1 |
 | $\mathcal F$ | Normalized signed force $F/(\rho_{\rm ext}\Theta A)$ | 1 |
 | $F$ | Signed longitudinal force on the source (not its bath) | N |
 
@@ -104,7 +104,7 @@ For two layers, $R^2=a_1^2+a_2^2+2a_1a_2\cos[2(\psi_2-\psi_1)]$. This makes rela
 
 ## 5. Driven two-state kinetics and the force law
 
-Let state $s=+,-$ have conditional partition function $Z_s$ and free energy $U_s=-\Theta\ln Z_s$. Define $w=\ln(Z_+/Z_-)=(U_--U_+)/\Theta$. The leading phenomenological model uses $w=Gv$. Section 9 gives a restricted quantum construction; the leading effective coefficient $G$ is not fixed by the main theory.
+Let state $s=+,-$ have conditional partition function $Z_s$ and free energy $U_s=-\Theta\ln Z_s$. Define $w=\ln(Z_+/Z_-)=(U_--U_+)/\Theta$. The leading phenomenological model uses $w=Gv$. The effective coefficient $G$ is not fixed by the theory and must be independently determined.
 
 For channels $a=\pm1$ choose
 
@@ -231,41 +231,13 @@ An even-in-field local response to $E_i=E_{i,0}+E_{i,\omega}\cos(\omega t+\phi_i
 
 Beyond the stationary limit integrate $\dot p=\sum_a[k_a^+(1-p)-k_a^-p]$ at each position using measured rates, drive phase and preparation. A moving source at velocity $U$ can require a convective/advection term for local population evolution; the quasistatic limit requires $|U|\tau_p/\ell\ll1$ along with fast intrasection equilibration. Finite-rate momentum, transport, and dissipation must be separately modeled rather than assuming the static formula predicts performance at speed.
 
-## 8. Supplementary mathematical derivation
+## 8. Supplementary mathematical derivations
 
-A separate [mathematical supplement](../supplements/rotor/README.md) preserves an illustrative partition calculation for the cubic invariant and its higher-order correction. Its assumptions and coefficients are not postulates of PT3.51; the effective gap remains $w=Gv$ in the leading model, with $G$ to be independently established.
+Separate [mathematical supplements](../supplements/README.md) preserve two illustrative derivations of cubic invariant responses under additional assumptions. Their assumptions and coefficients are not postulates of PT3.51. The main theory's leading effective gap is $w=Gv$ with $G$ to be independently established.
 
-## 9. Quantum rank-two construction
+## 9. Independence of the effective model
 
-Suppose the external sectors are identical spin-$j$ manifolds with dimensionless generators $J_k$ and coupling $K_j=H_{kl}\{J_k,J_l\}/2$. The restricted Hamiltonian is $U_s=-s\Theta\lambda K_j$; the conditional partition is $Z_s=\operatorname{Tr}e^{s\lambda K_j}/(2j+1)$. No other splitting or anisotropy is included, and conditional thermal mixing is assumed.
-
-Let $Q=j(j+1)$. Normalized trace moments are
-
-$$\langle K_j^2\rangle=\frac{Q(4Q-3)}{15}u,\qquad
-\langle K_j^3\rangle=\frac{Q(4Q-3)(4Q-15)}{70}v.$$
-
-Therefore
-
-$$w=G_jv+O(\|\lambda K_j\|^5),\qquad G_j=\frac{\lambda^3Q(4Q-3)(4Q-15)}{210}.$$
-
-Equivalently the remainder is fifth order in the matrix coupling $\lambda K_j$ for fixed $j$. The sign refers to the fixed plus/minus sector convention, not an intrinsic thrust direction.
-
-| Spin $j$ | Matched-sector result ($\lambda>0$) |
-|---|---|
-| 0, 1/2 | Rank-two interaction absent |
-| 1 | $G_1=-\lambda^3/3$ |
-| 3/2 | $K_j^2=3uI$; $w=0$ exactly, not only to cubic order |
-| 2 and greater | Positive cubic coefficient |
-
-![Quantum trace-derived coefficient](../figures/spin.svg)
-
-For unequal positive strengths $\lambda_+,\lambda_-$, with $Z_+=\operatorname{Tr}e^{\lambda_+K}/(2j+1)$ and $Z_-=\operatorname{Tr}e^{-\lambda_-K}/(2j+1)$,
-
-$$w=(\lambda_+^2-\lambda_-^2)\langle K^2\rangle/2+(\lambda_+^3+\lambda_-^3)\langle K^3\rangle/6+O(\|H\|^4).$$
-
-At spin 3/2 unequal strengths give a function of $u$ alone, still giving zero closed quasistatic force for the $u$-only gate. For general spin, the odd contrast $[w(H)-w(-H)]/2$ suppresses the even contribution; it must be performed by genuinely reversing the calibrated tensor, not merely flipping voltage. Atomic tensor polarizabilities are independent examples of measurable rank-two responses [8]; they are not identified with this model's centers or force.
-
-In addition to identifying a real material or medium with opposite-coupled sectors, this quantum realization needs independently observed inter-sector rates, conditional equilibration, the same signed population contrast, and an external reaction. It is a restricted construction, not a mandatory mechanism or an identification of the physical carrier.
+The physical identification of the interaction and the effective coefficient $G$ remain open. Neither of the optional mathematical constructions in the [supplements](../supplements/README.md) supplies an established value of $G$, material coupling, drive, or physical carrier for this model.
 
 ## 10. Absolute magnitude and physical closure
 
@@ -325,9 +297,9 @@ Ordinary nonreciprocal electromagnetic media at different temperatures can excha
 
 ## 12. Discussion and conclusion: conditions for validation
 
-The theory supplies a precise set of conditional predictions: loop-area dependence, equilibrium and mirror nulls, electrical state sensitivity beyond endpoint fields, relative-axis and overlap dependence, and conditional quantum selection rules. It allows a single carrier with multiple internal states or nonlocal responses; multiple distinct fields are not a requirement.
+The theory supplies a precise set of conditional predictions: loop-area dependence, equilibrium and mirror nulls, electrical state sensitivity beyond endpoint fields, and relative-axis and overlap dependence. It allows a single carrier with multiple internal states or nonlocal responses; multiple distinct fields are not a requirement.
 
-The proposed interaction is not established solely by mathematical consistency, by a force fit, or by analogy with independently studied driven media. A successful physical realization must pass the staged [validation manual](validation.md), including carrier identification, spectroscopy and population kinetics, independent electrical-state and SI calibration, blinded force comparisons, conventional control modeling, and complete energy/momentum closure. A failure of a specific microscopic branch can narrow the theory without validating another.
+The proposed interaction is not established solely by mathematical consistency, by a force fit, or by analogy with independently studied driven media. A successful physical realization must pass the staged [validation manual](validation.md), including carrier identification, spectroscopy and population kinetics, independent electrical-state and SI calibration, blinded force comparisons, conventional control modeling, and complete energy/momentum closure. Failure of a specific independently proposed realization does not establish any other realization.
 
 ### Declarations and reproducibility
 

@@ -89,41 +89,6 @@ def rates(u,w,beta,delta,k0=1.):
     return ap,am,bp,bm
 
 
-def smul(A,B):
-    return [[sum(a*b for a,b in zip(row,col)) for col in zip(*B)] for row in A]
-
-
-def spin_k(j, diagonal):
-    """Real symmetric K for diagonal H, in the Jz basis (hbar=1)."""
-    n = round(2*j)+1
-    ms = [-j+i for i in range(n)]
-    plus = [[0.]*n for _ in range(n)]
-    for i,m in enumerate(ms[:-1]):
-        plus[i+1][i] = math.sqrt(j*(j+1)-m*(m+1))
-    minus = [list(r) for r in zip(*plus)]
-    xp = [[(plus[i][k]+minus[i][k])/2 for k in range(n)] for i in range(n)]
-    # Jy = (J+ - J-)/(2i); Jy^2 = -(real antisymmetric part)^2.
-    yp = [[(plus[i][k]-minus[i][k])/2 for k in range(n)] for i in range(n)]
-    xx, yy = smul(xp,xp), smul(yp,yp)
-    h1,h2,h3 = diagonal
-    return [[h1*xx[i][k]-h2*yy[i][k]+(h3*ms[i]**2 if i==k else 0.)
-             for k in range(n)] for i in range(n)]
-
-
-def tr(A):
-    return sum(row[i] for i,row in enumerate(A))
-
-
-def spin_partition(K, lam, order=28):
-    n = len(K)
-    p = [[float(i==j) for j in range(n)] for i in range(n)]
-    Z = 1.
-    for k in range(1,order+1):
-        p = smul(p,K)
-        Z += lam**k/math.factorial(k)*tr(p)/n
-    return Z
-
-
 def write_csv(name, header, rows, *, root=ROOT):
     with (root/'results'/name).open('w',newline='',encoding='utf-8') as f:
         wr = csv.writer(f); wr.writerow(header); wr.writerows(rows)
@@ -254,19 +219,6 @@ def main():
     require(angvals[0]>0 and angvals[2]<0 and angvals[-1]>0,'orientation changes sign')
     require(abs(loop_force([-.5,.5],[.25,.75],angles=[.24,.24+math.pi/4],n=16000)-angvals[2])<1e-12,'common rotation invariance')
     checks['orientation_force']=[[a,f] for a,f in zip(angs,angvals)]
-    h=[-.8,-.4,1.2]; u=sum(e*e for e in h)/2; v=sum(e**3 for e in h)/3
-    # Spin traces from explicit generators; not reliance on the derived formula.
-    spin=[]
-    for j in (0,.5,1,1.5,2,2.5,3):
-        K=spin_k(j,h); K2=smul(K,K); K3=smul(K2,K); q=j*(j+1)
-        m2,m3=tr(K2)/len(K),tr(K3)/len(K)
-        target2=q*(4*q-3)*u/15; target3=q*(4*q-3)*(4*q-15)*v/70
-        require(abs(m2-target2)<1e-10 and abs(m3-target3)<1e-10,'quantum trace moments')
-        if j==1.5:
-            require(max(abs(K2[i][k]-(3*u if i==k else 0)) for i in range(4) for k in range(4))<1e-12,'spin 3/2 exact null identity')
-            require(abs(spin_partition(K,.7)-spin_partition(K,-.7))<1e-12,'spin 3/2 partition symmetry')
-        spin.append([j,m2,m3,q*(4*q-3)*(4*q-15)/210])
-    checks['quantum_spin_traces']=spin
     # Depth contrast closure, passive same-kernel Cauchy bound.
     def contrasts(d,h):
         modes=[(.19,.4),(.7,-.12),(1.6,.8),(4.,.23)]
@@ -295,7 +247,6 @@ def main():
     for a in range(0,91,3):
         angles.append([a,loop_force([-.5,.5],[.25,.75],angles=[0,math.radians(a)],n=6000)*1e6])
     write_csv('orientation.csv',['relative_axis_degrees','normalized_force_times_1e6'],angles)
-    write_csv('spin.csv',['spin_j','trace_K2_mean','trace_K3_mean','cubic_coefficient_div_lambda_cubed'],spin)
     write_csv('charge_ratio.csv',['charge_ratio','weak_relative_factor','normalized_full_force'],ratio_rows)
     write_csv('retention.csv',['time_div_charge_lifetime','weak_relative_force','full_relative_force'],decay)
     chart('profiles.svg','Matched internal field profiles','Equal total charge, first moment, face fields and field energy; idealized profiles.',
@@ -304,13 +255,11 @@ def main():
           'Applied field / reference field','Normalized force x 100,000',[(s,[(r[0],r[i+1]) for r in curves]) for i,s in enumerate(('A','B (mirror)','C (symmetric)'))])
     chart('orientation.svg','Rotation of relative material axes','Two unequal response tags (0.25, 0.75); all other model parameters held fixed.',
           'Relative material-axis angle (degrees)','Normalized force x 1,000,000',[('Cubic model',angles)],ylim=(-1.8,5.8))
-    chart('spin.svg','Quantum selection rule','Pure rank-two interaction, equal opposite coupling; sign depends on branch convention.',
-          'Spin j','Cubic coefficient / lambda^3',[('Analytical coefficient',[(r[0],r[3]) for r in spin])])
     chart('retention.svg','Conditional retained-charge decay','At clamped zero bias, common exponential charge decay, maintained external drive.',
           'Time / charge lifetime','Force / initial force',[('Weak response',[(r[0],r[1]) for r in decay]),('Full cubic model',[(r[0],r[2]) for r in decay])],ylim=(0,1.05))
     (ROOT/'results'/'verification.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(summary,indent=2))
-    print('PASS: all conditional algebraic, symmetry, convergence and selection-rule checks.')
+    print('PASS: all core conditional algebraic, symmetry and convergence checks.')
 
 
 if __name__=='__main__':

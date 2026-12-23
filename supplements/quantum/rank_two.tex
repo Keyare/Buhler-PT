@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\logistic}{\operatorname{logistic}}
+\title{Mathematical supplement to PT3.51\\[0.35em]\large Illustrative quantum rank-two operator}
+\author{Brad Hammerstron\\Independent researcher}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This separate mathematical supplement preserves illustrative rank-two spin-operator identities, the cubic invariant response, and associated selection rules. None of its additional assumptions is required by the effective PT3.51 model, and the calculation does not identify a physical carrier or constitute a quantum field theory.
+\end{abstract}
+Let \(H\) be a real symmetric traceless tensor, \(u=\tr(H^2)/2\), \(v=\tr(H^3)/3\), and \(w=\ln(Z_+/Z_-)\).
+\section{Illustrative operator}
+Let \(K_j=H_{kl}\{J_k,J_l\}/2\) in a pure spin-\(j\) representation, with dimensionless spin operators and conditional \(Z_s=\tr e^{s\lambda K_j}/(2j+1)\). Rotational invariance and evaluating the spin traces on \(H=\operatorname{diag}(-a,-a,2a)\) give, for \(Q_j=j(j+1)\),
+\begin{align}
+\langle K_j^2\rangle&=Q_j(4Q_j-3)u/15,\\
+\langle K_j^3\rangle&=Q_j(4Q_j-3)(4Q_j-15)v/70,\\
+w&=G_jv+O(\|\lambda K_j\|^5),\quad
+G_j=\lambda^3 Q_j(4Q_j-3)(4Q_j-15)/210.
+\label{eq:spin}
+\end{align}
+The rank-two interaction vanishes for \(j=0,1/2\). With fixed sector convention and \(\lambda>0\), \(G_1=-\lambda^3/3\) and \(G_j>0\) for \(j\ge2\). Spin \(3/2\) has \(K_j^2=3u I\) and exact matched-sector \(w=0\) for this pure rank-two Hamiltonian. Unequal positive strengths give the second- and third-order terms \((\lambda_+^2-\lambda_-^2)\langle K^2\rangle/2+(\lambda_+^3+\lambda_-^3)\langle K^3\rangle/6\). Odd contrast under actual calibrated \(H\mapsto-H\) eliminates the even term. For spin \(3/2\) unequal couplings give a function of \(u\) alone, which remains a loop null for the \(u\)-only gate. Tensor polarizability spectroscopy is an independently established measurement area \cite{mitroy}, not evidence for these external sectors.
+
+\section{Derivation and scope}
+The normalized traces of \(K_j^2\) and \(K_j^3\) are rotationally invariant homogeneous polynomials of degrees two and three, respectively. For traceless \(H\), these are proportional to \(u\) and \(v\). Evaluate them for \(H=\operatorname{diag}(-a,-a,2a)\), for which \(K_j=a(3J_z^2-Q_j)\), \(u=3a^2\), and \(v=2a^3\). The uniform spin-projection sums are
+\begin{align}
+\langle m^2\rangle &= Q_j/3,\\
+\langle m^4\rangle &= Q_j(3Q_j-1)/15,\\
+\langle m^6\rangle &= Q_j(3Q_j^2-3Q_j+1)/21.
+\end{align}
+Expansion gives Eq.~\eqref{eq:spin}. The first moment is zero. Time reversal commutes with the even-spin tensor; the pure spin-\(3/2\) traceless four-dimensional operator has two Kramers-degenerate pairs. Its squared trace gives eigenvalues \(\pm\sqrt{3u}\), each twice, and thus \(K_j^2=3uI\). For unequal positive strengths the partition difference is
+\[
+w=\ln\cosh(\lambda_+\sqrt{3u})-\ln\cosh(\lambda_-\sqrt{3u}).
+\]
+It is a function of \(u\) alone and cannot generate a closed quasistatic integral with the stipulated \(u\)-only gate. This exact result is specific to the defined pure rank-two operator.
+\section{Numerical verification}
+The synthetic spectrum \((-0.8,-0.4,1.2)\) is evaluated for \(j=0,1/2,1,3/2,2,5/2,3\). Direct matrix products and spin-partition series verify the trace identities, squared-matrix identity and matched-sector null; Fig.~\ref{fig:spin} shows the analytical coefficient. No measured force or identification of an actual field follows.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.88\linewidth,height=5.5cm,grid=major,
+ xlabel={Spin \(j\)},ylabel={\(G_j/\lambda^3\)}]
+\addplot[blue!70!black,thick,mark=*] coordinates {(0,0) (0.5,0) (1,-0.3333333333333333) (1.5,0) (2,5.4) (2.5,26.666666666666668) (3,84.85714285714286)};
+\end{axis}
+\end{tikzpicture}
+\caption{Dimensionless cubic coefficient for the stipulated pure rank-two representation. The sign is defined by the chosen sector convention.}
+\label{fig:spin}
+\end{figure}
+\section{Reproduction and conditional testing}
+Run \texttt{python supplements/quantum/reproduce\_quantum.py} from the repository root. The supplementary Markdown document gives the detailed derivation, data, and operator-specific test protocol, applicable only if an independent physical realization were specified with the same assumptions.
+\begin{thebibliography}{9}
+\bibitem{mitroy} J. Mitroy, M. S. Safronova, C. W. Clark, Theory and applications of atomic and ionic polarizabilities, \emph{J. Phys. B} \textbf{43}, 202001 (2010), \href{https://doi.org/10.1088/0953-4075/43/20/202001}{doi:10.1088/0953-4075/43/20/202001}.
+\end{thebibliography}
+\end{document}

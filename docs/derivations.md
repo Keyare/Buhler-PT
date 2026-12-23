@@ -128,24 +128,9 @@ For $t_1=t_0+a\cos(\omega t+\phi_1)$ and $t_2=t_0+a\cos(\omega t+\phi_2)$, repla
 
 The derivation, exact partition series and higher-order expansion are retained in the [separate mathematical supplement](../supplements/rotor/README.md). This example is not a constitutive assumption of the main PT3.51 model.
 
-## 7. Quantum counterpart and testable selection rules
+## 7. Separate illustrative operator derivation
 
-In a pure spin-$j$ representation set $Q=j(j+1)$ and $K=\sum H_{kl}\{J_k,J_l\}/2$. For diagonal traceless $H$, scalar traces of $K^2,K^3$ are rotationally invariant homogeneous polynomials of degree two and three, respectively. Those degrees admit only $u$ and $v$, so evaluate on $H=\operatorname{diag}(-a,-a,2a)$. Then $K=a(3J_z^2-Q)$, $u=3a^2$, $v=2a^3$. For $m=-j,\dots,j$,
-
-$$\langle m^2\rangle=Q/3,\quad\langle m^4\rangle=Q(3Q-1)/15,\quad
-\langle m^6\rangle=Q(3Q^2-3Q+1)/21.$$
-
-Expanding $K^2$ and $K^3$ using these exact sums yields the trace moments in the theory. The first moment vanishes. Expansion of $\ln Z_+-\ln Z_-$ for equal opposite couplings gives the coefficient $G_j=\lambda^3Q(4Q-3)(4Q-15)/210$. At spin 1, the vector representation gives $K=-H$ up to basis transformation, so $G_1=-\lambda^3/3$. At 0 or 1/2 the rank-two operator is zero.
-
-At spin 3/2, time reversal commutes with the even-spin tensor and implies twofold Kramers degeneracy. A traceless four-dimensional $K$ then has spectrum $\{a_*,a_*,-a_*,-a_*\}$; from $\langle K^2\rangle=3u$ we obtain $a_*=\sqrt{3u}$. Hence $K^2=3uI$ and $Z_+=Z_-=\cosh(\lambda\sqrt{3u})$ for matched signs. For unequal strengths, $w=\ln\cosh(\lambda_+\sqrt{3u})-\ln\cosh(\lambda_-\sqrt{3u})$ is still a function of $u$ alone. For the specified $u$ gate its closed integral is zero even though the populations are not generally equal.
-
-For unequal strengths in general, use the even second and odd third cumulant in each log partition, obtaining
-
-$$w=\tfrac12(\lambda_+^2-\lambda_-^2)\langle K^2\rangle+\tfrac16(\lambda_+^3+\lambda_-^3)\langle K^3\rangle+O(\|H\|^4).$$
-
-Reversing an independently measured tensor $H\to-H$ and subtracting log odds removes all even components. DC voltage reversal need not accomplish that tensor reversal. For spin $j\ge2$ and matched $\lambda>0$ the coefficient is positive; selection rules are scoped to the pure rank-two interaction with no additional fields or splittings.
-
-The program constructs $J_+$ and $J_-$ explicitly, then $J_x,J_y$ and $J_z$, and multiplies their matrices to check the trace formulas for $j=0,1/2,1,3/2,2,5/2,3$. It also checks $K^2=3uI$ for spin 3/2. These are direct matrix checks, not a physical spin identification.
+The operator identities and trace derivation are retained in the [separate mathematical supplement](../supplements/quantum/README.md). The additional assumptions of that example are not part of the effective model.
 
 ## 8. Separate near-field comparator
 
@@ -171,6 +156,6 @@ It holds for common signed spectral weights and unchanged attenuation between ga
 
 ## 9. Numerical methodology and limitations
 
-The [Python program](../reproduce.py) uses explicit formulas and fixed synthetic inputs, not optimized fits. It truncates spatial integration after sixteen decay lengths, uses composite trapezoidal evaluation of $-\int p\,dw$, and separately compares grid sizes, partition series orders, weak-amplitude limits, rate identities, and exact sign/null predictions. In exact arithmetic a retraced profile has zero; floating-point residuals are kept in the output to avoid presenting numerical roundoff as force. The figures regenerate from the CSV tables.
+The [Python program](../reproduce.py) uses explicit formulas and fixed synthetic inputs, not optimized fits. It truncates spatial integration after sixteen decay lengths, uses composite trapezoidal evaluation of $-\int p\,dw$, and separately compares grid sizes, weak-amplitude limits, rate identities, and exact sign/null predictions. In exact arithmetic a retraced profile has zero; floating-point residuals are kept in the output to avoid presenting numerical roundoff as force. The figures regenerate from the CSV tables.
 
-For an independent audit, use quadrature on the actual 3×3 tensor eigenvalues or direct sphere integration rather than the invariant shortcut, increase interval count and exterior margin, and compare with an alternative implementation of $\oint w\,dp$. Any agreement demonstrates mathematical equivalence under the postulates only. A physical claim requires the independent measurements specified in the [validation manual](validation.md).
+For an independent audit, compute the invariants directly from the actual 3×3 tensor rather than the invariant shortcut, increase interval count and exterior margin, and compare with an alternative implementation of $\oint w\,dp$. Any agreement demonstrates mathematical equivalence under the postulates only. A physical claim requires the independent measurements specified in the [validation manual](validation.md).

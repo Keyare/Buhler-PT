@@ -32,7 +32,7 @@ Conventional derivation of volume and surface polarization charge and the macros
 
 **[8] Mitroy, J., Safronova, M. S., and Clark, C. W. (2010).** [Theory and applications of atomic and ionic polarizabilities](https://doi.org/10.1088/0953-4075/43/20/202001). *Journal of Physics B: Atomic, Molecular and Optical Physics* 43, 202001. [Open manuscript](https://arxiv.org/abs/1004.3567).
 
-Review of atomic and ionic polarizability theory, measurements, and tensor responses. Motivates spectroscopy and independently calibrated rank-two response operators. Does not supply the paired spin-state mechanism, driven channels, or linear momentum transfer proposed here.
+Review of atomic and ionic polarizability theory, measurements, and tensor responses. Provides background on tensor response spectroscopy for the separate [operator-identity mathematical supplement](../supplements/quantum/README.md). It does not identify a PT3.51 carrier, driven channels, or linear momentum transfer.
 
 **[9] Massachusetts Institute of Technology (2005).** [Electromagnetic Interactions, Chapter 3: electromagnetic momentum and stress](https://ocw.mit.edu/courses/22-105-electromagnetic-interactions-fall-2005/c2f968d15662cff0b755fd027d18582e_chap3.pdf), MIT OpenCourseWare 22.105, especially Eq. 3.30–3.31.
 
