@@ -1,10 +1,30 @@
 # Buhler-PT3.51-bound-charge-model
 
+**Brad Hammerstron** — Independent researcher
+
+Version 3.51 · 22 December 2026 · Extended technical manuscript (not peer reviewed)
+
 ## 1. Purpose and scope
 
 Consider a solid dielectric with a spatially prepared electrical state. Is it possible for that state to control the momentum exchange between the body and a separately maintained nonequilibrium environment? PT3.51 formulates one specific, falsifiable answer. It is an effective statistical-force hypothesis supplemented by two candidate microscopic constructions. Neither a new elementary field nor a particular material implementation has been identified.
 
 The proposal treats the electrical preparation as a **control of interaction**, not necessarily a source of all the mechanical energy. At thermal equilibrium, or when the relevant drive vanishes, the idealized stationary signed force calculated here is zero. For a moving body doing sustained work, an actual energy supply and opposite momentum transfer are necessary. Ordinary electromagnetic forces, thermal effects, forces on supports, and internal stress must be accounted for separately.
+
+### Historical and mathematical starting point
+
+The starting point of PT3.51 was Charles Buhler's proposed equations for an electrically prepared body, including his distinction between free-field and retained-charge contributions. The public primary source is his [29 August 2026 APEC conference presentation, 12:35](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=755s), with the meaning of an injected retained charge clarified at [27:44](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=1664s). His earlier [2 August 2025 public interview, 23:22](https://www.youtube.com/watch?v=VuOx7n77G78&t=1402s) provides the initial third-order interaction motivation. Both are publicly accessible recordings, not GitHub files or peer-reviewed reports.
+
+In the notation used here, the scalar proposal is
+
+$F_{\mathrm B}=\epsilon_0 A(\alpha E_F+E_B)^2,$
+
+where $E_F$ denotes the applied/free-field contribution, $E_B$ the retained field contribution, and $\alpha$ is the electromagnetic fine-structure constant. This attribution concerns the proposed equations, not any experimental claims. For fixed retained field, area and calibration, expanding this scalar expression gives $aE_F^2+bE_F+c$ with $a=\epsilon_0 A\alpha^2$, $b=2\epsilon_0 A\alpha E_B$, $c=\epsilon_0 A E_B^2$, and hence $b^2=4ac$. It is nonnegative and convex in the stated signed field variable; without a separate orientation rule it cannot distinguish mirrored interior charge arrangements.
+
+The third-order proposal also considers mixed powers $q_1^2q_2$ and $q_1q_2^2$; when they share the same spatial coefficient, their combined charge factor is $q_1q_2(q_1+q_2)$. A term depending only on the charges' separation cannot generate a net force on a rigidly translated isolated pair. These observations motivate treating material charge preparation and external momentum exchange explicitly.
+
+PT3.51 is **an independent theoretical extension motivated by these equations**, not a derivation of them, a verification of their physical claims, a collaboration, or a claim of endorsement by Charles Buhler. It replaces the scalar expression with a conditional tensor-valued, driven-medium model whose material law and external carrier are still hypotheses. In particular, it does not derive a fine-structure-constant weighting or identify the carrier. The numerical work in this repository is wholly synthetic and does not fit or use experimental datasets.
+
+### Scientific context
 
 Nonequilibrium statistical forces and their sensitivity to transition-path kinetics are established topics in statistical mechanics [1–3,13]. Space-charge storage and the dependence of electrical relaxation on material conditions have been studied independently [4–6]. These works motivate the mathematical ingredients but do not establish the proposed coupling or any anomalous whole-body force.
 
@@ -285,10 +305,14 @@ The mathematical model does not name the external carrier or give a constitutive
 
 Ordinary nonreciprocal electromagnetic media at different temperatures can exchange momentum with separately supported objects in theory [10]. That is an example of a specific known field and its reaction, not a demonstration of PT3.51. A separately defined passive, near-equilibrium, same-mode comparator in [the appendix](derivations.md#8-separate-near-field-comparator) supplies a thermal-force capacity bound and an ideal layer-order null. It should be treated as a competing or calibration mechanism until the PT coupling is independently established. Do not identify heat transfer, optical directional contrast, or a local torque with an independently measured net linear force.
 
-## 12. Conclusion and conditions for validation
+## 12. Discussion and conclusion: conditions for validation
 
 The theory supplies a precise set of conditional predictions: loop-area dependence, equilibrium and mirror nulls, electrical state sensitivity beyond endpoint fields, relative-axis and overlap dependence, linked cubic/fifth-order response, and quantum selection rules. It allows a single carrier with multiple internal states or nonlocal responses; multiple distinct fields are not a requirement.
 
 The proposed interaction is not established solely by mathematical consistency, by a force fit, or by analogy with independently studied driven media. A successful physical realization must pass the staged [validation manual](validation.md), including carrier identification, spectroscopy and population kinetics, independent electrical-state and SI calibration, blinded force comparisons, conventional control modeling, and complete energy/momentum closure. A failure of a specific microscopic branch can narrow the theory without validating another.
 
-Reference numbers refer to the [independent bibliography](references.md). The [reproduction program](../reproduce.py) evaluates all illustrative data using explicit inputs.
+### Declarations and reproducibility
+
+**Author:** Brad Hammerstron (independent researcher). **Funding:** no external funding. **Competing interests:** none declared. **Ethics:** this is mathematical and computational research; no human or animal participants were studied. **AI assistance:** ChatGPT assisted literature retrieval, mathematical development, numerical implementation, and drafting; the author should independently check the complete work before submission. **Data and code availability:** all generated data, parameters, original figure sources, and simulation code are available in this public repository. No historical or experimental dataset was used. **License:** undecided; no reuse license is granted by this draft. **Status:** not submitted to a journal or preprint server; no DOI or arXiv identifier is claimed.
+
+Reference numbers refer to the [full bibliography](references.md), including the primary public recordings for the historical starting point [15,16]. The [reproduction program](../reproduce.py) evaluates all illustrative data using explicit inputs.

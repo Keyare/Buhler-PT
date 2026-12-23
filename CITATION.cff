@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this theoretical manuscript or its reproducibility code, please cite the manuscript and specify the repository version or commit."
+title: "Buhler-PT3.51-bound-charge-model"
+authors:
+  - family-names: "Hammerstron"
+    given-names: "Brad"
+    affiliation: "Independent researcher"
+version: "3.51"
+date-released: 2026-12-22
+repository-code: "https://github.com/Keyare/Buhler-PT"
+url: "https://github.com/Keyare/Buhler-PT"
+abstract: "A conditional theory of spatial charge order and driven-medium momentum exchange, motivated by publicly presented equations of Charles Buhler. The mathematical and numerical predictions are unvalidated physically."
+keywords:
+  - "nonequilibrium statistical forces"
+  - "dielectric space charge"
+  - "tensor invariants"
+  - "momentum conservation"
+  - "falsifiable hypothesis"
+preferred-citation:
+  type: unpublished
+  title: "Buhler-PT3.51-bound-charge-model: A conditional theory of spatial charge order and driven-medium momentum exchange"
+  authors:
+    - family-names: "Hammerstron"
+      given-names: "Brad"
+      affiliation: "Independent researcher"
+  year: 2026
+  url: "https://github.com/Keyare/Buhler-PT"
+  notes: "Version 3.51, preprint draft; not submitted or peer reviewed."

@@ -2,7 +2,11 @@
 
 **A conditional theory of spatial charge order and driven-medium momentum exchange**
 
-Research release 3.51 · 22 December 2026 · Theoretical proposal; not peer reviewed or experimentally established.
+**Brad Hammerstron** · Independent researcher
+
+Version 3.51 · 22 December 2026 · Physics preprint draft; not submitted, peer reviewed, or experimentally established.
+
+**The starting point of this theory was Charles Buhler’s equations**, as publicly presented in his [29 August 2026 conference presentation (12:35)](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=755s), with earlier mathematical motivation in his [2 August 2025 interview (23:22)](https://www.youtube.com/watch?v=VuOx7n77G78&t=1402s). PT3.51 is an independent theoretical development; it does not claim to reproduce, verify, or receive endorsement of Buhler’s physical proposal.
 
 ## Abstract
 
@@ -18,10 +22,12 @@ The mathematical results are reproducible consequences of specified assumptions,
 
 | Material | Contents |
 |---|---|
+| [Preprint manuscript (LaTeX source)](manuscript/main.tex) | Standalone arXiv-style paper with author, numbered equations, results, figures, declarations, and bibliography |
+| [Preparing the preprint](manuscript/README.md) | Build commands, submission checklist, authorship and license status |
 | [Theory paper](docs/theory.md) | Definitions, physical assumptions, full equations, limiting cases, predictions, and scope |
 | [Mathematical derivations](docs/derivations.md) | Step-by-step electrostatics, statistical kinetics, geometric force, microscopic and quantum derivations |
 | [Validation manual](docs/validation.md) | Ordered experiments, controls, independent parameter estimation, uncertainty, data schema, and rejection conditions |
-| [References](docs/references.md) | Independent literature and what each reference actually supports |
+| [References](docs/references.md) | Independent scientific literature plus the publicly available starting-point recordings |
 | [Reproduction program](reproduce.py) | Dependency-free Python numerical checks; regenerates data and graphics |
 | [Verification output](results/verification.json) | Locally executed conditional checks and numerical results |
 | [Results and figure files](results/README.md) | Reproduction commands, CSV data, and figure index |
@@ -57,3 +63,7 @@ With two differently prepared anisotropic layers, changing only the relative mat
 **How to challenge the model:** reproduce the mathematics first. Then independently identify a candidate carrier and its response operator, calibrate the electrical profiles and transition rates without force fitting, and test frozen sign, null, magnitude, and reaction predictions using the validation manual.
 
 This repository does not claim reactionless propulsion, unlimited energy, or verified performance in any apparatus. An internal force on a component is not a net force on the complete assembly. Public release of this research proposal does not presume endorsement by any researcher.
+
+## Citation, disclosures, and access
+
+Use [CITATION.cff](CITATION.cff) for citation metadata. The complete mathematical model, deterministic simulation code, numerical results, and validation protocols are provided in this repository. No human or animal participant data, external funding, or competing interests are declared. ChatGPT assisted with literature retrieval, derivation, numerical implementation and manuscript preparation. The author should review the complete draft before formal submission. Licensing remains undecided; public access does not imply a license grant. No DOI or arXiv identifier has been issued.

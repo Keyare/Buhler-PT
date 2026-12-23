@@ -1,0 +1,10 @@
+# Changelog
+
+## 3.51 — 22 December 2026 (scientific preprint preparation)
+
+- Added clear attribution to Charles Buhler's publicly presented mathematical starting point, with direct timestamped primary-source links.
+- Separated those proposed equations from the independent tensor/statistical-force development and from any empirical claim.
+- Prepared an arXiv-style, authored LaTeX manuscript; added citation metadata, declarations, reproducibility and pre-submission instructions.
+- Preserved the mathematical model, synthetic result tables, code, original references and validation protocols. Added the two public recordings solely for intellectual provenance.
+
+Earlier 3.51 repository revisions introduced the complete technical hypothesis, the exact rotor and quantum checks, the experimental validation manual, and the independent bibliography.

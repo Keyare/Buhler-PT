@@ -1,6 +1,6 @@
-# Independent references
+# References and source provenance
 
-These sources underpin conventional physics, mathematical methodology and measurable analogue responses. None establishes the particular hypothetical external coupling, its absolute force, or the physical validity of this proposal. Links point to the independent publisher, journal, standards body, or institutional source; no third-party text or figures are reproduced.
+References [1–14] underpin conventional physics, mathematical methodology and measurable analogue responses. References [15–16] are the publicly available primary recordings identifying Charles Buhler’s equations as the historical starting point. None establishes the particular hypothetical external coupling, its absolute force, or the physical validity of this proposal. Links point to the independent publisher, journal, standards body, or institutional source; no third-party text or figures are reproduced.
 
 **[1] Basu, U., Maes, C., and Netočný, K. (2015).** [How Statistical Forces Depend on the Thermodynamics and Kinetics of Driven Media](https://doi.org/10.1103/PhysRevLett.114.250601). *Physical Review Letters* 114, 250601. [Open manuscript](https://arxiv.org/abs/1503.02988).
 
@@ -58,4 +58,8 @@ Explains how nongradient statistical forces on quasistatic probes arise in drive
 
 Authoritative reference for the dimensionless electromagnetic constant $\alpha=e^2/(4\pi\epsilon_0\hbar c)$ and SI constants. It is retained for independent physical benchmarking, not as evidence that the proposed interaction has a coupling proportional to $\alpha$. No such relation is assumed or derived in PT3.51.
 
-All bibliography entries are independent background or methodology. All charts in this repository were generated from the explicitly declared mathematical model rather than copied from these references or treated as measured data.
+**[15] Buhler, C. (29 August 2026).** Public conference presentation, Alternative Science Network / APEC, online video. [Scalar force equation at 12:35](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=755s); [third-order mixed terms at 16:05](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=965s); [injected retained-charge terminology at 27:44](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=1664s). This primary source documents the mathematical starting point and is not cited as peer-reviewed evidence or used as experimental data.
+
+**[16] Buhler, C. (2 August 2025).** Public interview with Tim Ventura, online video. [Third-order interaction discussion beginning at 23:22](https://www.youtube.com/watch?v=VuOx7n77G78&t=1402s). This earlier primary recording provides motivation for the proposed mixed charge powers and an external momentum interaction. It is not independent confirmation of those proposals.
+
+The two recordings are cited only for attribution of the starting equations. All other references are independent background or methodology. All charts in this repository were generated from the explicitly declared mathematical model rather than copied from these references or treated as measured data.
