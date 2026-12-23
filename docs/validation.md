@@ -14,7 +14,7 @@ The suggested physical experiments below are **research protocols for appropriat
        python reproduce.py
 
 3. Confirm the final PASS line and check the automatically written [verification report](../results/verification.json). Verify the stated matched total charge, field energy and endpoint fields independently by summation.
-4. Double the number of spatial intervals and increase the integration margin in a local copy. Check that normalized forces converge and that symmetry nulls tend to numerical roundoff. Compare with an independent quadrature of $-\oint p\,dw$ and, by integration by parts, $+\oint w\,dp$.
+4. Double the number of spatial intervals and increase the integration margin in a local copy. Check that normalized forces converge and that symmetry nulls tend to numerical roundoff. Compare with an independent quadrature of $`-\oint p\,dw`$ and, by integration by parts, $`+\oint w\,dp`$.
 5. Verify the three-reading inequality for independently selected positive coefficients only when all its premises hold. Test counterexamples with moving charge profiles or a changed gate to demonstrate the scope, not to tune the model.
 
 **Expected checks:** the A/B mirror has opposite force, C has zero at zero bias, and drive-off and equal-tag controls are numerical nulls. Failure of a numerical assertion requires debugging or revising the mathematics before moving to experimental claims.
@@ -24,9 +24,9 @@ The suggested physical experiments below are **research protocols for appropriat
 Before any proposed force test, identify a **candidate carrier** and a concrete material-sensitive response operator. This is the major unresolved prerequisite; neither the theory nor any of its charts identifies such a carrier. The following checklist concerns verification of a sufficiently developed candidate. Where a candidate requires a different effective model, document it as a separate variant with its own quantitative verification and falsification criteria.
 
 1. State what the carrier is, the relevant physical degrees of freedom, microscopic interaction Hamiltonian, governing equation or other explicitly defined dynamical framework (when available), and its predicted spatial range, symmetries and propagation behavior. A known externally supported driven medium can be an analogue; do not relabel it as a new field.
-2. Identify observable states plus and minus, how they are prepared and detected, their conditional mixing time, and means of separately varying two invariant controls. Establish a calibrated map from a real tensor observable to the hypothesis's dimensionless $H$; measuring an ordinary dielectric constant alone does not establish that map.
-3. Establish the coupling of ordinary polarization and/or measured trapped charge to $H$. Define $E_*$ before the experiment; its numerical convention can be arbitrary but cannot be adjusted after observing force. Estimate $A_0,\chi_i,\ell$ from independent spectroscopy, spatial correlation, response measurements and geometry. Check whether the exponential kernel and quadratic tag law fit within measurement uncertainty. If a different constitutive law is required, label and freeze a new variant.
-4. Identify external reservoir density or equivalent spectral normalization, energy scale $\Theta$, mechanism of maintaining population drive, thermal state, physical momentum sink, and how it responds to source displacement. Demonstrate that the proposed reservoir is not just part of a mechanically co-moving assembly.
+2. Identify observable states plus and minus, how they are prepared and detected, their conditional mixing time, and means of separately varying two invariant controls. Establish a calibrated map from a real tensor observable to the hypothesis's dimensionless $`H`$; measuring an ordinary dielectric constant alone does not establish that map.
+3. Establish the coupling of ordinary polarization and/or measured trapped charge to $`H`$. Define $`E_{\ast}`$ before the experiment; its numerical convention can be arbitrary but cannot be adjusted after observing force. Estimate $`A_0,\chi_i,\ell`$ from independent spectroscopy, spatial correlation, response measurements and geometry. Check whether the exponential kernel and quadratic tag law fit within measurement uncertainty. If a different constitutive law is required, label and freeze a new variant.
+4. Identify external reservoir density or equivalent spectral normalization, energy scale $`\Theta`$, mechanism of maintaining population drive, thermal state, physical momentum sink, and how it responds to source displacement. Demonstrate that the proposed reservoir is not just part of a mechanically co-moving assembly.
 5. Bound background forces using ordinary electrostatics, magnetic coupling, radiation momentum, thermal expansion, convection/residual gas, fixture interactions and pressure-dependent effects. Take explicit measurements rather than assuming shielding excludes every mechanism.
 
 **Go/no-go:** if a carrier or its independently calibrated coupling cannot be identified, report the hypothesis as unvalidated. Do not invent numerical material constants, infer an unobserved spectrum from a force alone, or claim an experimental null falsifies all unspecified carriers. Once a concrete implementation is frozen, its predictions can be rejected.
@@ -36,9 +36,9 @@ Before any proposed force test, identify a **candidate carrier** and a concrete 
 This stage tests the charge-distribution premise without reference to any claimed force.
 
 1. Select well-characterized dielectric specimens whose reversible polarization, geometry, permittivity, conductivity, and charge storage can be determined independently. Record thickness maps, electrode geometry, temperature, humidity, material lot, and prior preparation. Use one matched fixture and specimen family.
-2. With the lab's approved preparation method, produce a range of measurable depth profiles. Measure the signed charge profile $\rho_t(z)$ independently of force; calibrated pulsed electro-acoustic profiling is one established approach when its spatial resolution is adequate [4–6,11]. Use the current appropriate calibration procedure for the instrument; the published IEC technical specification describes a PEA calibration method [11].
+2. With the lab's approved preparation method, produce a range of measurable depth profiles. Measure the signed charge profile $`\rho_t(z)`$ independently of force; calibrated pulsed electro-acoustic profiling is one established approach when its spatial resolution is adequate [4–6,11]. Use the current appropriate calibration procedure for the instrument; the published IEC technical specification describes a PEA calibration method [11].
 3. Determine the effective spatial resolution, decomposition of electrode and internal contributions, baseline, attenuation and uncertainty. Test that the measurement itself does not change the preparation; if destructive, use documented replicate specimens and quantify matched-preparation variability.
-4. Measure the dielectric permittivity and both electrode charges separately. Integrate the depth profile to calculate $S,M$ and stored field energy under the ideal planar model. Solve the actual multidimensional electrostatic boundary-value problem if the approximation is inadequate. Compare reconstructed fields and terminal voltage against independent readings.
+4. Measure the dielectric permittivity and both electrode charges separately. Integrate the depth profile to calculate $`S,M`$ and stored field energy under the ideal planar model. Solve the actual multidimensional electrostatic boundary-value problem if the approximation is inadequate. Compare reconstructed fields and terminal voltage against independent readings.
 5. Identify matched A/B/C candidate states with equal total charge, first moment, energy and boundary readings within predetermined uncertainty bands. The analytic five-interval construction is a **target symmetry**, not a requirement to manufacture exactly four charge sheets.
 6. Verify preparation at each bias and characterize its time dependence. Distinguish a floating isolated state from a verified zero-voltage clamp. Do not assume that removal of supply means zero electric field inside the dielectric.
 
@@ -50,29 +50,31 @@ The main tests below require independently measured effective quantities and do 
 
 ### T1. Effective gap independently calibrated
 
-1. Independently calibrate $H$, the sector free-energy difference or equilibrium log odds $w$, and any field-independent baseline offsets. Do not fit the gap to the force data.
-2. Measure realizable positive and negative $v$ at varied $u$, including $v=0$. Test $w=Gv$ in its stated leading-response regime and estimate $G$ from those data.
+1. Independently calibrate $`H`$, the sector free-energy difference or equilibrium log odds $`w`$, and any field-independent baseline offsets. Do not fit the gap to the force data.
+2. Measure realizable positive and negative $`v`$ at varied $`u`$, including $`v=0`$. Test $`w=Gv`$ in its stated leading-response regime and estimate $`G`$ from those data.
 3. Hold out further states and test the measured signed gap and uncertainty against the frozen coefficient. If a different gap law is needed, specify and test it as a declared variant.
 
-**Expected:** The specified leading gap follows the sign and value of $Gv$ within its calibrated domain; departure rejects that gap ansatz in the tested regime. This test identifies no microscopic mechanism by itself.
+**Expected:** The specified leading gap follows the sign and value of $`Gv`$ within its calibrated domain; departure rejects that gap ansatz in the tested regime. This test identifies no microscopic mechanism by itself.
 
 ### T2. Rate gate, drive, and relaxation
 
-1. Use the independently identified channels to prepare and monitor the two-state population at several calibrated $u,v$ values. Estimate channel-resolved forward/backward rates with an appropriate time-resolved measure; merely fitting a total relaxation time does not identify four rates.
-2. Establish stationary rates separately for each drive configuration, including sign reversal and removal. Fit $k_0,\beta,\delta$ using the **rate data only**. Compare the independent rate ratios to $w+2a\delta$, and the summed log odds to $w+b(u)$.
-3. Measure transient relaxation after small changes; compare with predicted $\tau_p$ under fixed conditions. Check stationarity and drive-off equilibrium, repeated after sufficient relaxation.
-4. Calculate signed cycle current $J_+$ and the affinity from measured rates, then compare to independently measured energy supplied and dissipated. Where common thermal local detailed balance is applicable, verify its positive dissipation requirement.
+1. Use the independently identified channels to prepare and monitor the two-state population at several calibrated $`u,v`$ values. Estimate channel-resolved forward/backward rates with an appropriate time-resolved measure; merely fitting a total relaxation time does not identify four rates.
+2. Establish stationary rates separately for each drive configuration, including sign reversal and removal. Fit $`k_0,\beta,\delta`$ using the **rate data only**. Compare the independent rate ratios to $`w+2a\delta`$, and the summed log odds to $`w+b(u)`$.
+3. Measure transient relaxation after small changes; compare with predicted $`\tau_p`$ under fixed conditions. Check stationarity and drive-off equilibrium, repeated after sufficient relaxation.
+4. Calculate signed cycle current $`J_+`$ and the affinity from measured rates, then compare to independently measured energy supplied and dissipated. Where common thermal local detailed balance is applicable, verify its positive dissipation requirement.
 5. Make a holdout list of rate configurations, predicting occupations, relaxation and drive-off nulls before acquiring that list.
 
 **Expected:** independently measured stationary occupation and affine ratios agree; positive-rate dynamics relax to their stationary state, and no equilibrium circulation survives. If no such driven cycle is measured, the physical two-channel realization is not supported. A force alone cannot identify the rate law.
 
 ## Stage 4 — Freeze a force prediction in SI units
 
-Using the Stage 1–3 independent data, publish a timestamped prediction table for the geometries below **before** measuring the corresponding forces. State the exact theory branch, including $w$, measured $H(z)$, $p(z)$, density normalization, active area, energy scale, and response length. Decide whether the stationary approximation is physically justified (compare intrasection relaxation, $\tau_p$, external transport, preparation drift, and source-motion times). If it is not, solve a separately specified dynamic model or postpone the comparison.
+Using the Stage 1–3 independent data, publish a timestamped prediction table for the geometries below **before** measuring the corresponding forces. State the exact theory branch, including $`w`$, measured $`H(z)`$, $`p(z)`$, density normalization, active area, energy scale, and response length. Decide whether the stationary approximation is physically justified (compare intrasection relaxation, $`\tau_p`$, external transport, preparation drift, and source-motion times). If it is not, solve a separately specified dynamic model or postpone the comparison.
 
 Propagate uncertainty from the depth inversion, fitted population/rate parameters, temperature, active geometry, and the independently established pressure scale. An independent prediction in newtons is
 
-$$F_{\rm pred}=-\rho_{\rm ext}\Theta A\oint p\,dw.$$
+```math
+F_{\rm pred}=-\rho_{\rm ext}\Theta A\oint p\,dw.
+```
 
 The absolute scale must not be obtained by forcing this equation to reproduce the force data. The normalized response and the absolute normalization should be tested separately. If the scale cannot be independently measured, label the test sign/null-only and do not claim magnitude prediction. Preregister a reasonable uncertainty model, including calibration correlations. Do not change signs, geometry, model branch or unknown parameters after unblinding.
 
@@ -89,9 +91,11 @@ The absolute scale must not be obtained by forcing this equation to reproduce th
 
 ### T3. Matched interior order at fixed boundary readings
 
-Use the verified A/B/C preparations from Stage 2, randomized within the same geometry. At clamped zero applied bias the model predicts A and B of opposite sign and C zero. If the bath drift is negligible, measure both applied bias signs as well. At a matched $|x|$, form
+Use the verified A/B/C preparations from Stage 2, randomized within the same geometry. At clamped zero applied bias the model predicts A and B of opposite sign and C zero. If the bath drift is negligible, measure both applied bias signs as well. At a matched $`|x|`$, form
 
-$$\mathcal C(x)=\frac{F_A(x)+F_A(-x)-F_B(x)-F_B(-x)}4.$$
+```math
+\mathcal C(x)=\frac{F_A(x)+F_A(-x)-F_B(x)-F_B(-x)}4.
+```
 
 At zero this is half the signed A-minus-B difference. The contrast cancels a common offset and an identical two-face response. It does not cancel all environmental differences; verify matching external stresses and profile measurement. The preparation labels must stay hidden from the analyst until calibration is frozen.
 
@@ -99,24 +103,24 @@ At zero this is half the signed A-minus-B difference. The contrast cancels a com
 
 ### T4. Bias curvature and the two-face symmetry point
 
-With verified unchanged charge profile and equal response sites, schedule a randomized grid around the independently derived $x=-M$. The full stationary two-face model is odd around this center; record the sign zero within the combined uncertainty on $M$ and bias. In the weak-amplitude regime compare the local slope and negative curvature branch with the analytical polynomial and full integral. Use repeated matched preparations to test profile stability instead of equating slow-sweep history with fixed state.
+With verified unchanged charge profile and equal response sites, schedule a randomized grid around the independently derived $`x=-M`$. The full stationary two-face model is odd around this center; record the sign zero within the combined uncertainty on $`M`$ and bias. In the weak-amplitude regime compare the local slope and negative curvature branch with the analytical polynomial and full integral. Use repeated matched preparations to test profile stability instead of equating slow-sweep history with fixed state.
 
 **Decision:** reject the fixed two-face variant if a stable profile gives the wrong symmetry point or curvature beyond uncertainty in the valid regime. A systematic need for interior sites is a reason to test the separately specified full spatial model, not to change the fixed variant after unblinding.
 
 ### T5. Retention and rapid polarity change
 
-Use the same preparation and validated state readout. In one defined condition with maintained external drive, collect $F_+,F_0,F_-$ at matched applied biases and a verified clamp, allowing sufficient population settling without meaningful charge redistribution. Use reversed randomized sequences on independently matched preparations to estimate history bias. Apply the difference inequality only in the declared two-face rising regime. Separately track the profile and predicted force as a function of time at clamped zero bias; compare decay to measured $\tau_q$ when common exponential charge decay holds.
+Use the same preparation and validated state readout. In one defined condition with maintained external drive, collect $`F_+,F_0,F_-`$ at matched applied biases and a verified clamp, allowing sufficient population settling without meaningful charge redistribution. Use reversed randomized sequences on independently matched preparations to estimate history bias. Apply the difference inequality only in the declared two-face rising regime. Separately track the profile and predicted force as a function of time at clamped zero bias; compare decay to measured $`\tau_q`$ when common exponential charge decay holds.
 
 Perform equivalent measurements with a genuinely disconnected/floating supply and, independently, with the actual external state drive removed. Monitor terminal voltage, charge, rates, and state relaxation in every case. The hypothesis predicts a stationary null after the only external drive is removed, even if charge survives. It allows force retention only when the relevant nonzero drive and asymmetric electrical state persist. Fix the time-window criterion before measurements.
 
-**Decision:** sustained force after verified equilibration with $\delta=0$ conflicts with this driven mechanism; look for background forces or a different independently evidenced drive. A mismatched decay alone may indicate nonuniform trap kinetics; apply the predicted exponential only after verifying its premises.
+**Decision:** sustained force after verified equilibration with $`\delta=0`$ conflicts with this driven mechanism; look for background forces or a different independently evidenced drive. A mismatched decay alone may indicate nonuniform trap kinetics; apply the predicted exponential only after verifying its premises.
 
 ### T6. Layer-axis angle, spacing, and charge ratio
 
 Construct independently verified conditions with anisotropic response sites and different calibrated tags. Measure each material's axis and charge state separately; changes of mechanical geometry are not allowed to masquerade as rotation of the material tensor alone.
 
 1. Vary the relative axis angle while holding tags and other geometry fixed. Include the predicted sign-transition regions from the independently computed curve, common rotation, reversing relative-angle sign, and a 180° flip of one axis. Repeat with exchanged tags and with identical tags.
-2. Vary overlap/spacing independently; measure $\ell$ using non-force data. Compute the signed curve from the same frozen kernel rather than assuming force grows with proximity or number of layers.
+2. Vary overlap/spacing independently; measure $`\ell`$ using non-force data. Compute the signed curve from the same frozen kernel rather than assuming force grows with proximity or number of layers.
 3. Where two cells are independently addressable and have a common verified linear relation between charge and field, vary the charge ratio at fixed total electric-field energy. Include equal charge as a null. Compare to the full integrals and the weak-response ratio limit; measure energy expenditure instead of treating ratios as efficiency.
 4. Compare aligned stacks and different spacings to separate additive independent responses from cross-cell interactions. Control external supports and dielectric/fringing fields; simple layer-count scaling does not identify an external interaction.
 
@@ -133,9 +137,9 @@ Construct independently verified conditions with anisotropic response sites and 
 
 ### T8. Distinguish a conventional thermal near-field channel
 
-For a specifically identified passive, linear, near-equilibrium two-body nonreciprocal thermal channel, measure $\gamma,\kappa_T$ and $a_T$ in the same geometry, state, temperature, and calibrated response definitions. Reverse the relevant in-plane bias and temperature difference with fixed mean temperature according to the actual system's symmetries. Compare the odd-odd stationary contrast to the same-kernel bound $Ta_T^2\le\gamma\kappa_T$. Scalar heat flow and far-field optical contrast measured on another device do not supply this signed response.
+For a specifically identified passive, linear, near-equilibrium two-body nonreciprocal thermal channel, measure $`\gamma,\kappa_T`$ and $`a_T`$ in the same geometry, state, temperature, and calibrated response definitions. Reverse the relevant in-plane bias and temperature difference with fixed mean temperature according to the actual system's symmetries. Compare the odd-odd stationary contrast to the same-kernel bound $`Ta_T^2\le\gamma\kappa_T`$. Scalar heat flow and far-field optical contrast measured on another device do not supply this signed response.
 
-If testing the ideal depth filter from the mathematical appendix, use matched weak perturbations on identical layers and separately vary receiver gap by $2h$. Form the four signed N/D contrasts under comparable conditions and check the broadband null. First measure any changes in spectra, attenuation, multiple scattering, and ordinary boundary forces. Failure under its verified premises rejects that ideal filter, not all thermal force mechanisms.
+If testing the ideal depth filter from the mathematical appendix, use matched weak perturbations on identical layers and separately vary receiver gap by $`2h`$. Form the four signed N/D contrasts under comparable conditions and check the broadband null. First measure any changes in spectra, attenuation, multiple scattering, and ordinary boundary forces. Failure under its verified premises rejects that ideal filter, not all thermal force mechanisms.
 
 This is a comparator, not a substitute for T1–T7 or proof of the PT field. For an actual electromagnetic channel, close reaction and supplied heat with the separately supported counterpart and the environment.
 
@@ -158,9 +162,9 @@ Use one row per force sample or synchronized sample group. Keep larger raw profi
 | Group | Required fields |
 |---|---|
 | Provenance | run and blinded specimen ID, UTC time, operator, independent preparation ID, calibration IDs, version/hash of frozen prediction |
-| Electrical | signed terminal voltage and current, electrode charges, depth-profile reference, $S,M,x$, $E_*$, clamp/floating state, stored-energy estimate and uncertainty |
-| Material | layer positions/angles, dielectric properties, geometry, response tags, $H$ calibration, environmental conditions |
-| State and drive | measured $u,v,w,p$, four rates, drive/affinity, $\Theta,\rho_{\rm ext}$ or independent equivalent normalization, time since preparation |
+| Electrical | signed terminal voltage and current, electrode charges, depth-profile reference, $`S,M,x`$, $`E_{\ast}`$, clamp/floating state, stored-energy estimate and uncertainty |
+| Material | layer positions/angles, dielectric properties, geometry, response tags, $`H`$ calibration, environmental conditions |
+| State and drive | measured $`u,v,w,p`$, four rates, drive/affinity, $`\Theta,\rho_{\rm ext}`$ or independent equivalent normalization, time since preparation |
 | Force | signed force and torque, sensor coordinate, all relevant support/receiver forces, uncertainty, baseline, blind analysis flags |
 | Energy and reaction | actual supplied powers, stored-energy changes, heat/flux data, displacement/velocity, pressure, residual reaction and uncertainty |
 

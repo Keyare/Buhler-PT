@@ -56,7 +56,7 @@ Explains how nongradient statistical forces on quasistatic probes arise in drive
 
 **[14] National Institute of Standards and Technology.** [The fine-structure constant](https://physics.nist.gov/cuu/Constants/alpha.html). See also [CODATA recommended values of the fundamental physical constants: 2022](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf).
 
-Authoritative reference for the dimensionless electromagnetic constant $\alpha=e^2/(4\pi\epsilon_0\hbar c)$ and SI constants. It is retained for independent physical benchmarking, not as evidence that the proposed interaction has a coupling proportional to $\alpha$. No such relation is assumed or derived in PT3.51.
+Authoritative reference for the dimensionless electromagnetic constant $`\alpha=e^2/(4\pi\epsilon_0\hbar c)`$ and SI constants. It is retained for independent physical benchmarking, not as evidence that the proposed interaction has a coupling proportional to $`\alpha`$. No such relation is assumed or derived in PT3.51.
 
 **[15] Buhler, C. (29 August 2026).** Public conference presentation, Alternative Science Network / APEC, online video. [Scalar force equation at 12:35](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=755s); [third-order mixed terms at 16:05](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=965s); [injected retained-charge terminology at 27:44](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=1664s). This primary source documents the mathematical starting point and is not cited as peer-reviewed evidence or used as experimental data.
 
