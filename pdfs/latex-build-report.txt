@@ -1,21 +1,20 @@
-Source commit: 63875d6bd916d20404bfec32e85195153b04e601
+Source commit: 013d1a4995764628f0a137521161b84486b9aacc
 pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)
 
 Buhler-PT3.51-main
 Pages:           10
 Page size:       612 x 792 pts (letter)
-File size:       369430 bytes
-Underfull \hbox (badness 10000) in paragraph at lines 232--233
+File size:       369325 bytes
 
 Buhler-PT3.51-Supplement-A
 Pages:           2
 Page size:       612 x 792 pts (letter)
-File size:       274495 bytes
+File size:       274501 bytes
 
 Buhler-PT3.51-Supplement-B
 Pages:           2
 Page size:       612 x 792 pts (letter)
 File size:       253792 bytes
-1f4431d25a2798b41d1dee60317837cad6d5532bbddaa63d19c722741f562b7f  pdfs/Buhler-PT3.51-Supplement-A.pdf
-3ada19d77b847b0e7e6361370e3a73da6618ca0e98f1d209f03eb08429779008  pdfs/Buhler-PT3.51-Supplement-B.pdf
-66040ad17b7ee9372a5ed94ab7e93fcdd8bb771998e6e58a655984283ac3f3e4  pdfs/Buhler-PT3.51-main.pdf
+49ee60b66b592b122c3759b77dd718e085bb2234f22646694df8ea4e9a6e1905  pdfs/Buhler-PT3.51-Supplement-A.pdf
+45b091ec186136ae6bb91ff8d4395c94312559c341e6c7ea3a111109f2d9a492  pdfs/Buhler-PT3.51-Supplement-B.pdf
+ca14a66784ae1d0940623374121e3f866a5ce659eb3c22fc19df2bb7dfda0fcc  pdfs/Buhler-PT3.51-main.pdf
