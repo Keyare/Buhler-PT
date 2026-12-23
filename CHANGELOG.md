@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.51.1 — 22 December 2026 (repository review revision)
+
+The model name remains PT3.51. This repository revision improves the presentation, separation of evidence, numerical methods and research documentation; it is not a claim of an experimentally validated new physical model.
+
+- Added reader paths, a plain-language introduction and glossary, more explicit chart captions, a validation roadmap and a contribution pathway.
+- Separated public inventor-reported comparison values into a source ledger, retaining timestamps and descriptive arithmetic while documenting missing raw data, comparable apparatus metadata and uncertainties. These observations are not a fit or calibration dataset for the independent model.
+- Clarified exploratory geometry and normalized force comparisons, their assumed parameters, distinction between mathematical sites and physical plates, and the need for independent scale and range calibration. Geometry and RF extensions remain separate from the independent preprint.
+- Added structured claim, evidence and rejection criteria; strengthened validation precursor tests, preregistration, held-out predictions, uncertainty reporting, charge-order/parity comparisons and RF artifact controls.
+- Indexed the separate geometry and RF reproduction methods and outputs, with immutable comparison of historical core numerical references rather than silently replacing them.
+- Revised repository citation metadata and submission/review guidance. Licensing remains undecided. This is an unpublished research proposal; no independent scientific peer review, formal preprint submission, experimental validation or physical carrier identification is claimed.
+
+Prior native Python/PDF verification applies to the earlier identified source commit and artifacts. Verification and rendering of this revised source are tracked separately by the revision's CI and PDF build records; the changelog is not a verification certificate.
+
 ## 3.51 — 22 December 2026 (scientific preprint preparation)
 
 - Added clear attribution to Charles Buhler's publicly presented mathematical starting point, with direct timestamped primary-source links.
