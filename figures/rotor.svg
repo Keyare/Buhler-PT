@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-label="Microscopic expansion: approximation error">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#163247">
+<text x="36" y="39" font-size="27" font-weight="bold">Microscopic expansion: approximation error</text>
+<text x="36" y="67" font-size="16" fill="#526475">Reference: converged 24th-order orientational partition series; illustrative eigenvalues.</text>
+<path d="M104 456.00H960" stroke="#dde5e9"/>
+<text x="92" y="461.00" text-anchor="end" font-size="15">-7.42</text>
+<path d="M104.00 108V456" stroke="#eef2f3"/>
+<text x="104.00" y="480" text-anchor="middle" font-size="15">0.05</text>
+<path d="M104 386.40H960" stroke="#dde5e9"/>
+<text x="92" y="391.40" text-anchor="end" font-size="15">-6.19</text>
+<path d="M275.20 108V456" stroke="#eef2f3"/>
+<text x="275.20" y="480" text-anchor="middle" font-size="15">0.2</text>
+<path d="M104 316.80H960" stroke="#dde5e9"/>
+<text x="92" y="321.80" text-anchor="end" font-size="15">-4.96</text>
+<path d="M446.40 108V456" stroke="#eef2f3"/>
+<text x="446.40" y="480" text-anchor="middle" font-size="15">0.35</text>
+<path d="M104 247.20H960" stroke="#dde5e9"/>
+<text x="92" y="252.20" text-anchor="end" font-size="15">-3.74</text>
+<path d="M617.60 108V456" stroke="#eef2f3"/>
+<text x="617.60" y="480" text-anchor="middle" font-size="15">0.5</text>
+<path d="M104 177.60H960" stroke="#dde5e9"/>
+<text x="92" y="182.60" text-anchor="end" font-size="15">-2.51</text>
+<path d="M788.80 108V456" stroke="#eef2f3"/>
+<text x="788.80" y="480" text-anchor="middle" font-size="15">0.65</text>
+<path d="M104 108.00H960" stroke="#dde5e9"/>
+<text x="92" y="113.00" text-anchor="end" font-size="15">-1.28</text>
+<path d="M960.00 108V456" stroke="#eef2f3"/>
+<text x="960.00" y="480" text-anchor="middle" font-size="15">0.8</text>
+<path d="M104 108V456H960" stroke="#243e50" fill="none" stroke-width="1.5"/>
+<text x="532.0" y="508" text-anchor="middle" font-size="16">Coupling lambda</text>
+<text x="26" y="282.0" transform="rotate(-90 26 282.0)" text-anchor="middle" font-size="16">log10(relative error)</text>
+<polyline points="104.00,244.71 161.07,210.55 275.20,176.39 503.47,142.22 960.00,108.00" fill="none" stroke="#116b8b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="104.00" cy="244.71" r="4" fill="#116b8b"/>
+<circle cx="161.07" cy="210.55" r="4" fill="#116b8b"/>
+<circle cx="275.20" cy="176.39" r="4" fill="#116b8b"/>
+<circle cx="503.47" cy="142.22" r="4" fill="#116b8b"/>
+<circle cx="960.00" cy="108.00" r="4" fill="#116b8b"/>
+<path d="M110.00 535h28" stroke="#116b8b" stroke-width="3"/>
+<text x="147.00" y="540" font-size="15">Cubic</text>
+<polyline points="104.00,456.00 161.07,387.67 275.20,319.34 503.47,250.99 960.00,182.50" fill="none" stroke="#c14b30" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="104.00" cy="456.00" r="4" fill="#c14b30"/>
+<circle cx="161.07" cy="387.67" r="4" fill="#c14b30"/>
+<circle cx="275.20" cy="319.34" r="4" fill="#c14b30"/>
+<circle cx="503.47" cy="250.99" r="4" fill="#c14b30"/>
+<circle cx="960.00" cy="182.50" r="4" fill="#c14b30"/>
+<path d="M530.00 535h28" stroke="#c14b30" stroke-width="3"/>
+<text x="567.00" y="540" font-size="15">Fifth order</text>
+</g></svg>

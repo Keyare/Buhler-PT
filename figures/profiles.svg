@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-label="Matched internal field profiles">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#163247">
+<text x="36" y="39" font-size="27" font-weight="bold">Matched internal field profiles</text>
+<text x="36" y="67" font-size="16" fill="#526475">Equal total charge, first moment, face fields and field energy; idealized profiles.</text>
+<path d="M104 456.00H960" stroke="#dde5e9"/>
+<text x="92" y="461.00" text-anchor="end" font-size="15">-3.3</text>
+<path d="M104.00 108V456" stroke="#eef2f3"/>
+<text x="104.00" y="480" text-anchor="middle" font-size="15">1</text>
+<path d="M104 386.40H960" stroke="#dde5e9"/>
+<text x="92" y="391.40" text-anchor="end" font-size="15">-1.98</text>
+<path d="M275.20 108V456" stroke="#eef2f3"/>
+<text x="275.20" y="480" text-anchor="middle" font-size="15">1.8</text>
+<path d="M104 316.80H960" stroke="#dde5e9"/>
+<text x="92" y="321.80" text-anchor="end" font-size="15">-0.66</text>
+<path d="M446.40 108V456" stroke="#eef2f3"/>
+<text x="446.40" y="480" text-anchor="middle" font-size="15">2.6</text>
+<path d="M104 247.20H960" stroke="#dde5e9"/>
+<text x="92" y="252.20" text-anchor="end" font-size="15">0.66</text>
+<path d="M617.60 108V456" stroke="#eef2f3"/>
+<text x="617.60" y="480" text-anchor="middle" font-size="15">3.4</text>
+<path d="M104 177.60H960" stroke="#dde5e9"/>
+<text x="92" y="182.60" text-anchor="end" font-size="15">1.98</text>
+<path d="M788.80 108V456" stroke="#eef2f3"/>
+<text x="788.80" y="480" text-anchor="middle" font-size="15">4.2</text>
+<path d="M104 108.00H960" stroke="#dde5e9"/>
+<text x="92" y="113.00" text-anchor="end" font-size="15">3.3</text>
+<path d="M960.00 108V456" stroke="#eef2f3"/>
+<text x="960.00" y="480" text-anchor="middle" font-size="15">5</text>
+<path d="M104 282.00H960" stroke="#9aabb5" stroke-dasharray="5 5"/>
+<path d="M104 108V456H960" stroke="#243e50" fill="none" stroke-width="1.5"/>
+<text x="532.0" y="508" text-anchor="middle" font-size="16">Interval (left to right)</text>
+<text x="26" y="282.0" transform="rotate(-90 26 282.0)" text-anchor="middle" font-size="16">Raw normalized field</text>
+<polyline points="104.00,440.18 318.00,334.73 532.00,334.73 746.00,176.55 960.00,123.82" fill="none" stroke="#116b8b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="104.00" cy="440.18" r="4" fill="#116b8b"/>
+<circle cx="318.00" cy="334.73" r="4" fill="#116b8b"/>
+<circle cx="532.00" cy="334.73" r="4" fill="#116b8b"/>
+<circle cx="746.00" cy="176.55" r="4" fill="#116b8b"/>
+<circle cx="960.00" cy="123.82" r="4" fill="#116b8b"/>
+<path d="M110.00 535h28" stroke="#116b8b" stroke-width="3"/>
+<text x="147.00" y="540" font-size="15">A</text>
+<polyline points="104.00,440.18 318.00,387.45 532.00,229.27 746.00,229.27 960.00,123.82" fill="none" stroke="#c14b30" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="104.00" cy="440.18" r="4" fill="#c14b30"/>
+<circle cx="318.00" cy="387.45" r="4" fill="#c14b30"/>
+<circle cx="532.00" cy="229.27" r="4" fill="#c14b30"/>
+<circle cx="746.00" cy="229.27" r="4" fill="#c14b30"/>
+<circle cx="960.00" cy="123.82" r="4" fill="#c14b30"/>
+<path d="M390.00 535h28" stroke="#c14b30" stroke-width="3"/>
+<text x="427.00" y="540" font-size="15">B (mirror)</text>
+<polyline points="104.00,440.18 318.00,373.33 532.00,282.00 746.00,190.67 960.00,123.82" fill="none" stroke="#58735d" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="104.00" cy="440.18" r="4" fill="#58735d"/>
+<circle cx="318.00" cy="373.33" r="4" fill="#58735d"/>
+<circle cx="532.00" cy="282.00" r="4" fill="#58735d"/>
+<circle cx="746.00" cy="190.67" r="4" fill="#58735d"/>
+<circle cx="960.00" cy="123.82" r="4" fill="#58735d"/>
+<path d="M670.00 535h28" stroke="#58735d" stroke-width="3"/>
+<text x="707.00" y="540" font-size="15">C (symmetric)</text>
+</g></svg>

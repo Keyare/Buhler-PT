@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-label="Conditional model diagram showing electrical preparation, a material tensor, a driven external population, and opposite momentum and energy accounting">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#33586b"/></marker>
+    <marker id="blue" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#116b8b"/></marker>
+    <marker id="red" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#c14b30"/></marker>
+  </defs>
+  <rect width="1000" height="560" fill="#fff"/>
+  <g font-family="Arial, sans-serif" fill="#17384a">
+    <text x="32" y="40" font-size="27" font-weight="bold">How the proposed interaction is organized</text>
+    <text x="32" y="66" font-size="16" fill="#556b78">The external coupling and its physical receiver are hypotheses to be identified.</text>
+    <rect x="32" y="101" width="330" height="320" rx="10" fill="#edf5f8" stroke="#9cbdcd" stroke-width="1.5"/>
+    <text x="52" y="128" font-size="19" font-weight="bold">Electrically prepared body</text>
+    <rect x="86" y="158" width="218" height="155" rx="3" fill="#fff" stroke="#9cbdcd"/>
+    <rect x="73" y="151" width="13" height="169" fill="#33586b"/><rect x="304" y="151" width="13" height="169" fill="#33586b"/>
+    <g stroke="#c1d3dc" stroke-dasharray="3 4"><path d="M129 158v155 M172 158v155 M215 158v155 M258 158v155"/></g>
+    <g fill="#116b8b" font-size="22" font-weight="bold">
+      <text x="118" y="202">+</text><text x="118" y="246">+</text><text x="118" y="289">+</text>
+      <text x="204" y="181">+</text><text x="204" y="224">+</text><text x="204" y="269">+</text><text x="248" y="224">+</text>
+    </g>
+    <text x="53" y="342" font-size="15">Measure internal trapped charge</text><text x="53" y="362" font-size="15">and local polarization/fields.</text>
+    <text x="53" y="392" font-size="16" font-weight="bold" fill="#116b8b">Material coupling H(z) — postulate</text>
+    <path d="M364 236H429" stroke="#33586b" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="437" y="101" width="532" height="320" rx="10" fill="#f7f8f7" stroke="#9eb7aa" stroke-width="1.5"/>
+    <text x="459" y="128" font-size="19" font-weight="bold">Independently driven external environment</text>
+    <text x="459" y="151" font-size="15" fill="#556b78">Two state sectors; measure the actual carrier and rates.</text>
+    <circle cx="540" cy="232" r="36" fill="#e0eef4" stroke="#116b8b" stroke-width="2.5"/>
+    <circle cx="860" cy="232" r="36" fill="#e0eef4" stroke="#116b8b" stroke-width="2.5"/>
+    <text x="540" y="239" text-anchor="middle" font-size="23" font-weight="bold">−</text>
+    <text x="860" y="239" text-anchor="middle" font-size="23" font-weight="bold">+</text>
+    <path d="M577 219 Q700 151 823 219" fill="none" stroke="#116b8b" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#blue)"/>
+    <path d="M577 247 Q700 314 823 247" fill="none" stroke="#58735d" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="700" y="176" text-anchor="middle" font-size="15" fill="#116b8b">channel +</text>
+    <text x="700" y="299" text-anchor="middle" font-size="15" fill="#58735d">channel −</text>
+    <text x="700" y="224" text-anchor="middle" font-size="18" font-weight="bold">p = logistic(w + b)</text>
+    <text x="700" y="246" text-anchor="middle" font-size="15">two independent invariant controls</text>
+    <rect x="493" y="327" width="420" height="70" rx="6" fill="#e6efeb" stroke="#c7d9ce"/>
+    <text x="512" y="351" font-size="16" font-weight="bold">External energy input and dissipation</text>
+    <text x="512" y="376" font-size="15">Independent drive, renewal, and receiver must be measured.</text>
+    <path d="M295 457 H72" stroke="#116b8b" stroke-width="4" marker-end="url(#blue)"/>
+    <text x="184" y="487" text-anchor="middle" font-size="16" fill="#116b8b">Signed force on body</text>
+    <path d="M492 457 H915" stroke="#c14b30" stroke-width="4" marker-end="url(#red)"/>
+    <text x="706" y="487" text-anchor="middle" font-size="16" fill="#c14b30">Opposite momentum in environment/flux</text>
+    <rect x="32" y="514" width="937" height="31" rx="4" fill="#f2f5f6"/>
+    <text x="500" y="535" text-anchor="middle" font-size="15" font-weight="bold">No net acceleration of a fully isolated closed system is implied.</text>
+  </g>
+</svg>
