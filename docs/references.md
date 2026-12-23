@@ -16,15 +16,15 @@ Provides the established framework for local detailed balance, trajectory energy
 
 **[4] Song, S., et al. (2020).** [Enhanced Electrical Properties of Polyethylene-Graft-Polystyrene/LDPE Composites](https://doi.org/10.3390/polym12010124). *Polymers* 12, 124. [Open article](https://www.mdpi.com/2073-4360/12/1/124).
 
-Independent polymer experiments and calculations concerning traps, space charge, electrical conduction and the effect of material modifications. Supports the importance and measurability of internal charge states; does not imply a propulsive interaction.
+Independent polymer experiments and calculations concerning traps, space charge, electrical conduction and the effect of material modifications; see Figure 7 for the space-charge profiles. Supports the importance and measurability of internal charge states; does not imply a propulsive interaction.
 
 **[5] Ding, M., Zheng, Q., Wang, J., He, W., Dai, C., and Wen, D. (2025).** [Effects of Degassing Treatment on the Dielectric Properties of XLPE Insulation Used in High-Voltage DC Power Cables](https://doi.org/10.3390/polym17030431). *Polymers* 17, 431. [Open article](https://www.mdpi.com/2073-4360/17/3/431).
 
-Reports effects of material treatment on internal space charge and charge relaxation. Motivates independently measuring material-specific charge state and environmental conditioning instead of assuming a fixed state from voltage.
+Reports effects of material treatment on internal space charge and charge relaxation; see Figure 5. Motivates independently measuring material-specific charge state and environmental conditioning instead of assuming a fixed state from voltage.
 
 **[6] Paramane, A., Chen, X., Dai, C., and Tanaka, Y. (2021).** [Correlation of traps inside XLPE and polypropylene with space charge dynamics under polarity reversal condition](https://doi.org/10.1049/smt2.12034). *IET Science, Measurement & Technology* 15, 329–342.
 
-Independent investigation of traps and polarity-dependent space-charge dynamics in insulation. Relevant to the need to measure profile changes during polarity tests; not evidence for a particular force law.
+Independent investigation of traps and polarity-dependent space-charge dynamics in insulation; see Figures 4–5. Relevant to the need to measure profile changes during polarity tests; not evidence for a particular force law.
 
 **[7] University of Toronto (2020).** [Lecture Notes on Graduate Electrodynamics](https://www.physics.utoronto.ca/~phy1510f/p151020_cumullect.pdf), section 3 (effective polarization charge).
 
@@ -45,5 +45,17 @@ A theoretical example of lateral electromagnetic momentum transfer between separ
 **[11] International Electrotechnical Commission (2012).** [IEC TS 62758:2012 — Calibration of space charge measuring equipment based on the pulsed electro-acoustic (PEA) measurement principle](https://webstore.iec.ch/en/publication/7418).
 
 Published technical specification for estimating performance and calibration of PEA measurement systems. Use the applicable instrument procedure and verify current laboratory standards; the linked record is the cited edition, not a substitute for qualified electrical safety procedures.
+
+**[12] Tagantsev, A. K. (1986).** [Piezoelectricity and flexoelectricity in crystalline dielectrics](https://doi.org/10.1103/PhysRevB.34.5883). *Physical Review B* 34, 5883–5889. [Erratum](https://doi.org/10.1103/PhysRevB.36.6177).
+
+Develops conventional piezoelectric and flexoelectric responses in crystalline dielectrics, particularly the coupling of polarization to strain and strain gradients. Relevant to separating conventional electromechanical effects from a hypothesized external interaction. It does not establish an additional momentum-exchange field.
+
+**[13] Maes, C., and Netočný, K. (2019).** [Nonequilibrium corrections to gradient flow](https://doi.org/10.1063/1.5098055). *Chaos* 29, 073109. [Open manuscript](https://arxiv.org/abs/1904.00379).
+
+Explains how nongradient statistical forces on quasistatic probes arise in driven nonequilibrium media through response of dynamical activity and entropy flux to the probe coupling or position. This is directly relevant to the conceptual foundation of the signed spatial-loop model, but it does not establish the specific tensor or charge coupling.
+
+**[14] National Institute of Standards and Technology.** [The fine-structure constant](https://physics.nist.gov/cuu/Constants/alpha.html). See also [CODATA recommended values of the fundamental physical constants: 2022](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf).
+
+Authoritative reference for the dimensionless electromagnetic constant $\alpha=e^2/(4\pi\epsilon_0\hbar c)$ and SI constants. It is retained for independent physical benchmarking, not as evidence that the proposed interaction has a coupling proportional to $\alpha$. No such relation is assumed or derived in PT3.51.
 
 All bibliography entries are independent background or methodology. All charts in this repository were generated from the explicitly declared mathematical model rather than copied from these references or treated as measured data.
