@@ -2,7 +2,7 @@
 
 **Brad Hammerstron** — Independent researcher
 
-Version 3.51 · 22 December 2026 · Extended technical manuscript (not peer reviewed)
+Model PT3.51 · Repository revision 3.51.2 · 22 December 2026 · Extended technical manuscript (not peer reviewed)
 
 ## 1. Purpose and scope
 
@@ -180,7 +180,7 @@ For the chosen rates, the stationary cycle current in channel + is
 J_+=-J_-=\frac{2k_0^2\sinh(2\delta)}{\sum_a(k_a^++k_a^-)},\qquad \dot Q_{\rm diss}/\mathrm{center}=4\Theta\delta J_+\geq0.
 ```
 
-The latter interpretation uses local detailed balance and a thermal energy scale. It is a cost of the hypothetical driven process, not an estimate of terminal electrical power. Rate normalization, active volume, and physical energy supply must be measured. A positive rate sum guarantees local population relaxation, not global reservoir stability. For the driven branch, the rate cycle remains active at zero local material response; the uniform infinite-volume idealization therefore cannot simultaneously be used as a finite total power model (Section 10).
+The latter interpretation uses local detailed balance and a thermal energy scale and applies to the stationary population only. Section 7 gives the corresponding finite-rate entropy-production expression. It is a cost of the hypothetical driven process, not an estimate of terminal electrical power. Rate normalization, active volume, and physical energy supply must be measured. A positive rate sum guarantees local population relaxation, not global reservoir stability. For the driven branch, the rate cycle remains active at zero local material response; the uniform infinite-volume idealization therefore cannot simultaneously be used as a finite total power model (Section 10).
 
 ## 6. Trapped-charge depth, voltage, and retention
 
@@ -270,9 +270,39 @@ For two independently addressed identical cells with fixed total field energy an
 
 ### Finite-frequency proposal
 
-An even-in-field local response to $`E_i=E_{i,0}+E_{i,\omega}\cos(\omega t+\phi_i)`$ contains DC and second harmonic terms; the first harmonic is present if $`E_{i,0}\ne0`$. For two identical sites with equal tag offsets and amplitudes, $`t_i=t_0+a\cos(\omega t+\phi_i)`$, a time reflection around the negative mean phase exchanges the tags. The instantaneous quasistatic force flips under exchange, so its cycle average is zero for **any** phase lag. A nonzero mean requires additional broken symmetry, an external drive effect, or finite-rate dynamics; phase lag alone does not guarantee it.
+An even-in-field local response to $`E_i=E_{i,0}+E_{i,\omega}\cos(\omega t+\phi_i)`$ contains DC and second harmonic terms; the first harmonic is present if $`E_{i,0}\ne0`$. For two identical sites with equal tag offsets and amplitudes, $`t_i=t_0+a\cos(\omega t+\phi_i)`$, a time reflection around the negative mean phase exchanges the tags. The instantaneous quasistatic force flips under exchange, so its cycle average is zero for **any** phase lag. More generally this all-phase null holds for identical waveforms that are even under a common choice of time origin, including the square of a DC-shifted cosine, or when the joint distribution of the two tags over a cycle is invariant under exchange. Identical arbitrary time-asymmetric waveforms shifted in phase need not have that property; even in the quasistatic limit they can produce a nonzero mean. See [Derivations `5](derivations.md#phase-reflection). For the reflection-symmetric waveform and geometry above, a nonzero mean requires additional broken symmetry, an external drive effect, or finite-rate dynamics; phase lag alone does not guarantee it.
 
-Beyond the stationary limit integrate $`\dot p=\sum_a[k_a^+(1-p)-k_a^-p]`$ at each position using measured rates, drive phase and preparation. A moving source at velocity $`U`$ can require a convective/advection term for local population evolution; the quasistatic limit requires $`|U|\tau_p/\ell\ll1`$ along with fast intrasection equilibration. Finite-rate momentum, transport, and dissipation must be separately modeled rather than assuming the static formula predicts performance at speed.
+Beyond the stationary limit integrate $`\dot p=\sum_a[k_a^+(1-p)-k_a^-p]`$ at each position using measured rates, drive phase and preparation. A moving source at velocity $`U`$ can require a convective/advection term for local population evolution. The usual $`|U|\tau_p/\ell\ll1`$ criterion is a heuristic when the important spatial variations occur on the scale $`\ell`$; rapid changes in the nonlinear local target population or faster harmonics can require much slower motion or excitation.
+
+For the stated local Markov equation, let $`p_{\ast}`$ be the instantaneous stationary target, $`\kappa=\sum_a(k_a^++k_a^-)`$, $`e=p-p_{\ast}`$, and let the derivative follow the relevant local environment when transport is specified. Then
+
+```math
+\frac{de}{dt}=-\kappa e-\frac{dp_{\ast}}{dt}.
+```
+
+An integrating factor gives, if $`\kappa\geq0`$ with strictly positive rate scale,
+
+```math
+|e(t)|\leq |e(t_0)|e^{-\int_{t_0}^t\kappa(s)\,ds}
++\sup_{t_0\leq s\leq t}\frac{|\dot p_{\ast}(s)|}{\kappa(s)}
+\left(1-e^{-\int_{t_0}^t\kappa(s)\,ds}\right).
+```
+
+Check both decay of the initial transient and the dimensionless local lag against the required prediction tolerance. For a static profile moving past a fixed center, the target derivative includes $`-U\partial_z p_{\ast}`$; if modulated it also contains explicit time variation. Under the same force normalization and matched endpoints, the error in instantaneous normalized force relative to the quasistatic value is bounded by $`\sup_z|e(z,t)|\int |\partial_z w|\,dz`$. Fast intrasection equilibration is still a separate premise. Finite-rate momentum, transport, and dissipation must be separately modeled rather than assuming the static formula predicts performance at speed.
+
+**Nonstationary entropy production.** The actual instantaneous channel currents are $`J_a(t)=k_a^+(1-p)-k_a^-p`$ and satisfy $`\dot p=J_++J_-`$. For strictly positive rates and $`0<p<1`$, the dimensionless entropy-production rate of this two-state Markov model is
+
+```math
+\sigma(t)=\sum_a J_a(t)\ln\!\left(\frac{k_a^+(1-p)}{k_a^-p}\right)\geq0.
+```
+
+Each current times its own log ratio is nonnegative by the monotonicity of the logarithm. If $`s_{\rm pop}=-p\ln p-(1-p)\ln(1-p)`$ is the dimensionless population entropy, the same expression is
+
+```math
+\sigma=\frac{ds_{\rm pop}}{dt}+\sum_aJ_a(w+2a\delta).
+```
+
+In the common-temperature thermal branch the physical entropy-production rate of this Markov model is $`k_B\sigma`$. At stationarity $`\dot p=0`$, it reduces to $`4\delta J_+`$ and the dissipated power per center is $`\Theta\sigma=4\Theta\delta J_+`$ as stated in Section 5. Under periodic modulation $`p`$ generally differs from $`p_{\ast}`$, the population entropy can vary, and modulation can do work. Even when $`\delta=0`$, a time-dependent drive need not be at equilibrium. The stationary power formula and bound in Section 10.1 do not apply to nonstationary populations; use actual currents and a candidate-specific energy and heat balance rather than treating $`\Theta\sigma`$ as the instantaneous heat or total RF input power. In a periodic state the population entropy returns to its original value over a cycle.
 
 ## 8. Supplementary mathematical derivations
 
@@ -294,14 +324,33 @@ The infinite-line integral is a localized force idealization. It must not be int
 q_0=4\Theta\delta k_0\sinh\delta.
 ```
 
-For nonzero drive this is positive, even far from the source. Integrating over an infinite uniform driven bath would give divergent total dissipation, despite the finite localized force integral. A proposed realization must instead specify the finite active driven region, reservoir/support geometry, and boundary terms; its total instantaneous or cycle-averaged power includes the full driven volume and any replenishment. Alternatively, a **reference-subtracted local calculation** may quantify excess dissipation over the same driven environment with no source. In a finite reference volume $`V_d`$ with uniform $`\rho_{\rm ext}`$,
+For nonzero drive this is positive, even far from the source. For the **stationary** rate law with fixed $`k_0,\delta,\Theta`$, write $`\xi=\beta u`$ and denote the summed rate by $`\kappa`$. Since
 
 ```math
-\Delta Q(V_d)=\int_{V_d}\rho_{\rm ext}\left[q(H)-q_0\right]\,d^3x,
+\begin{aligned}
+\kappa&=2k_0\left[e^{w/2}\cosh(\xi+\delta)
++e^{-w/2}\cosh(\xi-\delta)\right]\\
+&\geq4k_0\sqrt{\cosh(\xi+\delta)\cosh(\xi-\delta)}\\
+&=4k_0\sqrt{\cosh^2\delta+\sinh^2\xi}
+\geq4k_0\cosh\delta,
+\end{aligned}
+```
+
+the arithmetic-geometric mean inequality gives a bound on the thermal dissipated power per center:
+
+```math
+0\leq q(H)=\frac{8\Theta\delta k_0^2\sinh(2\delta)}{\kappa}
+\leq q_0=4\Theta\delta k_0\sinh\delta.
+```
+
+For $`\delta\ne0`$ equality requires both $`\xi=0`$ and $`w=0`$; when $`\delta=0`$ the stationary powers vanish. This bound is a consequence of the chosen symmetric rate prefactors and fixed parameters, not a universal bound on other mechanisms or time-dependent response. Other rate laws must be derived and tested separately. Integrating over an infinite uniform driven bath would give divergent total dissipation, despite the finite localized force integral. A proposed realization must instead specify the finite active driven region, reservoir/support geometry, and boundary terms; its total instantaneous or cycle-averaged power includes the full driven volume and any replenishment. Alternatively, a **reference-subtracted local calculation** may quantify excess dissipation over the same driven environment with no source. In a finite reference volume $`V_d`$ with uniform $`\rho_{\rm ext}`$,
+
+```math
+\Delta\dot Q(V_d)=\int_{V_d}\rho_{\rm ext}\left[q(H)-q_0\right]\,d^3x\leq0,
 \qquad q(H)=4\Theta\delta J_+(H).
 ```
 
-For the stated exponentially localized source and fixed finite coefficients the excess integrand decays as the material response vanishes. This excess may have either sign. It is not the total drive power nor a measure of usable energy; the sustaining drive and reference state still require a physical budget. A candidate with different dynamics must derive its own dissipation and reference state.
+For the stated exponentially localized source and fixed finite coefficients the excess integrand decays as the material response vanishes. This excess is nonpositive for the specified stationary branch with the same background parameters. Its units are watts (an energy difference would require integration over time). A negative excess is a reduction of modeled stationary dissipation relative to the no-source reference, not a source of available work; absolute drive power remains nonnegative and the sustaining drive and reference state still require a physical budget. The bound does not cover changed reference parameters, other rate laws or driven time-dependent populations. A candidate with different dynamics must derive its own dissipation and reference state.
 
 For a nonuniform but prescribed external population and energy scale, the same conditional sector-force ansatz at fixed environment would have a spatial weight $`\rho_{\rm ext}(z)\Theta(z)A`$ inside the integral; in general the baseline term $`\partial_z\ln Z_-`$ then does not cancel. Finite boundaries may also prevent a closed profile and exact nulls. Keep all applicable endpoint and weight terms rather than carrying over the uniform closed-loop formula. In a physically finite approximately uniform bath, verify that the material response is negligible near the boundaries and quantify truncation. Additional source-dependent environmental response or forces from the drive require their own derivation.
 
@@ -343,7 +392,7 @@ These properties specify the effective behavior of PT3.51 and its conditions of 
 
 - **Directionality and symmetry.** The signed force must arise from the orientation/order of the prepared system relative to the coupled environment, not merely an unsigned electric pressure. It must reproduce the sign reversal on full spatial mirroring and the exact retraced-profile, equilibrium and gate-off nulls in the stated matched-boundary limit; common-axis rotation and head-tail axis symmetries apply when the environment respects the assumed isotropy. A fixed external directional background is not required, but any such background must be modeled.
 
-- **Charge-history and frequency response.** The coupling and state populations must respond consistently to measured charge retention, depth redistribution, applied field and independently measured relaxation rates. The quasistatic regime requires fast intra-sector relaxation and $`|U|\tau_p/\ell\ll1`$ for a translating source. Outside it, derive causal time-dependent, transport and, if electrically modulated, RF response including harmonics, delays, bandwidth and dissipation. RF enhancement is not a requirement or a demonstrated result.
+- **Charge-history and frequency response.** The coupling and state populations must respond consistently to measured charge retention, depth redistribution, applied field and independently measured relaxation rates. The quasistatic regime requires fast intra-sector relaxation and small local target-population lag at the required prediction tolerance; $`|U|\tau_p/\ell\ll1`$ is a scale estimate only when significant spatial variations occur on the range scale. Outside it, derive causal time-dependent, transport and, if electrically modulated, RF response including harmonics, delays, bandwidth and dissipation. RF enhancement is not a requirement or a demonstrated result.
 
 - **Physical accessibility and environmental dependence.** The carrier must be present, excitable, or able to mediate a coupling wherever the physical realization claims to operate. Predict how density, temperature, pressure, shielding, surrounding matter and boundaries affect the coupling and reaction. If operation in vacuum is proposed, the candidate must explain coupling and momentum transfer without relying on a residual-gas or ordinary discharge force. Universal abundance, infinite range and immunity to shielding are not assumed.
 

@@ -31,12 +31,12 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{ptnavy} PT3.51}
 \fancyhead[R]{\small\sffamily\color{ptteal} Research preprint}
-\fancyfoot[L]{\small\sffamily\color{ptnavy} Brad Hammerstron \enspace|\enspace 22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ptnavy} Brad Hammerstron \enspace|\enspace Repository rev.\ 3.51.2}
 \fancyfoot[R]{\small\sffamily\bfseries\color{ptnavy}\thepage}
 \renewcommand{\headrulewidth}{.4pt}
 \renewcommand{\footrulewidth}{0pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{ptline}\leaders\hrule height \headrulewidth\hfill}}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\small\sffamily\color{ptnavy} Brad Hammerstron \enspace|\enspace Version 3.51}\fancyfoot[R]{\small\sffamily\bfseries\color{ptnavy}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\small\sffamily\color{ptnavy} Brad Hammerstron \enspace|\enspace Repository rev.\ 3.51.2}\fancyfoot[R]{\small\sffamily\bfseries\color{ptnavy}\thepage}\renewcommand{\headrulewidth}{0pt}}
 \pgfplotsset{every axis/.append style={axis line style={ptnavy},tick style={ptnavy},grid style={ptline!45},label style={font=\small},tick label style={font=\small},legend style={font=\small}}}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=ptteal,citecolor=ptteal,urlcolor=ptteal,pdfauthor={Brad Hammerstron}}
@@ -46,7 +46,7 @@
 \newcommand{\logistic}{\operatorname{logistic}}
 \title{\sffamily\bfseries\color{ptnavy} Buhler-PT3.51-bound-charge-model\\[0.4em]\large\normalfont\color{ptink} A conditional theory of spatial charge order and driven-medium momentum exchange}
 \author{\sffamily\bfseries Brad Hammerstron\\[.25em]\small\normalfont Independent researcher}
-\date{22 December 2026 \quad (Version 3.51; preprint draft)}
+\date{22 December 2026 \quad (Model PT3.51; repository revision 3.51.2)}
 \begin{document}
 \maketitle
 \noindent{\color{ptteal}\rule{\linewidth}{1pt}}\par\vspace{.35em}
@@ -121,12 +121,21 @@ The cycle affinity is \(4\delta\). For a common thermal scale and local detailed
 J_+=\frac{2k_0^2\sinh(2\delta)}
 {\sum_a(k_a^++k_a^-)}.
 \end{equation}
-No source of the drive is assumed established; a real implementation must identify it and measure its cost. At \(H=0\), the rate sum is \(4k_0\cosh\delta\) and the current is \(J_+^{(0)}=k_0\sinh\delta\). In this thermal interpretation the background dissipation per center is \(q_0=4\Theta\delta k_0\sinh\delta\). For nonzero drive, a uniform infinite driven volume would thus require divergent total power even though the localized force integral remains finite. A physical realization needs a finite active driven volume and its energy budget. For a finite reference volume \(V_d\) with the same uniform background, an excess may be computed as
+No source of the drive is assumed established; a real implementation must identify it and measure its cost. At \(H=0\), the rate sum is \(4k_0\cosh\delta\) and the current is \(J_+^{(0)}=k_0\sinh\delta\). In this thermal interpretation the background dissipation per center is \(q_0=4\Theta\delta k_0\sinh\delta\). For nonzero drive, a uniform infinite driven volume would thus require divergent total power even though the localized force integral remains finite. For the stated \emph{stationary} rates and fixed \(k_0,\delta,\Theta\), let \(\xi=\beta u\) and \(\kappa=\sum_a(k_a^++k_a^-)\). By the arithmetic-geometric mean inequality,
+\begin{align}
+\kappa&=2k_0[e^{w/2}\cosh(\xi+\delta)+e^{-w/2}\cosh(\xi-\delta)]\nonumber\\
+&\geq4k_0\sqrt{\cosh^2\delta+\sinh^2\xi}
+\geq4k_0\cosh\delta.\\
+0&\leq q(H)=\frac{8\Theta\delta k_0^2\sinh(2\delta)}{\kappa}
+\leq q_0.
+\label{eq:stationarypowerbound}
+\end{align}
+At nonzero drive equality of \(q(H)\) and \(q_0\) requires \(\xi=w=0\). This bound is specific to the stated stationary rate model, not other rate laws or time-dependent populations. A physical realization needs a finite active driven volume and its energy budget. For a finite reference volume \(V_d\) with the same uniform background, an excess may be computed as
 \begin{equation}
-\Delta Q(V_d)=\int_{V_d}\rho_{\rm ext}[q(H)-q_0]d^3x,\qquad q(H)=4\Theta\delta J_+(H).
+\Delta\dot Q(V_d)=\int_{V_d}\rho_{\rm ext}[q(H)-q_0]d^3x\leq0.
 \label{eq:backgroundpower}
 \end{equation}
-The excess decays away from an exponentially localized source, may have either sign, and is not total power or a measure of usable energy.
+The excess decays away from an exponentially localized source. It is nonpositive in this stationary branch with fixed background parameters, has units of power, and is not total power or a source of available work. The drive still requires a physical power budget.
 
 We assume the modeled force contribution on the slowly translated source is the population-weighted generalized derivative of the sector free energies; direct drive-related forces and other interactions must be absent or separately accounted for. For uniform \(\rho_{\rm ext},\Theta\), defined planar area \(A\) (m\(^2\)), matched remote endpoints and fixed preparation,
 \begin{align}
@@ -169,7 +178,28 @@ The bound assumes the same charge state and stationary drive at the three readin
 \subsection{Geometry and finite-frequency nulls}
 Eq.~\eqref{eq:inv} gives the two-layer transverse cross term \(2a_1a_2\cos[2(\psi_2-\psi_1)]\). Consequently relative axis angle can change the curve and sign, even without changing the local electrical state. Common rotation, reversal of the relative angle and a \(180^\circ\) axis flip preserve the ideal model; exchanging two unequal tags reverses the sign in matched geometries. At equal tags the symmetric geometry has a null. The predicted extrema and zeros are parameter dependent. There is no general monotonic thickness or layer-count amplification. Overlap of many sites can drive the total invariants outside the weak-amplitude regime: treating the cubic gap as a declared phenomenological law over a numerical sweep does not establish its physical accuracy at large total response. Test sensitivity to higher-order gap functions, physical weight uncertainty and saturation.
 
-For identical sites with equal sinusoidal tag amplitudes and offsets, time reflection exchanges the tags; antisymmetry makes the quasistatic cycle-average force zero for any relative phase. An asymmetric or dynamically driven case requires the measured finite-rate master equation; in a moving medium the relevant transport must also be specified. Phase alone is not an energy or momentum source.
+For identical sites with equal sinusoidal tag amplitudes and offsets, time reflection exchanges the tags; antisymmetry makes the quasistatic cycle-average force zero for any relative phase. This extends to identical waveforms even about a common time origin, or cycle distributions invariant under exchange; it does not necessarily hold for arbitrary identical time-asymmetric waveforms. Other waveforms or finite-rate dynamics require the actual model and preparation. Phase alone is not an energy or momentum source.
+
+\paragraph{Validity of quasistatic following.}
+For the local master equation, write \(e=p-p_*\) with instantaneous target \(p_*\) and rate sum \(\kappa>0\). Then \(\dot e=-\kappa e-\dot p_*\). The integrating factor yields the lag bound
+\begin{align}
+|e(t)|&\leq |e(t_0)|e^{-K(t)}
++M[1-e^{-K(t)}],\nonumber\\
+K(t)&=\int_{t_0}^t\kappa(s)\,ds,\qquad
+M=\sup_{t_0\leq s\leq t}\frac{|\dot p_*(s)|}{\kappa(s)}.
+\label{eq:lagbound}
+\end{align}
+After transients, compare \(M\) with the needed population precision. For a static profile moving past a fixed center, \(\dot p_*\) includes \(-U\partial_z p_*\). Explicit modulation or transport requires its actual local derivative; \(|U|\tau_p/\ell\ll1\) is only a scale estimate when \(\ell\) describes all relevant gradients. With equal force normalization, the normalized instantaneous force error is bounded by \(\sup_z|e|\int|\partial_z w|dz\). Fast intrasection equilibration and dynamical closure are separate premises.
+
+\paragraph{Finite-rate entropy production.}
+For the stipulated Markov process, \(J_a=k_a^+(1-p)-k_a^-p\) and \(\dot p=\sum_a J_a\). The dimensionless entropy-production rate for a common thermal local-detailed-balance realization is
+\begin{align}
+\sigma&=\sum_a J_a\ln\left(\frac{k_a^+(1-p)}{k_a^-p}\right)\geq0,\\
+&=\frac{d}{dt}[-p\ln p-(1-p)\ln(1-p)]
++\sum_a J_a(w+2a\delta).
+\label{eq:dynamicentropy}
+\end{align}
+Nonnegativity follows termwise by monotonicity of the logarithm for \(0<p<1\). At stationarity \(\sigma=4\delta J_+\), giving the stationary dissipated power per center \(\Theta\sigma\). Under periodic modulation the actual occupation and currents are time-dependent; the population entropy returns to its original value over a periodic state. A nonzero RF drive can supply work even when \(\delta=0\). Neither Eq.~\eqref{eq:stationarypowerbound} nor the stationary current formula applies to a general transient; use the actual currents and a complete energy balance. The scaled entropy-production rate is not by itself an instantaneous heat or RF input-power measurement.
 
 \section{Numerical methods}
 All results use fixed illustrative inputs, not empirical observations or parameter fits. The supplied Python standard-library program uses unit weights and constructs the material tensor invariants through Eq.~\eqref{eq:inv}, integrates the spatial loop using the composite trapezoid rule, and uses outer padding of 16 overlap lengths. The program checks grid refinement, mirror and symmetry nulls, master-equation identities, two-face weak-amplitude convergence, and the retention inequality. All input constants and output tables are available alongside the program. Numerical agreement is a mathematical test of the model assumptions, not an empirical validation. A separate script, \texttt{scripts/verify\_model\_structure.py}, constructs full \(3\times3\) matrices without importing the original implementation and checks invariant identities, fixed-weight subdivision and continuum refinement, normalization equivalence, and integration-by-parts agreement. These synthetic structural checks are independent of the original numerical reference files.
@@ -278,7 +308,7 @@ We are still looking for the hidden field or force that will complete this theor
 \item \textbf{Nonequilibrium activity and energy supply} --- There must be a physical drive sustaining nonzero affinity \(\delta\) and a responsive gate (\(\beta\ne0\)), with measured energy input, replenishment, dissipation and entropy production. The equilibrium and gate-off limits give zero loop force. Stored charge is not automatically a sustained energy source.
 \item \textbf{Spatial overlap and distinguishable internal charge order} --- A measurable spatial kernel with appropriate range \(\ell\) must resolve and couple ordered material regions so that the spatial path in \((u,w)\) need not retrace. The exponential kernel is a testable ansatz; its form, screening, attenuation and overlap require physical derivation.
 \item \textbf{Directionality and symmetry} --- In the matched-boundary limit it must reproduce the signed force, reversal under complete spatial mirroring and exact nulls for retraced profiles, equilibrium and gate-off states. Common-axis rotation and head-tail symmetry apply under the assumed environmental isotropy; any fixed external preferred direction needs explicit treatment.
-\item \textbf{Charge-history and frequency response} --- The carrier must respond consistently to charge history and independently measured relaxation rates. The quasistatic limit needs fast intrasection equilibration and \(|U|\tau_p/\ell\ll1\); finite-speed and modulated preparations require causal transport, frequency response and dissipation. RF enhancement is not assumed.
+\item \textbf{Charge-history and frequency response} --- The carrier must respond consistently to charge history and independently measured relaxation rates. The quasistatic limit needs fast intrasection equilibration and a sufficiently small local target-population lag (Eq.~\eqref{eq:lagbound}); \(|U|\tau_p/\ell\ll1\) is a scale estimate. Finite-speed and modulated preparations require causal transport, frequency response and dissipation. RF enhancement is not assumed.
 \item \textbf{Physical accessibility and environmental dependence} --- It must be accessible in the proposed environment, with explicit predictions for temperature, density, shielding, surrounding matter and boundary dependence. Vacuum operation, if claimed, requires a carrier and reaction channel not dependent on residual-gas or discharge forces. Universal abundance and infinite range are not assumed.
 \item \textbf{Adequate independently calibrated force scale} --- The candidate must independently determine \(\rho_{\rm ext},\Theta,A\), the coupling, rates and spatial profile, predicting \(F=-\rho_{\rm ext}\Theta A\oint p\,dw\) in newtons. Its available momentum flux and energy budget must support the predicted magnitude and speed; no absolute minimum force is established here.
 \item \textbf{Mathematically and physically self-consistent dynamics} --- Define the governing laws, interaction and source terms, regime of validity, and energy and momentum exchange. The present effective balance, Eq.~\eqref{eq:momentum}, is the target. Any generalization must give explicit accounting and testable consequences.

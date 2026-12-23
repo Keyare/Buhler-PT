@@ -2,7 +2,7 @@ name: PT3.51 reproducibility and PDF build
 
 on:
   push:
-    branches: ["main", "build/pt351-revision-3511"]
+    branches: ["main", "build/pt351-revision-3512"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -35,28 +35,23 @@ jobs:
           node --version
           python scripts/verify_reproduction.py --report "$RUNNER_TEMP/python-verification.json"
           python scripts/verify_model_structure.py | tee "$RUNNER_TEMP/model-structure-verification.json"
-      - name: Generate geometry and RF in isolated directories
+      - name: Verify original and extended geometry and RF references
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/geometry" "$RUNNER_TEMP/rf"
-          python scripts/reproduce_geometry.py --output-dir "$RUNNER_TEMP/geometry"
+          mkdir -p "$RUNNER_TEMP/geometry" "$RUNNER_TEMP/rf" "$RUNNER_TEMP/geometry-extended" "$RUNNER_TEMP/rf-asymmetric"
+          # All originally published references are immutable, including the sinusoidal RF model.
+          python scripts/reproduce_geometry.py --output-dir "$RUNNER_TEMP/geometry" --verify
           node scripts/reproduce_rf.mjs --output-dir "$RUNNER_TEMP/rf"
-          # Verify native Node against the independently generated committed V8 references first.
           python scripts/verify_rf_reference.py "$RUNNER_TEMP/rf"
-          if [[ -e results/geometry-study.json ]]; then
-            python scripts/reproduce_geometry.py --output-dir "$RUNNER_TEMP/geometry-existing-check" --verify
-          fi
-          if [[ "$GITHUB_REF" == refs/heads/build/pt351-revision-3511 ]]; then
-            # Dedicated build branch only: bootstrap geometry references (when absent) and publish native outputs.
-            cp -a "$RUNNER_TEMP/geometry/results/." results/
-            cp -a "$RUNNER_TEMP/geometry/figures/." figures/
-            cp -a "$RUNNER_TEMP/rf/results/." results/
-            cp -a "$RUNNER_TEMP/rf/figures/." figures/
+          # Compare newly introduced independently generated preflight references.
+          python scripts/reproduce_geometry_extended.py --output-dir "$RUNNER_TEMP/geometry-extended" --verify
+          python scripts/reproduce_asymmetric_rf.py --output-dir "$RUNNER_TEMP/rf-asymmetric" --verify
+          python scripts/verify_rf_waveform_structure.py | tee "$RUNNER_TEMP/rf-waveform-structure.json"
+          if [[ "$GITHUB_REF" == refs/heads/build/pt351-revision-3512 ]]; then
             cp "$RUNNER_TEMP/model-structure-verification.json" results/model-structure-verification.json
+            cp "$RUNNER_TEMP/rf-waveform-structure.json" results/rf-waveform-structure.json
           fi
-          # Fresh geometry run, compared to preserved or newly bootstrapped references.
-          python scripts/reproduce_geometry.py --output-dir "$RUNNER_TEMP/geometry-check" --verify
           python scripts/verify_public_markup.py
       - name: Install LaTeX and PDF inspection tools
         run: |
@@ -95,6 +90,9 @@ jobs:
           compile supplements/quantum rank_two Buhler-PT3.51-Supplement-B
           (cd "$out"; sha256sum *.pdf) >> "$out/latex-build-report.txt"
           cp "$RUNNER_TEMP/python-verification.json" "$out/python-verification.json"
+          # Compact page-by-page proof sheets for visual audit; originals remain in the artifact.
+          python -m pip -q install pillow
+          python scripts/make_pdf_proofs.py "$previews"
       - name: Upload generated native results and PDF preview
         uses: actions/upload-artifact@v4
         with:
@@ -104,9 +102,11 @@ jobs:
             ${{ runner.temp }}/pt351-preview/
             ${{ runner.temp }}/geometry/
             ${{ runner.temp }}/rf/
+            ${{ runner.temp }}/geometry-extended/
+            ${{ runner.temp }}/rf-asymmetric/
           retention-days: 14
       - name: Save generated artifacts on the dedicated build branch
-        if: github.ref == 'refs/heads/build/pt351-revision-3511'
+        if: github.ref == 'refs/heads/build/pt351-revision-3512'
         shell: bash
         run: |
           set -euo pipefail
@@ -117,12 +117,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pdfs pdf-preview results figures
           if ! git diff --cached --quiet; then
-            git commit -m "Build PT3.51 revision 3.51.1 PDFs and native numerical references"
-            git push origin HEAD:refs/heads/build/pt351-revision-3511
+            git commit -m "Build PT3.51 revision 3.51.2 PDFs and native numerical references"
+            git push origin HEAD:refs/heads/build/pt351-revision-3512
           fi
 
   publish-versioned-preprint-draft:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release PT3.51.1')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release PT3.51.2')
     needs: verify-and-build
     runs-on: ubuntu-latest
     permissions:
@@ -133,12 +133,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v3.51.1 >/dev/null 2>&1; then
+          # Correct only relative link destinations on the previous release page;
+          # do not move its tag, replace attachments, or edit its archived source.
+          if gh release view v3.51.1 --json body --jq .body > "$RUNNER_TEMP/prior-release.md"; then
+            python - "$RUNNER_TEMP/prior-release.md" <<'PY'
+          import sys
+          from pathlib import Path
+          f=Path(sys.argv[1]); s=f.read_text()
+          prefix="https://github.com/Keyare/Buhler-PT/blob/v3.51.1/"
+          for a,b in {"../README.md":"README.md","claim-register.md":"docs/claim-register.md","../results/README.md":"results/README.md","../pdfs/README.md":"pdfs/README.md"}.items():
+              s=s.replace("("+a+")","("+prefix+b+")")
+          f.write_text(s)
+          PY
+            gh release edit v3.51.1 --notes-file "$RUNNER_TEMP/prior-release.md"
+          fi
+          if gh release view v3.51.2 >/dev/null 2>&1; then
             echo "Release already exists; no modification."
           else
-            gh release create v3.51.1 --target "$GITHUB_SHA" --prerelease \
-              --title "Buhler-PT3.51 — repository revision 3.51.1" \
-              --notes-file docs/release-3.51.1.md \
+            gh release create v3.51.2 --target "$GITHUB_SHA" --prerelease \
+              --title "Buhler-PT3.51 — repository revision 3.51.2" \
+              --notes-file docs/release-3.51.2.md \
               pdfs/Buhler-PT3.51-main.pdf \
               pdfs/Buhler-PT3.51-Supplement-A.pdf \
               pdfs/Buhler-PT3.51-Supplement-B.pdf
