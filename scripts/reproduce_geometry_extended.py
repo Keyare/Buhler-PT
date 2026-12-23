@@ -195,7 +195,7 @@ def poster(path,best,base):
                     (v["family"]=="spacing_grid" if span is None else v["family"]=="fixed_span" and v["span"]==span))
     txt(36,44,"PT3.51 | geometry, charge contrast and resource limits",29,w=700)
     txt(36,75,"Conditional calculations only · mathematical response sites, not specified physical plates",17)
-    txt(36,102,"Lengths are site-center intervals in unknown interaction lengths ℓ; the bars indicate relative position.",15)
+    txt(36,102,"Lengths are center-to-center site intervals in unknown interaction lengths ℓ; the bars indicate relative position.",15)
     rect(36,118,14,18,"#277da1");txt(58,132,"L = weak tag",13);rect(164,118,14,18,"#d97732");txt(187,132,"H = strong tag",13)
     txt(36,166,"Best sampled layout with constant per-pair tag proxy and unit response weight",19,w=700)
     for j,n in enumerate(EVEN_COUNTS):
@@ -203,7 +203,8 @@ def poster(path,best,base):
         rect(30,y,1100,68,"white","#d5dfe8");txt(48,y+25,f"{n} sites",18,w=700)
         pos=positions(n,v["within"],v["between"]); scale=min(180.,415/max(pos[-1],.01))
         for i,z in enumerate(pos):rect(205+z*scale,y+11,3 if n>24 else 5,18,"#d97732" if i%2 else "#277da1")
-        txt(205,y+51,f"within {v['within']:.3g}ℓ / between {v['between']:.3g}ℓ",14)
+        between = "N/A" if n==2 else f"{v['between']:.3g}ℓ"
+        txt(205,y+51,f"within {v['within']:.3g}ℓ / between {between}",16)
         txt(695,y+24,f"{v['ratio']:g}:1 field proxy · {v['F']/base:.3g}× two-site baseline",16,w=700)
         txt(695,y+50,f"F = {v['F']:.4g} (dimensionless)  |  peak u = {v['peak_u']:.3g}",14)
     txt(36,590,"Does the same gain survive when modeled resources are held fixed?",20,w=700)

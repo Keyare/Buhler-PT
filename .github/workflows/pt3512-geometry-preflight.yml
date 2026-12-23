@@ -1,0 +1,25 @@
+name: PT3.51.2 extended geometry preflight
+on:
+  push:
+    branches: ["build/pt3512-geometry-preflight"]
+permissions:
+  contents: write
+jobs:
+  compute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate and check
+        run: |
+          python scripts/reproduce_geometry_extended.py --output-dir "$RUNNER_TEMP/extended"
+          cp -a "$RUNNER_TEMP/extended/results/." results/
+          cp -a "$RUNNER_TEMP/extended/figures/." figures/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results figures
+          git commit -m "Native extended geometry results"
+          git push origin HEAD:refs/heads/build/pt3512-geometry-preflight
