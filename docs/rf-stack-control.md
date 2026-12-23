@@ -2,11 +2,17 @@
 
 **Supplementary research proposal · Brad Hammerstron, independent researcher · 22 December 2026**
 
-[Main preprint](../pdfs/Buhler-PT3.51-main.pdf) · [Effective theory](theory.md) · [Geometry study](../README.md#predicted-dependence-of-thrust-on-spatial-geometry-and-charge-distribution) · [Numerical report](../results/rf-control.json) · [Reproduction code](../scripts/reproduce_rf.mjs)
+[Main preprint](../pdfs/Buhler-PT3.51-main.pdf) · [Effective theory](theory.md) · [Geometry study](geometry-exploration.md) · [Numerical report](../results/rf-control.json) · [Reproduction code](../scripts/reproduce_rf.mjs)
+
+## In plain language
+
+- RF may change the **timing** and size of a layer's electrical response. Under the assumed finite-rate population dynamics, phase changes can reinforce the signed mean force, cancel it or reverse it.
+- It is not a universal amplifier. The original 1.870× result is for a moderately imbalanced 1.5:1 preparation, and an already strongly imbalanced static example has a larger normalized force.
+- The model does not establish a physical operating frequency, absolute force, electrical efficiency, or an actual RF-controlled interaction. The unknown field and its response rate still have to be measured.
 
 ## Abstract
 
-Radio-frequency (RF) electrical excitation gives a potential additional means of controlling the spatial charge-dependent response of the PT3.51 stack. This supplement derives the quadratic mixing of local electric fields, the phase-sensitive response of a finite-rate two-sector population, and a conditional time-averaged force. Independently commanded alternating layer groups may change mean force, suppress it, or reverse its direction without mechanically changing the stack. In an illustrative 24-response-site geometry, a moderate mean charge ratio of 1.5:1 yields a 1.870-fold normalized force at one sampled RF phase and rate, while the opposite phase reverses the normalized force. Conversely, the already strongly imbalanced 8:1 stack receives no robust increase from the sampled RF settings. The physical carrier, its RF coupling, and its relaxation rate remain unidentified; no physical operating frequency, absolute thrust, electrical-efficiency improvement, or demonstrated RF effect is claimed.
+Radio-frequency (RF) electrical excitation gives a potential additional means of controlling the spatial charge-dependent response of the PT3.51 stack. This supplement derives the quadratic mixing of local electric fields, the phase-sensitive response of a finite-rate two-sector population, and a conditional time-averaged force. Independently commanded alternating layer groups may change mean force, suppress it, or reverse its direction without mechanically changing the stack. In an illustrative 24-response-site geometry, a moderate mean charge ratio of 1.5:1 yields a 1.870-fold normalized force at one sampled RF phase and rate, while the opposite phase reverses the normalized force. Conversely, the already strongly imbalanced 8:1 stack receives no robust increase from the sampled RF settings. A further reproducible discrete geometry/RF screen, independent numerical solver, sensitivity branches and slowly varying retention-compensation snapshots are reported in Section 5.4. The physical carrier, its RF coupling, and its relaxation rate remain unidentified; no physical operating frequency, absolute thrust, electrical-efficiency improvement, or demonstrated RF effect is claimed.
 
 **Scope:** this is a proposed finite-frequency extension and synthetic calculation, separate from the independent core preprint. No reported experimental RF-thrust data are used. The RF waveform represents a prescribed local material response; it is not an assertion that a practical device realizes that response.
 
@@ -260,6 +266,60 @@ The simulations give experimentally distinguishable mechanisms:
 
 The three numerical mechanisms do not imply a resonance at any known MHz or GHz value. Neither $`k_0`$ nor the physical $`\ell`$ has been measured; $`\Omega=100`$ cannot be converted to hertz until the carrier's rate scale is independently characterized. A practical RF carrier and a slower envelope are distinct frequencies; which, if either, couples to the relevant response is an open question.
 
+### 5.4 Expanded numerical checks and exploratory controls (repository revision 3.51.1)
+
+These additions preserve the original prescribed unit-weight response sites. The physical site definition and continuum weighting are explained in the [effective theory](theory.md) and [derivations](derivations.md). These studies do not establish a physical calibration or equate response sites with manufactured plates.
+
+**Independent solver and a numerical bound.** The supplementary code also integrates the same local population equation using an implicit midpoint step, rather than the original exponential propagator. For a step of duration $`h`$ with fixed target $`p_{\ast}`$ and rate $`\kappa`$,
+
+```math
+p_{j+1}=\frac{(1-\kappa h/2)p_j+\kappa h p_{\ast}}{1+\kappa h/2}.
+```
+
+The interval-average approximation in this method is $`(p_j+p_{j+1})/2`$. Its periodic affine map is solved independently. For matched spatial endpoints and populations between zero and one,
+
+```math
+\left|\mathcal F(t)\right|
+=\left|\int (p-1/2)\partial_z w\,dz\right|
+\leq \frac12\int|\partial_z w|\,dz .
+```
+
+Time averaging preserves the bound by the triangle inequality. It is an internal consistency bound of the force ansatz, not an estimate of physical thrust.
+
+The four selected 24-site cases passed this bound and agreement between exponential and midpoint integration. The largest relative solver difference was 0.0037%; extending the numerical tail from 16 to 20 interaction lengths did not alter the tested values at reported precision. This checks independent temporal discretizations of the *same proposed* ODE, not independent physical models.
+
+**Joint geometry and RF screen.** At 24 sites we sampled 144 combinations: within-pair centre spacings 0.20 and 0.265 interaction lengths, between-pair centre spacings 0.05 and 0.20, mean field-proxy ratios $`r=1.5,3,8`$, both-group RF fractions 0.10 and 0.25, phases −90°, 0°, +90°, and normalized frequencies 10 and 100. The common mean tag sum is unchanged. Screened results were ranked by signed normalized force and by the ratio to each setting's own static reference, with selected candidates refined to 512 phase intervals and 0.01 interaction-length spatial intervals. This is a discrete screen, not a continuous or global optimum.
+
+| Scenario | Normalized signed mean force | Matched static reference | Multiple of its own static reference |
+|---|---:|---:|---:|
+| Original moderate-imbalance example (0.265, 0.05) | 0.00927830 | 0.00496243 | 1.870× |
+| Best signed response **among the sampled RF cases**, 0.20, 0.05, 1.5:1, fraction 0.25, +90°, normalized rate 100 | 0.01150206 | 0.00454893 | 2.529× |
+| Original strong-imbalance static reference (0.265, 0.05, 8:1) | 0.01249559 | 0.01249559 | 1.000× |
+
+The second configuration is also the best ratio among the sampled candidates. Its screened coarse force was 0.01156560; its refined value differs by approximately 0.55%. It exceeds the moderate example but remains below the original strongly imbalanced static reference. No known operating frequency follows without calibrating the relaxation rate. The entire grid is in [rf-joint-screen.csv](../results/rf-joint-screen.csv).
+
+**Constitutive and geometry sensitivity.** We separately vary the source amplitude, gap law and spacing. With dimensionless constants fixed to one except where noted, gap alternatives are $`w=v(1+c u)`$ or $`w=v/(1+s u)`$. They are deliberately hypothetical corrections used to probe robustness; neither is a derived field mechanism. The first introduces a higher-order response; the second attenuates it at large u. For the original moderate stack, fixed 25% RF fractions, +90° phase, normalized frequency 100, and matched mean tags:
+
+| Variant | RF/static ratio |
+|---|---:|
+| Original cubic gap | 1.870 |
+| Source amplitude 0.20 instead of 0.25 | 0.993 |
+| Source amplitude 0.30 | 2.338 |
+| Positive higher-order correction, c = 0.1 | 2.659 |
+| Negative higher-order correction, c = −0.1 | 1.186 |
+| Attenuated gap, s = 0.25 | 1.057 |
+| Attenuated gap, s = 1 | 0.775 |
+| Between-pair centre spacing 0.20 instead of 0.05 | 0.897 |
+
+The same modulation can reinforce or weaken the response as the assumed coupling changes. A robust operation point cannot be selected without independent calibration and uncertainty. The [full sensitivity table](../results/rf-sensitivity.csv) also includes the strong-imbalance stack. In accordance with the core rescaling equivalence, varying source amplitude here means varying it **at fixed** gap and rate coefficients; it is not an independent measurement of those coefficients.
+
+**Could RF regulate a declining response?** In a family of slowly changing snapshots, let the originally retained local field magnitude fall to a fraction $`\lambda`$ of its initial value. If RF contributes an ideal local mean-square fraction $`\eta=1-\lambda^2`$, the prescribed mean square of each group's field is restored relative to the original preparation. The population still responds to the waveform, not solely to that restored average. This assumes a common loss factor, controllable local waveforms and changes slow relative to the computed periodic state; it is not a feedback-controller model, proof of trapped-charge replenishment, or power/energy balance.
+
+![Calculated response under a hypothetical declining retained-field fraction and mean-square compensation](../figures/rf-retention-control.svg)
+
+At 80% remaining field magnitude, the RF-off force is about 0.680× the initial force, the 0° phase case 0.780×, +90° 2.121×, and −90° −0.457× under the assumed RF law. Equal mean-square compensation does not guarantee constant force. A candidate physical system could test whether a calibrated feedback loop holds a **measured** force setpoint while independently tracking charge profile, local electrical response, RF power, losses and reaction forces. It would require a measured control transfer function, stability and actuator constraints, and randomized controls, not merely these snapshots. [Snapshot dataset](../results/rf-retention.csv).
+
+
 ## 6. Power, loss and interpretation
 
 An amplifier's delivered RF power and the plate stack's actual losses are not determined by the mean tag proxy. For a homogeneous linear lossy dielectric, with relative complex permittivity convention $`\epsilon_r^{\ast}=\epsilon_r'-i\epsilon_r''`$ and peak sinusoidal electric field, the dielectric-loss density is
@@ -295,7 +355,7 @@ From the repository root, with Node.js installed:
 
     node scripts/reproduce_rf.mjs
 
-The script regenerates [rf-control.json](../results/rf-control.json) and the three SVG figures. The pure JavaScript numerical calculations were executed in a V8 runtime and passed numerical checks: no-modulation match to static, quasistatic symmetric null, equal/antiphase nulls, phase reversal, convergence of selected finite responses, and reversal of the moderately biased stack. The finest selected nonzero responses differ from the preceding refinement by less than 0.2%. The standalone Node file-writing wrapper has not been independently executed in the current environment. There is no claimed formal peer review or experimental validation.
+The script regenerates [rf-control.json](../results/rf-control.json) (schema version 2; `matchedMeanTagProxy` replaces the misleading old `matchedEnergy` key), the three CSV tables and four computed SVG graphics. To generate into a separate directory without overwriting references, use `node scripts/reproduce_rf.mjs --output-dir PATH` and compare with `python scripts/verify_rf_reference.py PATH`. The pure JavaScript numerical calculations were executed in a V8 runtime and passed numerical checks: no-modulation match to static, quasistatic symmetric null, equal/antiphase nulls, phase reversal, convergence of selected finite responses, and reversal of the moderately biased stack. The finest selected nonzero responses differ from the preceding refinement by less than 0.2%. The original and expanded pure JavaScript computations were executed in V8; native Node execution and immutable-reference comparison are part of the release build workflow. Refer to the recorded native build status. There is no claimed formal peer review or experimental validation.
 
 This document is a proposed RF-control supplement only. The core preprint and its previously verified mathematical supplements are not modified.
 
