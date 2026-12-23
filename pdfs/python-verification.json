@@ -1,28 +1,57 @@
 {
-  "python": "3.14.4",
+  "python": "3.12.16",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "comparison": {
     "relative_tolerance": 2e-08,
     "absolute_tolerance": 2e-12
   },
+  "reference_policy": "Read-only committed JSON/CSV; regeneration in isolated temporary directory; SVG structure checked.",
   "jobs": [
     {
       "name": "core",
       "script": "reproduce.py",
       "passed": true,
-      "max_absolute_numeric_difference": 5.162537064506978e-14
+      "max_absolute_numeric_difference": 5.162537064506978e-14,
+      "max_absolute_csv_difference": 9.215961327413424e-13,
+      "csv_files": [
+        "results/profile_bias.csv",
+        "results/profile_fields.csv",
+        "results/orientation.csv",
+        "results/charge_ratio.csv",
+        "results/retention.csv"
+      ],
+      "generated_svg_files": [
+        "figures/profiles.svg",
+        "figures/bias.svg",
+        "figures/orientation.svg",
+        "figures/retention.svg"
+      ]
     },
     {
       "name": "orientational_partition",
       "script": "supplements/rotor/reproduce_rotor.py",
       "passed": true,
-      "max_absolute_numeric_difference": 8.402566836762613e-19
+      "max_absolute_numeric_difference": 8.402566836762613e-19,
+      "max_absolute_csv_difference": 0.0,
+      "csv_files": [
+        "supplements/rotor/results/rotor_expansion.csv"
+      ],
+      "generated_svg_files": [
+        "supplements/rotor/figures/rotor.svg"
+      ]
     },
     {
       "name": "quantum_rank_two",
       "script": "supplements/quantum/reproduce_quantum.py",
       "passed": true,
-      "max_absolute_numeric_difference": 0.0
+      "max_absolute_numeric_difference": 0.0,
+      "max_absolute_csv_difference": 0.0,
+      "csv_files": [
+        "supplements/quantum/results/spin.csv"
+      ],
+      "generated_svg_files": [
+        "supplements/quantum/figures/spin.svg"
+      ]
     }
   ],
   "status": "PASS"

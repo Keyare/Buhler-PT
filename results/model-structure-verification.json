@@ -1,0 +1,74 @@
+{
+  "scope": "Independent numerical tests of model identities only",
+  "max_matrix_invariant_error": 5.551115123125783e-17,
+  "fixed_weight_subdivision": {
+    "matrix_error": 1.415262216750919e-16,
+    "force_error": 2.7316812548951186e-20
+  },
+  "normalization_equivalence": {
+    "rate_population_error": 8.881784197001252e-16,
+    "force_error": 1.6940658945086007e-21
+  },
+  "continuum": {
+    "exact_kernel_integral_force": 3.405490702249303e-06,
+    "refinement": [
+      {
+        "cells_per_region": 4,
+        "total_weight": 1.8,
+        "maximum_matrix_error": 0.0037961197538521887,
+        "force": 3.4583881775962794e-06,
+        "absolute_force_error": 5.289747534697625e-08
+      },
+      {
+        "cells_per_region": 8,
+        "total_weight": 1.8,
+        "maximum_matrix_error": 0.0009233386701762447,
+        "force": 3.419514668191761e-06,
+        "absolute_force_error": 1.4023965942457772e-08
+      },
+      {
+        "cells_per_region": 16,
+        "total_weight": 1.8,
+        "maximum_matrix_error": 0.00023350900047923968,
+        "force": 3.409920103424893e-06,
+        "absolute_force_error": 4.429401175589657e-09
+      },
+      {
+        "cells_per_region": 32,
+        "total_weight": 1.8,
+        "maximum_matrix_error": 5.801030957901095e-05,
+        "force": 3.407664462153849e-06,
+        "absolute_force_error": 2.1737599045460106e-09
+      },
+      {
+        "cells_per_region": 64,
+        "total_weight": 1.8,
+        "maximum_matrix_error": 1.4546379163628211e-05,
+        "force": 3.4072291252811754e-06,
+        "absolute_force_error": 1.7384230318722199e-09
+      }
+    ]
+  },
+  "unit_weight_profiles": [
+    {
+      "derivative_integral": 2.014342905370629e-05,
+      "p_dw": 2.0143214275452752e-05,
+      "w_dp_with_endpoint_correction": 2.014321427545316e-05,
+      "difference_pdw_wdp": 4.0996394647108136e-19
+    },
+    {
+      "derivative_integral": -2.0143429053705796e-05,
+      "p_dw": -2.0143214275453683e-05,
+      "w_dp_with_endpoint_correction": -2.01432142754531e-05,
+      "difference_pdw_wdp": 5.827586677109586e-19
+    },
+    {
+      "derivative_integral": 2.4400621612229167e-19,
+      "p_dw": -2.7488945794832933e-19,
+      "w_dp_with_endpoint_correction": 7.258611867848666e-20,
+      "difference_pdw_wdp": 3.47475576626816e-19
+    }
+  ],
+  "background_dissipation_per_Theta_per_center": 1.4854657257015704,
+  "status": "PASS"
+}
