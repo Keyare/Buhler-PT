@@ -67,7 +67,49 @@ The form is a concrete two-channel realization, informed by independent work on 
 q_0=4\Theta\delta k_0\sinh\delta.
 ```
 
-This is positive for a nonzero drive; total thermal dissipation would diverge if the uniform population and drive were taken literally throughout infinite space. The localized source-induced excess $`q(H)-q_0`$ is a different quantity. With the specified exponentially decaying tensor and fixed finite coefficients, it decays to zero; the total active drive still needs finite-volume or explicit background accounting. See [theory Section 10.1](theory.md#101-finite-interaction-region-and-background-power).
+This is positive for a nonzero drive; total thermal dissipation would diverge if the uniform population and drive were taken literally throughout infinite space. For the same stationary rate model and fixed $`k_0,\delta,\Theta`$, let $`\xi=\beta u`$. The rate sum is
+
+```math
+\begin{aligned}
+\kappa&=2k_0[e^{w/2}\cosh(\xi+\delta)+e^{-w/2}\cosh(\xi-\delta)]\\
+&\geq 4k_0\sqrt{\cosh^2\delta+\sinh^2\xi}
+\geq4k_0\cosh\delta.
+\end{aligned}
+```
+
+The first inequality is arithmetic-geometric mean, using $`\cosh(\xi+\delta)\cosh(\xi-\delta)=\cosh^2\delta+\sinh^2\xi`$. Since $`\delta\sinh(2\delta)\geq0`$, the stationary dissipated power satisfies
+
+```math
+0\leq q(H)=\frac{8\Theta\delta k_0^2\sinh(2\delta)}{\kappa}\leq q_0.
+```
+
+The localized stationary source-induced excess $`q(H)-q_0`$ is therefore nonpositive in this branch, and tends to zero away from the exponentially localized source. This reduction is not recoverable energy: total modeled dissipation remains nonnegative and the active drive still needs finite-volume or explicit background accounting. The spatially integrated excess is a power $`\Delta\dot Q`$, not an energy. Different rate laws or time-dependent populations need not obey this stationary bound. See [theory Section 10.1](theory.md#101-finite-interaction-region-and-background-power).
+
+### 3.1 Nonstationary lag and entropy-production identity
+
+Define the instantaneous target and total rate as $`p_{\ast}=A_+/(A_++A_-)`$ and $`\kappa=A_++A_-`$. With $`e=p-p_{\ast}`$ along the local evolution, the master equation gives $`\dot e=-\kappa e-\dot p_{\ast}`$. Its integrating-factor solution is
+
+```math
+e(t)=e(t_0)e^{-\int_{t_0}^t\kappa(s)ds}
+-\int_{t_0}^t e^{-\int_b^t\kappa(s)ds}\,\dot p_{\ast}(b)\,db.
+```
+
+If $`M=\sup_{t_0\leq b\leq t}|\dot p_{\ast}(b)|/\kappa(b)`$ is finite, the second integral's magnitude is at most
+
+```math
+M\int_{t_0}^t e^{-\int_b^t\kappa(s)ds}\kappa(b)db
+=M(1-e^{-\int_{t_0}^t\kappa(s)ds}).
+```
+
+This gives an explicit local absolute-population-error criterion for the quasistatic limit, rather than relying only on the range or a nominal modulation rate. For the force difference in the same geometry and force normalization, use $`|\mathcal F-\mathcal F_{\rm qs}|\leq\sup_z|e|\int|\partial_z w|dz`$. The variable $`b`$ in the time integral is an integration variable, distinct from the gate function $`b(u)`$.
+
+For positive rates and an interior occupation $`0<p<1`$, define $`x_a=k_a^+(1-p)`$, $`y_a=k_a^-p`$. The entropy-production rate divided by Boltzmann's constant in the thermal local-detailed-balance branch is
+
+```math
+\sigma=\sum_a(x_a-y_a)\ln(x_a/y_a)\geq0.
+```
+
+This follows termwise because the logarithm is monotone. Substituting $`J_a=x_a-y_a`$ and the channel log-ratio into the expression, and differentiating $`-p\ln p-(1-p)\ln(1-p)`$, yields the population-entropy derivative plus $`\sum_aJ_a(w+2a\delta)`$. At stationarity it gives $`\sigma=4\delta J_+`$; in a nonstationary RF-driven model use actual instantaneous currents, not the stationary expression. If driven periodically, the population entropy has zero integrated change over one periodic state, but the modulation can still supply work. The identity concerns the stipulated Markov process; a complete thermodynamic model needs the other degrees of freedom, drive and changing sector free energies.
 
 ## 4. Statistical-force sign, exact nulls, and bounds
 
@@ -170,7 +212,9 @@ If the two cells obey the same linear field-to-charge relation and $`r=|q_2/q_1|
 
 ### Phase reflection
 
-For $`t_1=t_0+a\cos(\omega t+\phi_1)`$ and $`t_2=t_0+a\cos(\omega t+\phi_2)`$, replace $`\omega t`$ by $`-\omega t-(\phi_1+\phi_2)`$. Cosine is even; the tags exchange. The quasistatic force of a matched two-site geometry is antisymmetric under exchange. Integration over a full period with this measure-preserving reflection gives zero. This is not a finite-rate result.
+For $`t_1=t_0+a\cos(\omega t+\phi_1)`$ and $`t_2=t_0+a\cos(\omega t+\phi_2)`$, replace $`\omega t`$ by $`-\omega t-(\phi_1+\phi_2)`$. Cosine is even; the tags exchange. The quasistatic force of a matched two-site geometry is antisymmetric under exchange. Integration over a full period with this measure-preserving reflection gives zero. It also gives zero for identical periodic waveforms that are even about a common time origin before the phase shifts, or whenever the cycle's joint tag distribution is invariant under exchange. It is not a finite-rate result or a theorem for every time-asymmetric identical waveform.
+
+For a mathematical counterexample to the latter generalization, use an identical periodic three-level tag waveform in each group, cycling through $`0,1,2`$ with equal durations and a one-third-period shift. The three paired values over a cycle are $`(0,1),(1,2),(2,0)`$. For $`q=1/2`$ in the leading weak-amplitude two-site expression above, divide the force by the common coefficient $`2G\beta\tanh\delta\,A_0^5q(1-q)/(15\sqrt6)`$. The three results are $`11/8,-289/8,53/2`$, respectively. Their sum is $`-33/4`$, not zero; the cycle average is $`-11/4`$ times the same coefficient. This is an idealized quasistatic mathematical example; it can be approximated by a smooth time-asymmetric waveform with transition intervals short relative to the period but long relative to the local relaxation time. No waveform or physical enhancement is asserted for an apparatus. With identical groups and a single common periodic waveform, zero phase and half-period phase still give the quasistatic exchange null by translation symmetry, even if the waveform is not reflection-even.
 
 ## 6. Separate illustrative partition derivation
 

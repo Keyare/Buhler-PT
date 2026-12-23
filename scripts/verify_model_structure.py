@@ -280,6 +280,111 @@ def main():
     require(abs(q-4*delta*k0*math.sinh(delta))<1e-14 and q>0,
             "thermal background power in units of Theta")
     report["background_dissipation_per_Theta_per_center"] = q
+    # For the stated stationary symmetric rate ansatz and fixed reference,
+    # AM-GM bounds every nonzero-response dissipation by its zero-source value.
+    # Test both drive signs, the gate-off case, and varied u and w.
+    q_checks = 0
+    max_excess = -math.inf
+    min_excess = math.inf
+    min_power = math.inf
+    entropy_checks = 0
+    min_sigma = math.inf
+    identity_error = 0.
+    stationary_entropy_error = 0.
+    drive_off_nonstationary_sigma = 0.
+    for u in (0., .1, 1., 5.):
+        for w in (-4., -1., 0., 1., 4.):
+            for beta in (-.4, 0., .8):
+                for delta in (-1.2, 0., .65):
+                    p_stat, summed, jplus = direct_rates(u, w, beta, delta, k0)
+                    background = 4*delta*k0*math.sinh(delta)
+                    lower = 4*k0*math.sqrt(math.cosh(delta)**2
+                                            + math.sinh(beta*u)**2)
+                    power = 4*delta*jplus  # divide physical power by Theta
+                    excess = power-background
+                    require(summed+1e-12 >= lower and power >= -1e-12
+                            and excess <= 1e-12,
+                            "stationary rate sum and background power bound")
+                    max_excess = max(max_excess, excess)
+                    min_excess = min(min_excess, excess)
+                    min_power = min(min_power, power)
+                    q_checks += 1
+                    # Evaluate actual instantaneous probability currents; p
+                    # need not be the instantaneous target under modulation.
+                    for p_now in (.05,.2,.5,.8,.95,p_stat):
+                        sigma = 0.
+                        current_sum = 0.
+                        entropy_flow = 0.
+                        for channel in (-1,1):
+                            kp = k0*math.exp(channel*beta*u+w/2+channel*delta)
+                            km = k0*math.exp(channel*beta*u-w/2-channel*delta)
+                            x, y = kp*(1-p_now), km*p_now
+                            current = x-y
+                            sigma += current*math.log(x/y)
+                            current_sum += current
+                            entropy_flow += current*(w+2*channel*delta)
+                        d_entropy = current_sum*math.log((1-p_now)/p_now)
+                        error = abs(sigma-(d_entropy+entropy_flow))
+                        require(sigma >= -1e-12 and error <= 1e-11,
+                                "nonstationary Markov entropy identity")
+                        min_sigma = min(min_sigma, sigma)
+                        identity_error = max(identity_error,error)
+                        entropy_checks += 1
+                        if p_now == p_stat:
+                            stationary_entropy_error = max(
+                                stationary_entropy_error,abs(sigma-power))
+                            require(abs(sigma-power)<1e-11,
+                                    "stationary entropy/power identity")
+                        elif delta == 0:
+                            drive_off_nonstationary_sigma = max(
+                                drive_off_nonstationary_sigma,sigma)
+    require(min_excess < -1e-3 and drive_off_nonstationary_sigma>0.,
+            "exercise reduced stationary and finite-rate drive-off cases")
+    report["stationary_background_bound"] = {
+        "cases":q_checks,"max_excess_per_Theta":max_excess,
+        "min_excess_per_Theta":min_excess,
+        "min_stationary_power_per_Theta":min_power}
+    report["nonstationary_entropy"] = {
+        "cases":entropy_checks,"minimum_sigma_per_second":min_sigma,
+        "maximum_identity_error":identity_error,
+        "maximum_stationary_reduction_error":stationary_entropy_error,
+        "example_max_sigma_at_zero_affinity":drive_off_nonstationary_sigma}
+    # Explicit lag bound in a periodic analytic solution of the local
+    # affine population equation (synthetic target; not a material law).
+    rate, omega, amp = 2., .7, .2
+    bound = amp*omega/rate
+    lag = 0.
+    for i in range(128):
+        phase = 2*math.pi*i/128
+        target = .5+amp*math.cos(phase)
+        actual = .5+amp*(rate**2*math.cos(phase)
+                         +rate*omega*math.sin(phase))/(rate**2+omega**2)
+        lag=max(lag,abs(actual-target))
+    require(lag <= bound+1e-14 and lag>0.,
+            "local population lag bound")
+    report["analytic_periodic_lag"] = {
+        "max_sampled_absolute_lag":lag,"derivative_over_rate_bound":bound}
+    # Counterexample to extending the all-phase quasistatic null to every
+    # identical, time-asymmetric periodic waveform. Three equally long tag
+    # levels are shifted by a third of a cycle; use full matrix integral at
+    # a small source amplitude and compare the weak-limit analytic result.
+    q_kernel=.5
+    spacing=math.log(2.)
+    amplitude=.075
+    phase_pairs=[(0.,1.),(1.,2.),(2.,0.)]
+    values=[]
+    for a,b in phase_pairs:
+        st=[(-spacing/2,a,0.,1.),(spacing/2,b,0.,1.)]
+        values.append(force_midpoint(discrete(st,amplitude),breaks_for(st),dx=.005))
+    mean=sum(values)/3
+    coefficient=2*math.tanh(1.)*amplitude**5*q_kernel*(1-q_kernel)/(15*SQ6)
+    expected=-11*coefficient/4
+    require(mean < -1e-9 and abs(mean-expected)<abs(expected)*.01,
+            "time-asymmetric waveform counterexample")
+    report["quasistatic_time_asymmetric_waveform"] = {
+        "pairs":phase_pairs,"normalized_forces":values,
+        "cycle_average":mean,"leading_cycle_average":expected,
+        "relative_difference":abs(mean-expected)/abs(expected)}
     report["status"] = "PASS"
     print(json.dumps(report,indent=2))
 
