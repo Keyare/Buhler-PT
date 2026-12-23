@@ -1,10 +1,10 @@
-Source commit: 2bbc65381fa5064f9eddfa2b8e12fa0d4d15cef5
+Source commit: 43a29124aab80c1f7ef86b87116f987c9f9946f8
 pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)
 
 Buhler-PT3.51-main
-Pages:           11
+Pages:           12
 Page size:       612 x 792 pts (letter)
-File size:       380847 bytes
+File size:       403663 bytes
 
 Buhler-PT3.51-Supplement-A
 Pages:           2
@@ -15,6 +15,6 @@ Buhler-PT3.51-Supplement-B
 Pages:           2
 Page size:       612 x 792 pts (letter)
 File size:       253792 bytes
-f1a9cfdd6cedc32cee69d61dbf6cfb6b7b9a76a20c13a21920028be120913d0a  Buhler-PT3.51-Supplement-A.pdf
-a932c3a8dd7cb99504dc4a25e91d1f7aaa3229d3e5612666980fb4cd72bb34e9  Buhler-PT3.51-Supplement-B.pdf
-daf1cbafd400ba1291a24641c8efce826194e358054eb8b2f10ae40b39445f80  Buhler-PT3.51-main.pdf
+408397cbb8261a1de07fde9cbf58c27514bad7a4952b97cc99371fc29062d31b  Buhler-PT3.51-Supplement-A.pdf
+1b3a9961e2a6d9a1a2a3f8c8cd3486575d53bcb16b19c7d9cf5a566b75883b1f  Buhler-PT3.51-Supplement-B.pdf
+a33d768c94e0271495ed6e51f2d76a5e7d000e83c42be70317d7c58909ea27a1  Buhler-PT3.51-main.pdf
