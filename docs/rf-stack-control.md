@@ -35,7 +35,7 @@ The grouping and dimensionless response-site positions in this supplement follow
 Let the local electric field component relevant to the postulated tag be
 
 $$
-E_i(t)=E_{i,0}+\operatorname{Re}\{\widetilde E_i(\omega)e^{i\omega t}\}
+E_i(t)=E_{i,0}+\mathrm{Re}\{\widetilde E_i(\omega)e^{i\omega t}\}
        =E_{i,0}+E_{i,1}\cos(\omega t+\phi_i).
 $$
 
@@ -95,7 +95,7 @@ Retain the core tensor construction, for fixed source positions $z_i$. Time $t$ 
 $$
 H(z,t)=A_0\sum_i e^{-|z-z_i|/\ell}\left[D_i+t_i(t)P\right],
 \quad
-u=\tfrac12\operatorname{tr}(H^2),\quad
+u=\tfrac12\mathrm{tr}(H^2),\quad
 v=\det H,\quad w=Gv.
 $$
 
@@ -122,7 +122,7 @@ $$
 $$
 
 $$
-b(u)=2\operatorname{atanh}[\tanh(\beta u)\tanh\delta],\qquad
+b(u)=2\mathrm{atanh}[\tanh(\beta u)\tanh\delta],\qquad
 p_*(z,t)=\frac{1}{1+e^{-[w(z,t)+b(u(z,t))]}}.
 $$
 
@@ -158,7 +158,7 @@ where $T=2\pi/\omega$. For slowly varying excitation, substitute $p=p_*$ and ave
 Write a steady state with subscript 0 and let a small dimensionless amplitude $\epsilon$ multiply the first harmonic. For example,
 
 $$
-w=w_0+\epsilon\operatorname{Re}[\widehat w e^{i\omega t}]
+w=w_0+\epsilon\mathrm{Re}[\widehat w e^{i\omega t}]
 +\epsilon^2 w_{2,0}+\text{second harmonics}+\cdots .
 $$
 
@@ -190,7 +190,7 @@ Averaging the second-order population equation yields
 
 $$
 p_{2,0}=p_{*,2,0}+\frac{1}{2\kappa_0}
-\operatorname{Re}\left[\widehat\kappa(\widehat p_*-\widehat p)^*\right].
+\mathrm{Re}\left[\widehat\kappa(\widehat p_*-\widehat p)^*\right].
 $$
 
 Thus the first nonzero mean change from a zero-mean small modulation is generally quadratic:
@@ -198,7 +198,7 @@ Thus the first nonzero mean change from a zero-mean small modulation is generall
 $$
 \Delta\overline{\mathcal F}=-\epsilon^2\int dz
 \left[p_{2,0}\partial_z w_0+p_0\partial_z w_{2,0}
-+\tfrac12\operatorname{Re}\left(\widehat p(\partial_z\widehat w)^*\right)\right]+O(\epsilon^3).
++\tfrac12\mathrm{Re}\left(\widehat p(\partial_z\widehat w)^*\right)\right]+O(\epsilon^3).
 $$
 
 The terms distinguish a shifted average state, a shifted average gap, and phase-sensitive correlations. A positive result is not guaranteed; the integrand can have either sign. The often-cited phase lag by itself is not sufficient evidence of enhancement. For large modulation depth the full time-dependent numerical integral, rather than this truncated expansion, must be used.

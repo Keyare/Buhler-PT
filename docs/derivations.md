@@ -35,7 +35,7 @@ Substituting the assumed rates,
 
 $$\frac{p_*}{1-p_*}=e^w\frac{\cosh(\beta u+\delta)}{\cosh(\beta u-\delta)}.$$
 
-Use $\cosh(x\pm y)=\cosh x\cosh y(1\pm\tanh x\tanh y)$ to obtain $b(u)=2\operatorname{atanh}[\tanh(\beta u)\tanh\delta]$; hence $p_*=\operatorname{logistic}(w+b)$.
+Use $\cosh(x\pm y)=\cosh x\cosh y(1\pm\tanh x\tanh y)$ to obtain $b(u)=2\mathrm{atanh}[\tanh(\beta u)\tanh\delta]$; hence $p_*=\mathrm{logistic}(w+b)$.
 
 The product of forward rates around the + forward / − backward cycle divided by the reverse product is $\exp(4\delta)$; its dimensionless affinity is $4\delta$. Conservation of population gives $J_+=-J_-$. Direct substitution gives $J_+=(k_+^+ k_-^- - k_+^- k_-^+)/(A_++A_-)=2k_0^2\sinh(2\delta)/(A_++A_-)$. With local detailed balance, entropy production in units of $k_B$ per center per second is $4\delta J_+\ge0$. At a canonical common thermal temperature the corresponding dissipation is $\Theta 4\delta J_+$. Other reservoirs or temperatures need an explicit thermodynamic interpretation rather than this single-temperature expression.
 
@@ -60,7 +60,7 @@ $$d\ln(1+e^{w+b})=p(dw+db).$$
 
 Thus $\oint p\,dw=-\oint p\,db$. If the drive or activity gate vanishes, $b$ is constant and both integrals vanish. If $w=w(u)$ only, $p$ also depends only on $u$ and the path integral of a single-valued function vanishes. A path followed and then retraced always has zero integral regardless of the gate.
 
-Since $0\le p\le1$ and $\oint db=0$, subtract 1/2 from $p$ to establish the general dimensionless bound $|\mathcal F|\le\frac12\operatorname{TV}(b)$, where TV is total variation along the path. For a simple once-traversed loop in $(b,w)$, apply Stokes and integrate $p(1-p)$ over $w$, which integrates to at most 1 at fixed $b$. Then $|\mathcal F|\le\max b-\min b\le2|\delta|$ for $u\ge0$ and fixed $\beta,\delta$. This simple-loop bound is not a general multiple-winding bound.
+Since $0\le p\le1$ and $\oint db=0$, subtract 1/2 from $p$ to establish the general dimensionless bound $|\mathcal F|\le\frac12\mathrm{TV}(b)$, where TV is total variation along the path. For a simple once-traversed loop in $(b,w)$, apply Stokes and integrate $p(1-p)$ over $w$, which integrates to at most 1 at fixed $b$. Then $|\mathcal F|\le\max b-\min b\le2|\delta|$ for $u\ge0$ and fixed $\beta,\delta$. This simple-loop bound is not a general multiple-winding bound.
 
 Under a complete mirror $H(z)\mapsto H(-z)$, the oriented path reverses, yielding $\mathcal F_{\rm mirror}=-\mathcal F$. For common rotations $H\mapsto RHR^\mathsf T$, the invariants are identical. Voltage reversal alone need not be a mirror. These statements assume the bath, density, supports, and gate transform as specified.
 

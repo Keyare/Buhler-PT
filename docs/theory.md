@@ -76,8 +76,8 @@ These assumptions describe an open system. They expressly exclude deriving a per
 Use two orthonormal traceless tensors
 
 $$
-D=\frac{\operatorname{diag}(1,-1,0)}{\sqrt2},\quad
-P=\frac{\operatorname{diag}(-1,-1,2)}{\sqrt6}.
+D=\frac{\mathrm{diag}(1,-1,0)}{\sqrt2},\quad
+P=\frac{\mathrm{diag}(-1,-1,2)}{\sqrt6}.
 $$
 
 For individual response sites centered at $z_i$, let $R_z(\psi_i)$ rotate the local transverse axes about the longitudinal axis. Define
@@ -92,7 +92,7 @@ The exponential is a simple finite-range response kernel. Other measured kernels
 
 The two invariant controls are
 
-$$u=\tfrac12\operatorname{tr}H^2,\qquad v=\tfrac13\operatorname{tr}H^3=\det H.$$
+$$u=\tfrac12\mathrm{tr}H^2,\qquad v=\tfrac13\mathrm{tr}H^3=\det H.$$
 
 They describe squared tensor magnitude and distribution of its three eigenvalues. Tensor symmetry implies $u\geq0$ and $27v^2\leq4u^3$. Consequently an arbitrary loop in $(u,v)$ may not correspond to a physically realizable $H$; all numerical examples are generated from actual traceless tensors.
 
@@ -119,7 +119,7 @@ With $\dot p=\sum_a[k_a^+(1-p)-k_a^-p]$, the stationary probability and the rela
 
 $$
 p=\frac{1}{1+e^{-(w+b(u))}},\quad
-b(u)=2\operatorname{atanh}[\tanh(\beta u)\tanh\delta],\quad
+b(u)=2\mathrm{atanh}[\tanh(\beta u)\tanh\delta],\quad
 \tau_p=(\sum_a(k_a^++k_a^-))^{-1}.
 $$
 
@@ -265,11 +265,11 @@ These properties specify the effective behavior of PT3.51 and its conditions of 
 
 - **Coupling to retained electrical states.** It must respond to spatially distributed polarization-bound charge and/or injected trapped charge through a physical, material-dependent coupling operator. The actual mechanisms for these distinct charge populations must be resolved; a dependence on terminal voltage, net charge or stored energy alone is insufficient. In the present constitutive ansatz the calibrated local tag is $t_i=\chi_i(E_i/E_*)^2$: a candidate must derive or independently verify this even-in-field dependence and the separate response to retained versus applied field.
 
-- **Effective tensor response and two independent invariants.** The interaction must admit an effective symmetric traceless rank-two material-response tensor $H$ with independent invariants $u=\operatorname{tr}(H^2)/2$ and $v=\operatorname{tr}(H^3)/3$. It must retain information about relative material axes, eigenvalues and spatial order. The carrier itself need not be a fundamental tensor field: a scalar, vector, collective excitation, or multicomponent field is admissible if its derived effective coupling has the required structure.
+- **Effective tensor response and two independent invariants.** The interaction must admit an effective symmetric traceless rank-two material-response tensor $H$ with independent invariants $u=\mathrm{tr}(H^2)/2$ and $v=\mathrm{tr}(H^3)/3$. It must retain information about relative material axes, eigenvalues and spatial order. The carrier itself need not be a fundamental tensor field: a scalar, vector, collective excitation, or multicomponent field is admissible if its derived effective coupling has the required structure.
 
 - **Internal states and complementary transition pathways.** The candidate must provide at least two distinguishable effective sectors with conditional partition functions or an equivalent coarse-grained state variable, and at least two distinguishable transition channels with forward and reverse processes (or a demonstrably equivalent nonequilibrium mechanism). For the specified realization all four rates must be positive and measurable, with effective channel log-ratio $w+2a\delta$ and cycle affinity $4\delta$. Two separate fundamental fields are not required.
 
-- **Independent energy-gap and kinetic responses.** The sector free-energy contrast must depend on the charge-sensitive tensor through $w\simeq Gv$ in the leading branch, while the relative channel activity must depend independently on $u$ through $b(u)=2\operatorname{atanh}[\tanh(\beta u)\tanh\delta]$. A candidate in which both responses reduce to one retraced scalar state variable cannot produce the proposed stationary circulation. Measure the gap and kinetic gate separately (see [1–3,13]).
+- **Independent energy-gap and kinetic responses.** The sector free-energy contrast must depend on the charge-sensitive tensor through $w\simeq Gv$ in the leading branch, while the relative channel activity must depend independently on $u$ through $b(u)=2\mathrm{atanh}[\tanh(\beta u)\tanh\delta]$. A candidate in which both responses reduce to one retraced scalar state variable cannot produce the proposed stationary circulation. Measure the gap and kinetic gate separately (see [1–3,13]).
 
 - **Nonequilibrium activity and energy supply.** A sustained nonequilibrium affinity $\delta\ne0$ and nonzero gate response $\beta$ must be physically realizable and maintained against dissipation. Identify the drive, its source, replenishment, losses and entropy production. At equilibrium or when the gate is insensitive, the model predicts zero stationary loop force. Retained charge may control coupling but is not automatically a sustained energy source.
 

@@ -6,7 +6,7 @@ This document preserves the spin-operator calculation as an illustrative mathema
 
 ## 1. Illustrative rank-two operator
 
-Consider two mathematical sectors defined by identical spin-$j$ manifolds with dimensionless generators $J_k$ and coupling $K_j=H_{kl}\{J_k,J_l\}/2$. The restricted Hamiltonian is $U_s=-s\Theta\lambda K_j$; the conditional partition is $Z_s=\operatorname{Tr}e^{s\lambda K_j}/(2j+1)$. No other splitting or anisotropy is included, and conditional thermal mixing is assumed.
+Consider two mathematical sectors defined by identical spin-$j$ manifolds with dimensionless generators $J_k$ and coupling $K_j=H_{kl}\{J_k,J_l\}/2$. The restricted Hamiltonian is $U_s=-s\Theta\lambda K_j$; the conditional partition is $Z_s=\mathrm{Tr}e^{s\lambda K_j}/(2j+1)$. No other splitting or anisotropy is included, and conditional thermal mixing is assumed.
 
 Let $Q=j(j+1)$. Normalized trace moments are
 
@@ -28,7 +28,7 @@ Equivalently the remainder is fifth order in the matrix coupling $\lambda K_j$ f
 
 ![Quantum trace-derived coefficient](figures/spin.svg)
 
-For unequal positive strengths $\lambda_+,\lambda_-$, with $Z_+=\operatorname{Tr}e^{\lambda_+K}/(2j+1)$ and $Z_-=\operatorname{Tr}e^{-\lambda_-K}/(2j+1)$,
+For unequal positive strengths $\lambda_+,\lambda_-$, with $Z_+=\mathrm{Tr}e^{\lambda_+K}/(2j+1)$ and $Z_-=\mathrm{Tr}e^{-\lambda_-K}/(2j+1)$,
 
 $$w=(\lambda_+^2-\lambda_-^2)\langle K^2\rangle/2+(\lambda_+^3+\lambda_-^3)\langle K^3\rangle/6+O(\|H\|^4).$$
 
@@ -38,7 +38,7 @@ These are identities for the stipulated operator, not evidence of a field with t
 
 ## 2. Trace derivation and exact identities
 
-In a pure spin-$j$ representation set $Q=j(j+1)$ and $K=\sum H_{kl}\{J_k,J_l\}/2$. For diagonal traceless $H$, scalar traces of $K^2,K^3$ are rotationally invariant homogeneous polynomials of degree two and three, respectively. Those degrees admit only $u$ and $v$, so evaluate on $H=\operatorname{diag}(-a,-a,2a)$. Then $K=a(3J_z^2-Q)$, $u=3a^2$, $v=2a^3$. For $m=-j,\dots,j$,
+In a pure spin-$j$ representation set $Q=j(j+1)$ and $K=\sum H_{kl}\{J_k,J_l\}/2$. For diagonal traceless $H$, scalar traces of $K^2,K^3$ are rotationally invariant homogeneous polynomials of degree two and three, respectively. Those degrees admit only $u$ and $v$, so evaluate on $H=\mathrm{diag}(-a,-a,2a)$. Then $K=a(3J_z^2-Q)$, $u=3a^2$, $v=2a^3$. For $m=-j,\dots,j$,
 
 $$\langle m^2\rangle=Q/3,\quad\langle m^4\rangle=Q(3Q-1)/15,\quad
 \langle m^6\rangle=Q(3Q^2-3Q+1)/21.$$
