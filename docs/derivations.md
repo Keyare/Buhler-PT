@@ -19,7 +19,7 @@ In the ideal capacitor alone, summing all internal material and electrode forces
 
 ## 2. Tensor invariants
 
-Write $`a_i=A_0e^{-|z-z_i|/\ell}`$ and let $`R e^{2i\bar\psi}=\sum_i a_ie^{2i\psi_i}`$. In a rotated transverse basis with axes $`\bar\psi`$, the sum of the $`D_i`$ terms is diagonal with entries $`(R/\sqrt2,-R/\sqrt2,0)`$. Adding the $`P`$ term gives eigenvalues
+Write $`a_i=A_0\nu_i e^{-|z-z_i|/\ell}`$ and let $`R e^{2i\bar\psi}=\sum_i a_ie^{2i\psi_i}`$. In a rotated transverse basis with axes $`\bar\psi`$, the sum of the $`D_i`$ terms is diagonal with entries $`(R/\sqrt2,-R/\sqrt2,0)`$. Adding the $`P`$ term gives eigenvalues
 
 ```math
 h_1=R/\sqrt2-Y/\sqrt6,\quad h_2=-R/\sqrt2-Y/\sqrt6,\quad h_3=2Y/\sqrt6.
@@ -28,6 +28,20 @@ h_1=R/\sqrt2-Y/\sqrt6,\quad h_2=-R/\sqrt2-Y/\sqrt6,\quad h_3=2Y/\sqrt6.
 Their sum is zero. Squaring and summing gives $`u=(R^2+Y^2)/2`$. Their product equals the cubic trace divided by three and gives $`v=Y(Y^2-3R^2)/(3\sqrt6)`$. The characteristic polynomial is $`h^3-uh-v`$. Its discriminant is $`4u^3-27v^2\ge0`$ because all eigenvalues are real. This fixes the allowed invariant region.
 
 This derivation shows why a common transverse rotation leaves both invariants fixed and why only doubled relative axis angles appear. The material ansatz itself remains a postulate.
+
+### 2.1 Weight normalization and resolution
+
+For a fixed physical site with weight $`\nu_i`$, a replacement by co-located subelements with identical tag and axes and weights $`\nu_{ij}`$ satisfying $`\sum_j\nu_{ij}=\nu_i`$ leaves every term of $`H(z)`$ unchanged by linearity. All subsequent nonlinear invariants, populations and forces are therefore unchanged. This is a distinct test from convergence of the spatial force integral.
+
+In a continuous interval with an integrable, nonnegative site-weight density $`n_s`$, choose cell weights $`\nu_i=\int_{C_i}n_s(z')dz'`$. With a vanishing maximum cell diameter and a continuous response profile (or piecewise-continuous profiles with cells split at their discontinuities), the weighted sum converges to the integral
+
+```math
+H(z)=A_0\int n_s(z')K(z-z')\left[D(z')+t(z')P\right]dz'.
+```
+
+For the bounded continuous exponential kernel, this is the ordinary weighted Riemann-sum limit for a fixed physical response density. The nonlinear maps $`u,v,w,p`$ are continuous on any bounded finite response interval. Force convergence additionally requires convergence of the spatial integration, including the endpoints and kernel derivative at the site locations; an independent numerical test is supplied below. Equal unit weights are appropriate for the original finite set of distinct model sites, not for arbitrary mesh refinement.
+
+The overall normalization is not separately identifiable from the model force: replacing $`A_0,G,\beta`$ by $`cA_0,G/c^3,\beta/c^2`$ gives $`u\mapsto c^2u`$ and $`v\mapsto c^3v`$, so $`w`$, $`\beta u`$, all rates and the full loop integral are unchanged. This is an exact parameter equivalence within the ansatz for $`c>0`$. Calibration must fix the reference tensor scale or use the identifiable combinations; the analogous freedoms in site weight and reference electric field are described in the theory.
 
 ## 3. Stationary probability and thermodynamic drive
 
@@ -47,11 +61,17 @@ Use $`\cosh(x\pm y)=\cosh x\cosh y(1\pm\tanh x\tanh y)`$ to obtain $`b(u)=2\math
 
 The product of forward rates around the + forward / − backward cycle divided by the reverse product is $`\exp(4\delta)`$; its dimensionless affinity is $`4\delta`$. Conservation of population gives $`J_+=-J_-`$. Direct substitution gives $`J_+=(k_+^+ k_-^- - k_+^- k_-^+)/(A_++A_-)=2k_0^2\sinh(2\delta)/(A_++A_-)`$. With local detailed balance, entropy production in units of $`k_B`$ per center per second is $`4\delta J_+\ge0`$. At a canonical common thermal temperature the corresponding dissipation is $`\Theta 4\delta J_+`$. Other reservoirs or temperatures need an explicit thermodynamic interpretation rather than this single-temperature expression.
 
-The form is a concrete two-channel realization, informed by independent work on nonequilibrium statistical forces and stochastic thermodynamics [1–3]. The existence of these rate channels for a particular material or carrier is not derived.
+The form is a concrete two-channel realization, informed by independent work on nonequilibrium statistical forces and stochastic thermodynamics [1–3]. The existence of these rate channels for a particular material or carrier is not derived. At $`H=0`$, the sum of the four rates is $`4k_0\cosh\delta`$. Direct substitution gives $`J_+^{(0)}=k_0\sinh\delta`$ and, for the thermal interpretation,
+
+```math
+q_0=4\Theta\delta k_0\sinh\delta.
+```
+
+This is positive for a nonzero drive; total thermal dissipation would diverge if the uniform population and drive were taken literally throughout infinite space. The localized source-induced excess $`q(H)-q_0`$ is a different quantity. With the specified exponentially decaying tensor and fixed finite coefficients, it decays to zero; the total active drive still needs finite-volume or explicit background accounting. See [theory Section 10.1](theory.md#101-finite-interaction-region-and-background-power).
 
 ## 4. Statistical-force sign, exact nulls, and bounds
 
-For a slowly translated source at coordinate $`X`$ and a bath coordinate $`x`$, $`z=x-X`$ and $`\partial_X=-\partial_z`$. The generalized force on the source from one center in sector $`s`$ is $`-\partial_X U_s=-\Theta\partial_z\ln Z_s`$. Weight this by the stationary populations $`p`$ and $`1-p`$. Under uniform density and equal exterior endpoints:
+For a slowly translated source at coordinate $`X`$ and a bath coordinate $`x`$, $`z=x-X`$ and $`\partial_X=-\partial_z`$. The generalized force on the source from one center in sector $`s`$ is $`-\partial_X U_s=-\Theta\partial_z\ln Z_s`$. Weight this by the stationary populations $`p`$ and $`1-p`$. This derives the assumed conditional generalized force, not an identity guaranteeing that every drive or source coupling has no additional contribution. Under uniform density and equal exterior endpoints:
 
 ```math
 F=-\rho_{\rm ext}\Theta A\int \partial_z\ln Z_-\,dz
@@ -82,7 +102,7 @@ Under a complete mirror $`H(z)\mapsto H(-z)`$, the oriented path reverses, yield
 
 ## 5. Weak-amplitude two-site expression
 
-Take equal transverse axes, $`a=A_0e^{-|z-z_1|/\ell}`$, $`c=A_0e^{-|z-z_2|/\ell}`$, $`R=a+c`$, $`Y=t_1a+t_2c`$. Then $`u=(R^2+Y^2)/2`$ is homogeneous of degree 2 in $`(a,c)`$ and $`v=Y(Y^2-3R^2)/(3\sqrt6)`$ is of degree 3. The leading $`w=Gv`$ model has
+Take equal transverse axes, unit site weights, $`a=A_0e^{-|z-z_1|/\ell}`$, $`c=A_0e^{-|z-z_2|/\ell}`$, $`R=a+c`$, $`Y=t_1a+t_2c`$. Then $`u=(R^2+Y^2)/2`$ is homogeneous of degree 2 in $`(a,c)`$ and $`v=Y(Y^2-3R^2)/(3\sqrt6)`$ is of degree 3. The leading $`w=Gv`$ model has
 
 ```math
 b=2\beta u\tanh\delta+O(u^3),\qquad p=1/2+(Gv+b)/4+O((Gv+b)^3).
@@ -194,4 +214,8 @@ It holds for common signed spectral weights and unchanged attenuation between ga
 
 The [Python program](../reproduce.py) uses explicit formulas and fixed synthetic inputs, not optimized fits. It truncates spatial integration after sixteen decay lengths, uses composite trapezoidal evaluation of $`-\int p\,dw`$, and separately compares grid sizes, weak-amplitude limits, rate identities, and exact sign/null predictions. In exact arithmetic a retraced profile has zero; floating-point residuals are kept in the output to avoid presenting numerical roundoff as force. The figures regenerate from the CSV tables.
 
-For an independent audit, compute the invariants directly from the actual 3×3 tensor rather than the invariant shortcut, increase interval count and exterior margin, and compare with an alternative implementation of $`\oint w\,dp`$. Any agreement demonstrates mathematical equivalence under the postulates only. A physical claim requires the independent measurements specified in the [validation manual](validation.md).
+The separate [matrix-based verification](../scripts/verify_model_structure.py) constructs real 3×3 tensors independently of the original implementation, checks the analytic invariant formulas and physical-weight normalization, compares quadrature forms, and evaluates spatial refinement of a fixed continuum weight profile. Run it with Python 3.10+ from the repository root:
+
+    python scripts/verify_model_structure.py
+
+This structural test uses only synthetic inputs and does not modify the original verification results. Agreement demonstrates mathematical equivalence under the postulates only. A physical claim requires the independent measurements specified in the [validation manual](validation.md).

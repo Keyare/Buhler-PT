@@ -46,6 +46,8 @@ Nonequilibrium statistical forces and their sensitivity to transition-path kinet
 | $`u,v`$ | Quadratic and cubic invariants of $`H`$ | 1 |
 | $`t_i,\chi_i`$ | Layer response tag and coupling coefficient | 1 |
 | $`A_0,\ell`$ | Tensor-source amplitude and spatial overlap length | 1, m |
+| $`\nu_i`$ | Independently defined weight of physical response site or integrated response element | 1 |
+| $`n_s(z)`$ | Response-site weight density in a longitudinal continuum description | m⁻¹ |
 | $`\rho_{\rm ext}`$ | Number density of interacting external centers | m⁻³ |
 | $`\Theta`$ | Energy scale per center; $`k_BT`$ for the canonical thermal branch | J |
 | $`w,b`$ | Dimensionless free-energy difference and activity gate | 1 |
@@ -63,11 +65,11 @@ Density times energy has pressure units; $`\rho_{\rm ext}\Theta A`$ has force un
 
 P1. The material produces, or modulates, a local coupling tensor $`H(z)`$ acting on an external population with two internal sectors. No established identity of that population is assumed.
 
-P2. The dimensionless material response has a structural transverse contribution and a charge-sensitive contribution. The latter is initially taken even in calibrated local electric field. The form, coefficients, and range are hypotheses, not consequences of Maxwell's equations.
+P2. The dimensionless material response has a structural transverse contribution and a charge-sensitive contribution. The latter is initially taken even in calibrated local electric field. The form, coefficients, physical site weights, and range are hypotheses; the material mapping must be derived or independently calibrated.
 
 P3. At each location the external sectors have a free-energy difference $`w(H)`$; they are mixed internally sufficiently rapidly to define that difference. Their inter-sector population is maintained by two labeled transition channels at an independently controllable nonzero affinity.
 
-P4. The external population is not simply a component co-moving with the isolated source. Its opposite momentum and the energy required to maintain its drive have to be identified. In the simplest limit the density and energy scale are uniform, endpoints far from the source agree, and the environment reaches stationarity faster than the source traverses its interaction length.
+P4. The external population is not simply a component co-moving with the isolated source. Its opposite momentum and the energy required to maintain its drive have to be identified. In the simplest force calculation the density and energy scale are uniform over the interaction region, endpoints far from the source agree, and the environment reaches stationarity faster than the source traverses its interaction length. This idealization does not imply an infinite physically driven reservoir; Section 10 specifies the finite-volume or background-subtracted accounting needed.
 
 These assumptions describe an open system. They expressly exclude deriving a persistent force on an isolated, complete static electromagnetic assembly from its internal field energy alone.
 
@@ -85,8 +87,21 @@ For individual response sites centered at $`z_i`$, let $`R_z(\psi_i)`$ rotate th
 ```math
 D_i=R_z(\psi_i)DR_z(\psi_i)^\mathsf T,\quad
 t_i=\chi_i\left(\frac{E_i}{E_{\ast}}\right)^2,\quad
-H(z)=A_0\sum_i e^{-|z-z_i|/\ell}(D_i+t_iP).
+H(z)=A_0\sum_i \nu_i e^{-|z-z_i|/\ell}(D_i+t_iP).
 ```
+
+### 4.1 Physical site weights and continuum limit
+
+The dimensionless nonnegative weight $`\nu_i`$ denotes a calibrated amount of physical response (for example an independently defined active interface or a calibrated integrated material element), **not** a freely chosen quadrature node or a physical plate counted by default. All existing unit-weight examples in this repository set $`\nu_i=1`$ per distinct mathematical response site. They are unchanged; they do not establish that a physical plate is one such site. When replacing a site by co-located subelements with the same $`D_i,t_i`$, their weights must sum to the original weight. The tensor is then exactly invariant under that bookkeeping operation.
+
+A continuous material-response profile can instead be represented by an independently calibrated longitudinal weight density $`n_s(z')`$ (m⁻¹):
+
+```math
+H(z)=A_0\int n_s(z')e^{-|z-z'|/\ell}
+\left[D(z')+t(z')P\right]\,dz'.
+```
+
+In a numerical partition of a fixed physical volume, use $`\nu_i=\int_{C_i}n_s(z')\,dz'`$ for cell $`C_i`$ and a representative $`D_i,t_i,z_i`$. Refinement then approximates a fixed integral instead of multiplying the source amplitude by the number of cells. A mixed set of discrete interfaces and continuously distributed response may be modeled by adding the corresponding terms. Allowing different relative weights represents a different physical preparation, not a change of computational resolution. The existence and spatial density of the response are hypotheses; a material model must determine them independently.
 
 The exponential is a simple finite-range response kernel. Other measured kernels may be evaluated as separate, preregistered variants. The coefficients $`\chi_i`$ are unknown and not determined by permittivity alone. Each electrical state $`E_i`$ must be reconstructed from the measured charge profile; it cannot generally be inferred from terminal voltage.
 
@@ -98,13 +113,19 @@ u=\tfrac12\mathrm{tr}H^2,\qquad v=\tfrac13\mathrm{tr}H^3=\det H.
 
 They describe squared tensor magnitude and distribution of its three eigenvalues. Tensor symmetry implies $`u\geq0`$ and $`27v^2\leq4u^3`$. Consequently an arbitrary loop in $`(u,v)`$ may not correspond to a physically realizable $`H`$; all numerical examples are generated from actual traceless tensors.
 
-If $`a_i=A_0e^{-|z-z_i|/\ell}`$, $`Y=\sum_i a_it_i`$ and $`R^2=\left|\sum_i a_i e^{2i\psi_i}\right|^2`$, the invariants have closed forms:
+If $`a_i=A_0\nu_i e^{-|z-z_i|/\ell}`$, $`Y=\sum_i a_it_i`$ and $`R^2=\left|\sum_i a_i e^{2i\psi_i}\right|^2`$, the invariants have closed forms:
 
 ```math
 u=(R^2+Y^2)/2,\qquad v=Y(Y^2-3R^2)/(3\sqrt6).
 ```
 
-For two layers, $`R^2=a_1^2+a_2^2+2a_1a_2\cos[2(\psi_2-\psi_1)]`$. This makes relative axes relevant while a common rotation is immaterial in this ideal geometry. An actual fixed transverse environment could break that symmetry.
+For two layers with these weighted amplitudes, $`R^2=a_1^2+a_2^2+2a_1a_2\cos[2(\psi_2-\psi_1)]`$. This makes relative axes relevant while a common rotation is immaterial in this ideal geometry. An actual fixed transverse environment could break that symmetry.
+
+### 4.2 Normalization and parameter identifiability
+
+For fixed relative site weights, tags and kernel, the transformation $`A_0\mapsto cA_0`$ with $`c>0`$ sends $`H\mapsto cH`$, $`u\mapsto c^2u`$ and $`v\mapsto c^3v`$. Under $`G\mapsto G/c^3`$ and $`\beta\mapsto\beta/c^2`$, both $`w`$ and $`\beta u`$ remain unchanged; therefore the rates, stationary population, local relaxation and normalized force are identical. Without an independent calibration fixing the scale of $`H`$ and total response weight, the model determines combinations such as $`GA_0^3`$ and $`\beta A_0^2`$, not the three coefficients separately. Rescaling all $`\nu_i`$ by a common factor and inversely rescaling $`A_0`$ is another normalization freedom. The tag law similarly determines $`\chi_i/E_{\ast}^2`$ unless the reference-field convention is fixed.
+
+Specify one reference material response and a reproducible tensor normalization before calibration; report the reference-field convention, relative weights and identifiable combinations, with uncertainties. The force scale also contains the product $`\rho_{\rm ext}\Theta A`$; force data by themselves cannot separately identify these factors. Independent measurements must support claims about each physical quantity. None should be selected after examining force data.
 
 ## 5. Driven two-state kinetics and the force law
 
@@ -127,7 +148,7 @@ b(u)=2\mathrm{atanh}[\tanh(\beta u)\tanh\delta],\quad
 \tau_p=(\sum_a(k_a^++k_a^-))^{-1}.
 ```
 
-For a uniform externally maintained population and fixed source profile translated by $`X`$, the mean force on the source is
+For a uniform externally maintained population and fixed source profile translated by $`X`$, **assuming that the conditional generalized force is the derivative of sector free energies and that any direct drive-related forces are absent or separately accounted for**, the mean modeled force on the source is
 
 ```math
 F=-\rho_{\rm ext}\Theta A\int_{-\infty}^{\infty}[\partial_z\ln Z_-+p\,\partial_z w]\,dz.
@@ -139,7 +160,7 @@ The first term integrates to zero for matched remote endpoints. Hence
 \boxed{\mathcal F=-\oint p\,dw}
 ```
 
-and the leading model becomes $`\mathcal F=-G\oint p\,dv`$. The loop is across space, not a claim of perpetual motion through a thermodynamic cycle. The sign is the force on the source in the declared coordinate; the environment and its sustaining equipment carry the opposite reaction in a complete balance. Boundary, density, gradient, and driving stresses need their own terms if the assumptions are relaxed.
+and the leading model becomes $`\mathcal F=-G\oint p\,dv`$. The loop is across space, not a cyclic mechanical work source. This is one modeled contribution to source force; reaction, direct effects of the sustaining drive and reservoir stresses need independent closure. The sign is the force on the source in the declared coordinate; the environment and its sustaining equipment carry the opposite reaction in a complete balance. Boundary, density, gradient, and driving stresses need their own terms if the assumptions are relaxed.
 
 ### Why two invariants matter
 
@@ -159,7 +180,7 @@ For the chosen rates, the stationary cycle current in channel + is
 J_+=-J_-=\frac{2k_0^2\sinh(2\delta)}{\sum_a(k_a^++k_a^-)},\qquad \dot Q_{\rm diss}/\mathrm{center}=4\Theta\delta J_+\geq0.
 ```
 
-The latter interpretation uses local detailed balance and a thermal energy scale. It is a cost of the hypothetical driven process, not an estimate of terminal electrical power. Rate normalization, active volume, and physical energy supply must be measured. A positive rate sum guarantees local population relaxation, not global reservoir stability.
+The latter interpretation uses local detailed balance and a thermal energy scale. It is a cost of the hypothetical driven process, not an estimate of terminal electrical power. Rate normalization, active volume, and physical energy supply must be measured. A positive rate sum guarantees local population relaxation, not global reservoir stability. For the driven branch, the rate cycle remains active at zero local material response; the uniform infinite-volume idealization therefore cannot simultaneously be used as a finite total power model (Section 10).
 
 ## 6. Trapped-charge depth, voltage, and retention
 
@@ -173,7 +194,7 @@ Gauss's law gives $`E_R/E_{\ast}=x+M+S/2`$ and $`E_L/E_{\ast}=x+M-S/2`$. The fix
 
 ### 6.1 Two-site approximation
 
-Take equal parallel material axes, equal $`\chi`$, two response sites separated by $`s`$, $`q=e^{-s/\ell}`$, $`y=x+M`$, $`D_q=1+10q+q^2`$, $`B=1/2+(1-q)^2/D_q`$, and
+Take equal parallel material axes, unit site weights, equal $`\chi`$, two response sites separated by $`s`$, $`q=e^{-s/\ell}`$, $`y=x+M`$, $`D_q=1+10q+q^2`$, $`B=1/2+(1-q)^2/D_q`$, and
 
 ```math
 K=\frac{4G\beta\tanh\delta\,A_0^5 q(1-q)D_q\chi}{15\sqrt6}.
@@ -211,7 +232,7 @@ Divide the film into five equal intervals; put four idealized trapped-charge she
 | B | 1, 3, 0, 2 | −3, −2, 1, 1, 3 | −2.01432 × 10⁻⁵ |
 | C | 3−√3, √3, √3, 3−√3 | −3, −√3, 0, √3, 3 | 0 |
 
-All fields sum to zero and their squares sum to 24; all sheet sets sum to 6 and have zero centered first moment. Endpoints and therefore electrode charges are equal; the electric-field energy for the ideal uniform dielectric is equal. Normalize field by $`\sqrt{24/5}`$, use five identical response sites spaced by $`\ell`$, and choose illustrative $`A_0=0.25`$, $`\chi_i=0.2`$, $`G=\beta=\delta=1`$. Neither the parameters nor the force are empirical.
+All fields sum to zero and their squares sum to 24; all sheet sets sum to 6 and have zero centered first moment. Endpoints and therefore electrode charges are equal; the electric-field energy for the ideal uniform dielectric is equal. Normalize field by $`\sqrt{24/5}`$, use five distinct unit-weight response sites spaced by $`\ell`$, and choose illustrative $`A_0=0.25`$, $`\chi_i=0.2`$, $`G=\beta=\delta=1`$. Neither the parameters nor the force are empirical.
 
 ![Matched synthetic field profiles](../figures/profiles.svg)
 
@@ -231,7 +252,7 @@ With common exponential decay of all trapped charge, $`\rho_t(z,t)=\rho_t(z,0)e^
 
 ## 7. Relative axes, spacing, charge ratio, and finite-frequency control
 
-For two unevenly prepared sites at $`z=\pm\ell/2`$, take $`t=(0.25,0.75)`$ and the same illustrative amplitude and gate parameters. Holding preparation fixed while rotating one transverse axis gives:
+For two unevenly prepared unit-weight sites at $`z=\pm\ell/2`$, take $`t=(0.25,0.75)`$ and the same illustrative amplitude and gate parameters. Holding preparation fixed while rotating one transverse axis gives:
 
 | Relative angle | $`\mathcal F\times10^6`$, cubic model |
 |---:|---:|
@@ -245,7 +266,7 @@ For two unevenly prepared sites at $`z=\pm\ell/2`$, take $`t=(0.25,0.75)`$ and t
 
 These example signs depend on coupling, overlap, and preparation. The invariance under common rotation (if environment isotropic), reversal of the relative angle, and rotation of either axis by 180° are stronger structural predictions. Exchange the two electrical weights with matched site geometry to test the mirror sign. A single stripe axis is head-tail symmetric and does not itself define forward thrust. Changing spacing can change overlap and may change the sign; it is not a universal monotonic amplifier.
 
-For two independently addressed identical cells with fixed total field energy and positive charge-magnitude ratio $`r=|q_2/q_1|\geq1`$, their tag difference scales as $`(r^2-1)/(r^2+1)`$ at weak response when the field-to-charge relation is common and linear. This approaches unity, so multiplying a tiny starting response can have a large ratio but cannot establish an arbitrarily large absolute force. Coherent cross-layer terms can prevent strict additivity; use the full tensor superposition and measure interaction range. No power or efficiency gain is established.
+For two independently addressed identical cells with fixed total field energy and positive charge-magnitude ratio $`r=|q_2/q_1|\geq1`$, their tag difference scales as $`(r^2-1)/(r^2+1)`$ at weak response when the field-to-charge relation is common and linear. This approaches unity, so multiplying a tiny starting response can have a large ratio but cannot establish an arbitrarily large absolute force. Coherent cross-layer terms can prevent strict additivity; use the full weighted tensor superposition and measure interaction range. Changing physical site weights is distinct from refining the spatial quadrature. When many sites overlap, $`u`$ and $`v`$ can be large even if each site is weak. The cubic gap $`w=Gv`$ can be treated as a declared phenomenological gap throughout a numerical sweep, but its physical accuracy at large total response is not controlled by the weak-amplitude expansion. Quantify the realized invariant range and distinguish sensitivity to higher-order gap functions, weight uncertainty and saturation. No power or efficiency gain is established.
 
 ### Finite-frequency proposal
 
@@ -265,6 +286,27 @@ The physical identification of the interaction and the effective coefficient $`G
 
 The force prediction is in newtons only after independent values of $`\rho_{\rm ext},\Theta,A,H,w,b`$ and the actual environmental boundary conditions are known. Standard SI constants, including the fine-structure constant, may be taken from NIST/CODATA [14]; the model does not assign the electromagnetic fine-structure constant to any unknown coupling parameter. The effective active area is not necessarily the geometric area of each layer and must be defined before prediction. In the simple example that gives $`\mathcal F=2.01432\times10^{-5}`$, an explicitly hypothetical pressure scale of 1000 Pa and area of 0.01 m² would give $`F\approx0.0002014`$ N; neither pressure nor coupling is asserted to be available. Inverting a force measurement to obtain that scale and then calling it a prediction is circular.
 
+### 10.1 Finite interaction region and background power
+
+The infinite-line integral is a localized force idealization. It must not be interpreted as an assertion that an infinite bath can be driven at finite power. In the thermal branch, at $`H=0`$ one has $`u=w=0`$, the summed rate is $`4k_0\cosh\delta`$, and the stated current reduces to $`J_+^{(0)}=k_0\sinh\delta`$. Thus the background dissipation per center is
+
+```math
+q_0=4\Theta\delta k_0\sinh\delta.
+```
+
+For nonzero drive this is positive, even far from the source. Integrating over an infinite uniform driven bath would give divergent total dissipation, despite the finite localized force integral. A proposed realization must instead specify the finite active driven region, reservoir/support geometry, and boundary terms; its total instantaneous or cycle-averaged power includes the full driven volume and any replenishment. Alternatively, a **reference-subtracted local calculation** may quantify excess dissipation over the same driven environment with no source. In a finite reference volume $`V_d`$ with uniform $`\rho_{\rm ext}`$,
+
+```math
+\Delta Q(V_d)=\int_{V_d}\rho_{\rm ext}\left[q(H)-q_0\right]\,d^3x,
+\qquad q(H)=4\Theta\delta J_+(H).
+```
+
+For the stated exponentially localized source and fixed finite coefficients the excess integrand decays as the material response vanishes. This excess may have either sign. It is not the total drive power nor a measure of usable energy; the sustaining drive and reference state still require a physical budget. A candidate with different dynamics must derive its own dissipation and reference state.
+
+For a nonuniform but prescribed external population and energy scale, the same conditional sector-force ansatz at fixed environment would have a spatial weight $`\rho_{\rm ext}(z)\Theta(z)A`$ inside the integral; in general the baseline term $`\partial_z\ln Z_-`$ then does not cancel. Finite boundaries may also prevent a closed profile and exact nulls. Keep all applicable endpoint and weight terms rather than carrying over the uniform closed-loop formula. In a physically finite approximately uniform bath, verify that the material response is negligible near the boundaries and quantify truncation. Additional source-dependent environmental response or forces from the drive require their own derivation.
+
+### 10.2 Physical dynamical closure
+
 For finite regions, interaction-time, population transport, density response, and source motion, add an independently justified transport law. For a complete control volume,
 
 ```math
@@ -279,7 +321,7 @@ The mathematical model does not name the external carrier or give a constitutive
 
 ## 10a. The missing field or force: active research objective
 
-**We are still looking for the hidden field or force that will complete this theory.** PT3.51 currently predicts conditional interaction behavior but leaves the physical carrier and its dynamical field equations unresolved. The following properties describe the interaction for which a physical explanation is sought.
+**We are still looking for the hidden field or force that will complete this theory.** PT3.51 currently predicts conditional interaction behavior but leaves the physical carrier and its dynamical field equations unresolved. For actionable, mechanism-neutral screening questions and submission criteria see the [missing-field research guide](missing-field.md). The following properties describe the interaction for which a physical explanation is sought.
 
 ### Target effective properties of a viable physical completion
 
@@ -295,9 +337,9 @@ These properties specify the effective behavior of PT3.51 and its conditions of 
 
 - **Independent energy-gap and kinetic responses.** The sector free-energy contrast must depend on the charge-sensitive tensor through $`w\simeq Gv`$ in the leading branch, while the relative channel activity must depend independently on $`u`$ through $`b(u)=2\mathrm{atanh}[\tanh(\beta u)\tanh\delta]`$. A candidate in which both responses reduce to one retraced scalar state variable cannot produce the proposed stationary circulation. Measure the gap and kinetic gate separately (see [1–3,13]).
 
-- **Nonequilibrium activity and energy supply.** A sustained nonequilibrium affinity $`\delta\ne0`$ and nonzero gate response $`\beta`$ must be physically realizable and maintained against dissipation. Identify the drive, its source, replenishment, losses and entropy production. At equilibrium or when the gate is insensitive, the model predicts zero stationary loop force. Retained charge may control coupling but is not automatically a sustained energy source.
+- **Nonequilibrium activity and energy supply.** A sustained nonequilibrium affinity $`\delta\ne0`$ and nonzero gate response $`\beta`$ must be physically realizable and maintained against dissipation. Identify the drive, its source, replenishment, losses and entropy production, including the finite active region and background power rather than interpreting the infinite-line force integral as a power budget. At equilibrium or when the gate is insensitive, the model predicts zero stationary loop force. Retained charge may control coupling but is not automatically a sustained energy source.
 
-- **Spatial overlap and distinguishable internal charge order.** The interaction must have a measurable spatial response kernel and overlap length $`\ell`$ sufficient to distinguish the spatially ordered regions of the source and generate a non-retracing path in $`(u,w)`$. Derive the range, attenuation, coherence or correlation properties as applicable; the exponential kernel is an ansatz, not a requirement of every completion. The interaction must not average away the asymmetry responsible for the signed loop.
+- **Spatial overlap and distinguishable internal charge order.** The interaction must have a measurable spatial response kernel and overlap length $`\ell`$ sufficient to distinguish the spatially ordered regions of the source and generate a non-retracing path in $`(u,w)`$. Derive the range, attenuation, coherence or correlation properties as applicable; the exponential kernel is an ansatz, not a requirement of every completion. Specify physical site weights or a normalized continuum response density so that rediscretizing an unchanged material does not alter its predicted coupling. The interaction must not average away the asymmetry responsible for the signed loop.
 
 - **Directionality and symmetry.** The signed force must arise from the orientation/order of the prepared system relative to the coupled environment, not merely an unsigned electric pressure. It must reproduce the sign reversal on full spatial mirroring and the exact retraced-profile, equilibrium and gate-off nulls in the stated matched-boundary limit; common-axis rotation and head-tail axis symmetries apply when the environment respects the assumed isotropy. A fixed external directional background is not required, but any such background must be modeled.
 
@@ -320,6 +362,17 @@ These properties specify the effective behavior of PT3.51 and its conditions of 
 Ordinary nonreciprocal electromagnetic media at different temperatures can exchange momentum with separately supported objects in theory [10]. That is an example of a specific known field and its reaction, not a demonstration of PT3.51. A separately defined passive, near-equilibrium, same-mode comparator in [the appendix](derivations.md#8-separate-near-field-comparator) supplies a thermal-force capacity bound and an ideal layer-order null. It should be treated as a competing or calibration mechanism until the PT coupling is independently established. Do not identify heat transfer, optical directional contrast, or a local torque with an independently measured net linear force.
 
 ## 12. Discussion and conclusion: conditions for validation
+
+### What is assumed, what follows, and what remains untested
+
+| Status | Examples |
+|---|---|
+| Constitutive and dynamical assumptions | Material tensor and physical weights, spatial kernel, quadratic field tag, gap law, two-channel rates, generalized sector-force derivative, external population and regime of stationarity |
+| Mathematical consequences in the specified domain | Invariant identities and admissible region, stationary population, affinity, geometric force and symmetry/null identities, weak-amplitude expressions and conditional bounds, independence from arbitrary site subdivision at fixed weights |
+| Numerical illustrations | Synthetic charge profiles, relative-axis calculations, response curves, and native verification; these test the mathematics but not a physical carrier |
+| Open physical and empirical questions | Nature of the interaction, measurement of the tensor/site weights and gate, valid gap and kernel over the intended range, absolute scale, drive and background power, response/transport, external reaction and controlled tests |
+
+The [independent matrix and spatial-weight check](../scripts/verify_model_structure.py) supplies an alternative numerical test of the tensor and normalization identities. It does not establish the constitutive assumptions.
 
 The theory supplies a precise set of conditional predictions: loop-area dependence, equilibrium and mirror nulls, electrical state sensitivity beyond endpoint fields, and relative-axis and overlap dependence. It allows a single carrier with multiple internal states or nonlocal responses; multiple distinct fields are not a requirement.
 
