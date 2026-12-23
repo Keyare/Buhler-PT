@@ -3,19 +3,53 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,bm}
-\usepackage{booktabs}
+\usepackage{booktabs,array}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor,caption,titlesec,fancyhdr,enumitem}
+\definecolor{ptnavy}{HTML}{18354B}
+\definecolor{ptteal}{HTML}{126B78}
+\definecolor{ptink}{HTML}{192A35}
+\definecolor{ptline}{HTML}{B9C9D2}
+\color{ptink}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.28em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\titleformat{\section}{\Large\sffamily\bfseries\color{ptnavy}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ptnavy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .5ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .3ex minus .2ex}{.6ex}
+\captionsetup{font=small,labelfont={bf,sf,color=ptnavy},textfont=it,skip=8pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=5pt}
+\setlength{\abovecaptionskip}{8pt}
+\setlength{\belowcaptionskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ptnavy} PT3.51}
+\fancyhead[R]{\small\sffamily\color{ptteal} Research preprint}
+\fancyfoot[L]{\small\sffamily\color{ptnavy} Brad Hammerstron \enspace|\enspace 22 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ptnavy}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ptline}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\small\sffamily\color{ptnavy} Brad Hammerstron \enspace|\enspace Version 3.51}\fancyfoot[R]{\small\sffamily\bfseries\color{ptnavy}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pgfplotsset{every axis/.append style={axis line style={ptnavy},tick style={ptnavy},grid style={ptline!45},label style={font=\small},tick label style={font=\small},legend style={font=\small}}}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=ptteal,citecolor=ptteal,urlcolor=ptteal,pdfauthor={Brad Hammerstron}}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\atanh}{\operatorname{atanh}}
 \newcommand{\F}{\mathcal F}
 \newcommand{\logistic}{\operatorname{logistic}}
-\title{Buhler-PT3.51-bound-charge-model\\[0.35em]\large A conditional theory of spatial charge order and driven-medium momentum exchange}
-\author{Brad Hammerstron\\Independent researcher}
+\title{\sffamily\bfseries\color{ptnavy} Buhler-PT3.51-bound-charge-model\\[0.4em]\large\normalfont\color{ptink} A conditional theory of spatial charge order and driven-medium momentum exchange}
+\author{\sffamily\bfseries Brad Hammerstron\\[.25em]\small\normalfont Independent researcher}
 \date{22 December 2026 \quad (Version 3.51; preprint draft)}
 \begin{document}
 \maketitle
+\noindent{\color{ptteal}\rule{\linewidth}{1pt}}\par\vspace{.35em}
 
 \begin{abstract}
 A conditional statistical-force model is developed for a spatially prepared dielectric interacting with an independently driven environment. The starting point is Charles Buhler's publicly presented equations distinguishing applied and retained electrical contributions; the present construction is an independent extension, not a derivation or validation of those equations. A symmetric traceless material-response tensor supplies two invariants to a driven two-sector population. Under uniform-density, quasistatic, matched-boundary assumptions, the normalized source force equals a signed spatial loop integral. The effective free-energy gap is proportional to the cubic invariant. Numerical examples establish mathematical mirror and equilibrium nulls and exhibit responses to internal charge order and relative material axes at matched electrical readings. The physical carrier remains unidentified; the ongoing search is guided by explicit field-selection requirements for its coupling, kinetics, dynamics, drive, reaction, and absolute force scale. No experimental force measurements are used or fitted. A falsification protocol and deterministic numerical reproduction package accompany the proposal.
@@ -123,6 +157,7 @@ For identical sites with equal sinusoidal tag amplitudes and offsets, time refle
 \section{Numerical methods}
 All results use fixed illustrative inputs, not empirical observations or parameter fits. The supplied Python standard-library program constructs the material tensors through Eq.~\eqref{eq:inv}, integrates the spatial loop using the composite trapezoid rule, and uses outer padding of 16 overlap lengths. The program checks grid refinement, mirror and symmetry nulls, master-equation identities, two-face weak-amplitude convergence, and the retention inequality. All input constants and output tables are available alongside the program. Numerical agreement is a mathematical test of the model assumptions, not an empirical validation.
 
+\clearpage
 \section{Illustrative results}
 \subsection{Matched-charge profiles}
 Consider five equal intervals at zero applied bias. Four sheet charges (in consistent arbitrary units) give the field values in Table~\ref{tab:profiles}. The total sheet charge is 6, the centered first moment zero, the end fields \(-3,+3\), and the sum of squared fields 24 for every row. For a uniform dielectric, equal squared sums imply equal electrostatic field energy. The two-face model is a null in this example; the full interior model distinguishes A and B.
@@ -151,9 +186,9 @@ For this example \(A_0=0.25,\,\chi=0.2,\,G=\beta=\delta=1\); normalize the displ
 \begin{axis}[width=.88\linewidth,height=6cm,grid=major,
  xlabel={Normalized applied field \(x\)},ylabel={\(10^5\F\)},
  legend style={at={(0.03,0.97)},anchor=north west,draw=none,font=\small}]
-\addplot[blue!70!black,thick] coordinates {(-0.4000000,-9.817591) (-0.3600000,-8.780480) (-0.3200000,-7.693014) (-0.2800000,-6.562480) (-0.2400000,-5.395768) (-0.2000000,-4.199430) (-0.1600000,-2.979729) (-0.1200000,-1.742699) (-0.08000000,-0.4941957) (-0.04000000,0.7600431) (0.000000,2.014346) (0.04000000,3.263052) (0.08000000,4.500455) (0.1200000,5.720745) (0.1600000,6.917961) (0.2000000,8.085927) (0.2400000,9.218203) (0.2800000,10.30803) (0.3200000,11.34826) (0.3600000,12.33133) (0.4000000,13.24919)}; \addlegendentry{A}
-\addplot[red!75!black,dashed,thick] coordinates {(-0.4000000,-13.24919) (-0.3600000,-12.33133) (-0.3200000,-11.34826) (-0.2800000,-10.30803) (-0.2400000,-9.218203) (-0.2000000,-8.085927) (-0.1600000,-6.917961) (-0.1200000,-5.720745) (-0.08000000,-4.500455) (-0.04000000,-3.263052) (0.000000,-2.014346) (0.04000000,-0.7600431) (0.08000000,0.4941957) (0.1200000,1.742699) (0.1600000,2.979729) (0.2000000,4.199430) (0.2400000,5.395768) (0.2800000,6.562480) (0.3200000,7.693014) (0.3600000,8.780480) (0.4000000,9.817591)}; \addlegendentry{B}
-\addplot[green!45!black,dashdotted,thick] coordinates {(-0.4000000,-11.99842) (-0.3600000,-10.98456) (-0.3200000,-9.909625) (-0.2800000,-8.781702) (-0.2400000,-7.608419) (-0.2000000,-6.397005) (-0.1600000,-5.154343) (-0.1200000,-3.887026) (-0.08000000,-2.601422) (-0.04000000,-1.303721) (0.000000,-3.839801e-14) (0.04000000,1.303721) (0.08000000,2.601422) (0.1200000,3.887026) (0.1600000,5.154343) (0.2000000,6.397005) (0.2400000,7.608419) (0.2800000,8.781702) (0.3200000,9.909625) (0.3600000,10.98456) (0.4000000,11.99842)}; \addlegendentry{C}
+\addplot[ptteal,thick] coordinates {(-0.4000000,-9.817591) (-0.3600000,-8.780480) (-0.3200000,-7.693014) (-0.2800000,-6.562480) (-0.2400000,-5.395768) (-0.2000000,-4.199430) (-0.1600000,-2.979729) (-0.1200000,-1.742699) (-0.08000000,-0.4941957) (-0.04000000,0.7600431) (0.000000,2.014346) (0.04000000,3.263052) (0.08000000,4.500455) (0.1200000,5.720745) (0.1600000,6.917961) (0.2000000,8.085927) (0.2400000,9.218203) (0.2800000,10.30803) (0.3200000,11.34826) (0.3600000,12.33133) (0.4000000,13.24919)}; \addlegendentry{A}
+\addplot[ptnavy,dashed,thick] coordinates {(-0.4000000,-13.24919) (-0.3600000,-12.33133) (-0.3200000,-11.34826) (-0.2800000,-10.30803) (-0.2400000,-9.218203) (-0.2000000,-8.085927) (-0.1600000,-6.917961) (-0.1200000,-5.720745) (-0.08000000,-4.500455) (-0.04000000,-3.263052) (0.000000,-2.014346) (0.04000000,-0.7600431) (0.08000000,0.4941957) (0.1200000,1.742699) (0.1600000,2.979729) (0.2000000,4.199430) (0.2400000,5.395768) (0.2800000,6.562480) (0.3200000,7.693014) (0.3600000,8.780480) (0.4000000,9.817591)}; \addlegendentry{B}
+\addplot[green!40!black,dashdotted,thick] coordinates {(-0.4000000,-11.99842) (-0.3600000,-10.98456) (-0.3200000,-9.909625) (-0.2800000,-8.781702) (-0.2400000,-7.608419) (-0.2000000,-6.397005) (-0.1600000,-5.154343) (-0.1200000,-3.887026) (-0.08000000,-2.601422) (-0.04000000,-1.303721) (0.000000,-3.839801e-14) (0.04000000,1.303721) (0.08000000,2.601422) (0.1200000,3.887026) (0.1600000,5.154343) (0.2000000,6.397005) (0.2400000,7.608419) (0.2800000,8.781702) (0.3200000,9.909625) (0.3600000,10.98456) (0.4000000,11.99842)}; \addlegendentry{C}
 \end{axis}
 \end{tikzpicture}
 \caption{Normalized model force against applied field for the matched preparations in Table~\ref{tab:profiles}. C is the symmetry control only at zero bias. Synthetic numerical results.}
@@ -168,7 +203,7 @@ For two sites at \(\pm\ell/2\) with fixed tags \(0.25,0.75\) and the same illust
 \begin{tikzpicture}
 \begin{axis}[width=.88\linewidth,height=5.5cm,grid=major,
  xlabel={Relative material-axis angle (degrees)},ylabel={\(10^6\F\)},xmin=0,xmax=90]
-\addplot[blue!70!black,thick] coordinates {(0.000000,5.303087) (3.000000,5.239668) (6.000000,5.051957) (9.000000,4.747473) (12.00000,4.338397) (15.00000,3.841050) (18.00000,3.275202) (21.00000,2.663231) (24.00000,2.029178) (27.00000,1.397724) (30.00000,0.7931474) (33.00000,0.2383001) (36.00000,-0.2463529) (39.00000,-0.6435888) (42.00000,-0.9401382) (45.00000,-1.127223) (48.00000,-1.200898) (51.00000,-1.162178) (54.00000,-1.016948) (57.00000,-0.7756643) (60.00000,-0.4528484) (63.00000,-0.06641148) (66.00000,0.3631726) (69.00000,0.8138027) (72.00000,1.262754) (75.00000,1.687706) (78.00000,2.067750) (81.00000,2.384326) (84.00000,2.622059) (87.00000,2.769449) (90.00000,2.819381)};
+\addplot[ptteal,thick] coordinates {(0.000000,5.303087) (3.000000,5.239668) (6.000000,5.051957) (9.000000,4.747473) (12.00000,4.338397) (15.00000,3.841050) (18.00000,3.275202) (21.00000,2.663231) (24.00000,2.029178) (27.00000,1.397724) (30.00000,0.7931474) (33.00000,0.2383001) (36.00000,-0.2463529) (39.00000,-0.6435888) (42.00000,-0.9401382) (45.00000,-1.127223) (48.00000,-1.200898) (51.00000,-1.162178) (54.00000,-1.016948) (57.00000,-0.7756643) (60.00000,-0.4528484) (63.00000,-0.06641148) (66.00000,0.3631726) (69.00000,0.8138027) (72.00000,1.262754) (75.00000,1.687706) (78.00000,2.067750) (81.00000,2.384326) (84.00000,2.622059) (87.00000,2.769449) (90.00000,2.819381)};
 \addplot[gray,dashed] coordinates {(0,0)(90,0)};
 \end{axis}
 \end{tikzpicture}
@@ -186,7 +221,7 @@ A decisive physical test must identify a specific carrier and independently cali
 \centering\small
 \caption{Preregistered discriminators. Rejection conditions apply only after verifying the corresponding assumptions, adequate sensitivity and control of conventional effects.}
 \label{tab:tests}
-\begin{tabular}{p{.27\linewidth}p{.64\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}}
 \toprule
 Hypothesis & Independent measurement and falsification criterion\\
 \midrule

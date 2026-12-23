@@ -9,6 +9,8 @@ From the repository root:
     python --version
     python reproduce.py
 
+For a verification of the complete package, run `python scripts/verify_reproduction.py` from the repository root. See the [native execution report](../pdfs/python-verification.json) and [build record](../pdfs/README.md) for the successful rerun of the main and both optional supplementary calculations.
+
 Python 3.10 or newer; only the standard library is used. The program creates or overwrites its generated CSV, JSON and SVG outputs alongside itself, and raises an exception if an assertion fails. The published outputs were calculated using Python 3.12.10. No random seed is needed and no network or external dataset is accessed. Minor floating-point differences across platforms are expected.
 
 | File | Description |

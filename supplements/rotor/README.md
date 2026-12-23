@@ -2,7 +2,7 @@
 
 **Brad Hammerstron** · Independent researcher · PT3.51 mathematical supplement
 
-This document preserves the conditional rotor calculation as a mathematical example of how a cubic invariant with a linked fifth-order correction can arise. It makes no claim about the existence of orientable particles, a physical rotor mechanism, or the source of the PT3.51 interaction. The [main theory](../../docs/theory.md) uses its own effective gap law; none of the supplement's parameters or assumptions is required by it. A [standalone LaTeX source](partition.tex) is available.
+This document preserves the conditional rotor calculation as a mathematical example of how a cubic invariant with a linked fifth-order correction can arise. It makes no claim about the existence of orientable particles, a physical rotor mechanism, or the source of the PT3.51 interaction. The [main theory](../../docs/theory.md) uses its own effective gap law; none of the supplement's parameters or assumptions is required by it. A [compiled PDF](../../pdfs/Buhler-PT3.51-Supplement-A.pdf) and [standalone LaTeX source](partition.tex) are available.
 
 ## 1. Illustrative orientational partition
 

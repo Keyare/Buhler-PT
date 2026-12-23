@@ -1,0 +1,29 @@
+{
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "comparison": {
+    "relative_tolerance": 2e-08,
+    "absolute_tolerance": 2e-12
+  },
+  "jobs": [
+    {
+      "name": "core",
+      "script": "reproduce.py",
+      "passed": true,
+      "max_absolute_numeric_difference": 5.162537064506978e-14
+    },
+    {
+      "name": "orientational_partition",
+      "script": "supplements/rotor/reproduce_rotor.py",
+      "passed": true,
+      "max_absolute_numeric_difference": 8.402566836762613e-19
+    },
+    {
+      "name": "quantum_rank_two",
+      "script": "supplements/quantum/reproduce_quantum.py",
+      "passed": true,
+      "max_absolute_numeric_difference": 0.0
+    }
+  ],
+  "status": "PASS"
+}

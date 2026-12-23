@@ -2,7 +2,7 @@
 
 **Brad Hammerstron** · Independent researcher · PT3.51 mathematical supplement
 
-This document preserves the spin-operator calculation as an illustrative mathematical derivation of a cubic invariant, selection rules and exact nulls under specified assumptions. The [main theory](../../docs/theory.md) does not depend on the spin representation, Hamiltonian or coefficients defined here. This calculation is not a proposed physical explanation, a quantum field theory, or an identification of the unknown field or force. A [standalone LaTeX source](rank_two.tex) is available.
+This document preserves the spin-operator calculation as an illustrative mathematical derivation of a cubic invariant, selection rules and exact nulls under specified assumptions. The [main theory](../../docs/theory.md) does not depend on the spin representation, Hamiltonian or coefficients defined here. This calculation is not a proposed physical explanation, a quantum field theory, or an identification of the unknown field or force. A [compiled PDF](../../pdfs/Buhler-PT3.51-Supplement-B.pdf) and [standalone LaTeX source](rank_two.tex) are available.
 
 ## 1. Illustrative rank-two operator
 

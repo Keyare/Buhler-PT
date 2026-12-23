@@ -17,4 +17,6 @@
 
 - Relocated the rank-two spin-operator illustration and its conditional identities, data, figure, reproduction program, reference and assumption-specific test protocol to `supplements/quantum/`. The main manuscript now states the effective theory without either optional microscopic construction. Main validation tests are renumbered T1–T8; all core equations, assumptions and numerical values are unchanged. All original literature references remain available across the main work and supplements.
 
+- Executed all three native Python reproduction programs on GitHub Actions and compared every reported value with the preserved references. Compiled and visually inspected three separate polished PDFs, with build provenance, checksums and logs in `pdfs/`. Corrected a LaTeX alignment issue without changing the mathematics; original numerical references are retained. Independent scientific review and physical validation remain outstanding.
+
 Earlier 3.51 repository revisions introduced the complete technical hypothesis, the exact rotor and quantum checks, the experimental validation manual, and the independent bibliography.
