@@ -34,7 +34,7 @@ jobs:
           python --version
           node --version
           python scripts/verify_reproduction.py --report "$RUNNER_TEMP/python-verification.json"
-          python scripts/verify_model_structure.py
+          python scripts/verify_model_structure.py | tee "$RUNNER_TEMP/model-structure-verification.json"
       - name: Generate geometry and RF in isolated directories
         shell: bash
         run: |
@@ -44,12 +44,16 @@ jobs:
           node scripts/reproduce_rf.mjs --output-dir "$RUNNER_TEMP/rf"
           # Verify native Node against the independently generated committed V8 references first.
           python scripts/verify_rf_reference.py "$RUNNER_TEMP/rf"
+          if [[ -e results/geometry-study.json ]]; then
+            python scripts/reproduce_geometry.py --output-dir "$RUNNER_TEMP/geometry-existing-check" --verify
+          fi
           if [[ "$GITHUB_REF" == refs/heads/build/pt351-revision-3511 ]]; then
             # Dedicated build branch only: bootstrap geometry references (when absent) and publish native outputs.
             cp -a "$RUNNER_TEMP/geometry/results/." results/
             cp -a "$RUNNER_TEMP/geometry/figures/." figures/
             cp -a "$RUNNER_TEMP/rf/results/." results/
             cp -a "$RUNNER_TEMP/rf/figures/." figures/
+            cp "$RUNNER_TEMP/model-structure-verification.json" results/model-structure-verification.json
           fi
           # Fresh geometry run, compared to preserved or newly bootstrapped references.
           python scripts/reproduce_geometry.py --output-dir "$RUNNER_TEMP/geometry-check" --verify
