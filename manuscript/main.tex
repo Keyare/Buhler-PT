@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,bm}
-\usepackage{booktabs}
+\usepackage{booktabs,array}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage{lmodern,microtype}
@@ -157,6 +157,7 @@ For identical sites with equal sinusoidal tag amplitudes and offsets, time refle
 \section{Numerical methods}
 All results use fixed illustrative inputs, not empirical observations or parameter fits. The supplied Python standard-library program constructs the material tensors through Eq.~\eqref{eq:inv}, integrates the spatial loop using the composite trapezoid rule, and uses outer padding of 16 overlap lengths. The program checks grid refinement, mirror and symmetry nulls, master-equation identities, two-face weak-amplitude convergence, and the retention inequality. All input constants and output tables are available alongside the program. Numerical agreement is a mathematical test of the model assumptions, not an empirical validation.
 
+\clearpage
 \section{Illustrative results}
 \subsection{Matched-charge profiles}
 Consider five equal intervals at zero applied bias. Four sheet charges (in consistent arbitrary units) give the field values in Table~\ref{tab:profiles}. The total sheet charge is 6, the centered first moment zero, the end fields \(-3,+3\), and the sum of squared fields 24 for every row. For a uniform dielectric, equal squared sums imply equal electrostatic field energy. The two-face model is a null in this example; the full interior model distinguishes A and B.
@@ -220,7 +221,7 @@ A decisive physical test must identify a specific carrier and independently cali
 \centering\small
 \caption{Preregistered discriminators. Rejection conditions apply only after verifying the corresponding assumptions, adequate sensitivity and control of conventional effects.}
 \label{tab:tests}
-\begin{tabular}{p{.27\linewidth}p{.64\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}}
 \toprule
 Hypothesis & Independent measurement and falsification criterion\\
 \midrule

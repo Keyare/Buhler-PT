@@ -87,7 +87,7 @@ For the illustrative eigenvalues \((-0.8,-0.4,1.2)\) and \(\lambda=0.4\), the th
 \begin{tikzpicture}
 \begin{semilogyaxis}[width=.88\linewidth,height=5.5cm,grid=major,
  xlabel={Coupling \(\lambda\)},ylabel={Relative approximation error},
- legend style={at={(0.03,0.97)},anchor=north west,draw=none,font=\small}]
+ legend style={at={(0.97,0.03)},anchor=south east,draw=none,font=\small}]
 \addplot[ptteal,thick,mark=*] coordinates {(0.05000000,0.0002036394) (0.1000000,0.0008145940) (0.2000000,0.003258956) (0.4000000,0.01304492) (0.8000000,0.05231477)}; \addlegendentry{Cubic}
 \addplot[ptnavy,dashed,thick,mark=square*] coordinates {(0.05000000,3.839713e-8) (0.1000000,6.149802e-7) (0.2000000,0.000009844479) (0.4000000,0.0001578158) (0.8000000,0.002543355)}; \addlegendentry{Fifth order}
 \end{semilogyaxis}
