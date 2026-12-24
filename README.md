@@ -16,7 +16,9 @@ The proposal is a mathematical model for the *response*, not a discovery of the 
 
 An electric field can shorten the life of an excited state through **Stark quenching**. If particles arrive equally from opposite directions, reversing the order of strong and weak fields could change where they decay and reverse the momentum transferred to the material.
 
-We have identified **11 hypothetical dark-particle configurations**. [Candidate 1151906](supplements/stark/README.md) is our worked example. We have [**ten other candidates**](supplements/stark/candidates.csv) to investigate. We have found no evidence that these particles are abundant in space. The [COBE/FIRAS comparison](supplements/stark/spectrum.md) tested only 1151906 and found no significant microwave signal under the assumed emission model.
+We have identified **11 hypothetical dark-particle configurations**. [Candidate 1151906](supplements/stark/README.md) and the [**ten other candidates**](supplements/stark/README.md#candidate-analogs) share two ordinary analogs. The **hydroxyl radical (OH)** illustrates the paired energy levels. **Metastable hydrogen (2S)** illustrates Stark quenching. Only 1054689 and 1055689 also have a mass close to **dipositronium (Ps₂)**. These comparisons describe individual properties and leave the particles’ identities open.
+
+We have found no evidence that these particles are abundant in space. The [COBE/FIRAS comparison](supplements/stark/spectrum.md) tested only 1151906 and found no significant microwave signal under the assumed emission model.
 
 ![Concept diagram: electrical preparation informs a proposed material response; an unidentified interaction mediates force and energy/momentum exchange](figures/concept.svg)
 
@@ -77,7 +79,7 @@ See the dedicated [missing-field research and candidate-submission guide](docs/m
 | [Mathematical supplements](supplements/README.md) | Separate, optional mathematical constructions, derivations, numerical results and their conditional tests |
 | [Plain-language introduction and glossary](docs/start-here.md) | Model idea, examples, reader questions, and [definitions](docs/glossary.md) |
 | [Exploratory geometry](docs/geometry-exploration.md) | Conditional spatial order and overlap calculations |
-| [Stark quenching](supplements/stark/README.md) | [Eleven candidate inputs](supplements/stark/candidates.csv), [particle and impulse calculation](supplements/stark/candidate.py) and [microwave comparison](supplements/stark/spectrum.md) |
+| [Stark quenching](supplements/stark/README.md) | [Eleven candidates and their analogs (CSV)](supplements/stark/candidates.csv), [particle and impulse calculation](supplements/stark/candidate.py) and [microwave comparison](supplements/stark/spectrum.md) |
 | [Radio-frequency study](docs/rf-stack-control.md) | How drive timing and waveform symmetry affect the calculated response, with examples and tests |
 | [Validation manual](docs/validation.md) | Ordered experiments, controls, independent parameter estimation, uncertainty, data schema, and rejection conditions |
 | [Claim and evidence register](docs/claim-register.md) | Traceable statements, assumptions, evidence level and rejection criteria |

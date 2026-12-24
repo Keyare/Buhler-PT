@@ -1,14 +1,36 @@
 # Stark quenching and proposed dark particle 1151906
 
-[PT3.51](../../README.md) · [Eleven candidate inputs](candidates.csv) · [Calculation](candidate.py) · [Microwave comparison](spectrum.md)
+[PT3.51](../../README.md) · [Candidate analogs](#candidate-analogs) · [Inputs and analogs (CSV)](candidates.csv) · [Calculation](candidate.py) · [Microwave comparison](spectrum.md)
 
 **Why consider this candidate?** An electric field could mix a long-lived state with a rapidly decaying one. If a particle decays before leaving the field, it may carry away momentum that it would otherwise return. The order of the fields then matters even for equal incident populations from opposite directions. Candidate 1151906 gives a concrete test of this possibility.
 
-Electric-field quenching of metastable hydrogen is observed in ordinary atomic physics. See [Landhuis et al., *Inelastic Collision Rates of Trapped Metastable Hydrogen*](https://arxiv.org/pdf/physics/0210019), on mixing the 2S and 2P states. That observation supports the atomic analogy only. The particle, incident population and momentum transfer below are hypotheses.
+The particle, incident population and momentum transfer below are hypotheses. The ordinary systems in the [candidate list](#candidate-analogs) illustrate particular properties.
 
 ## 1. What the number identifies
 
 The [eleven rows](candidates.csv) are parameter sets selected in exploratory screening of a polar doublet, a pair of nearby states of opposite parity. Their identifiers label calculations. The shortlist is an input to this study. We assign no discovery significance or probability ranking to it.
+
+### Candidate analogs
+
+All eleven configurations use the same two physical analogs. The [hydroxyl radical (OH)](https://arxiv.org/abs/physics/0608194) has a closely spaced pair of opposite-parity levels. In [metastable hydrogen (2S)](https://arxiv.org/pdf/physics/0210019), an electric field mixes the 2S and 2P states and speeds up decay.
+
+For 1054689 and 1055689, the assumed total mass is four electron masses, approximately the mass of [dipositronium (Ps₂)](https://www.nature.com/articles/nature06094). This comparison concerns mass alone. A dash means no mass analog was assigned. None of these comparisons establishes composition, identity or a shared transition frequency.
+
+| Candidate | Parity doublet | Stark quenching | Approximate mass analog |
+|---|---|---|---|
+| **1151906** | Hydroxyl radical (OH) | Metastable hydrogen (2S) | — |
+| 1054689 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | Dipositronium (Ps₂) |
+| 1055689 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | Dipositronium (Ps₂) |
+| 1086440 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | — |
+| 1087431 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | — |
+| 1088491 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | — |
+| 1119173 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | — |
+| 1119208 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | — |
+| 1215459 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | — |
+| 1216485 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | — |
+| 1248227 | Hydroxyl radical (OH) | Metastable hydrogen (2S) | — |
+
+### Inputs for 1151906
 
 | Input | Meaning | 1151906 |
 |---|---|---:|
@@ -132,7 +154,7 @@ The [stationary PT3.51 force](../../docs/missing-field.md) depends on two indepe
 
 ## Reproduce
 
-Run this command from the repository root with Python 3.9 or later. It prints the spectrum parameters for all eleven candidates and checks the pole and three profile predictions for 1151906.
+Run this command from the repository root with Python 3.9 or later. It prints the analogs and spectrum parameters for all eleven candidates and checks the pole and three profile predictions for 1151906.
 
 ```sh
 python -B supplements/stark/candidate.py

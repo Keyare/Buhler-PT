@@ -2,7 +2,7 @@
 
 Model PT3.51 · repository revision 3.52.0
 
-The preprint, original supplements, geometry and RF studies use synthetic inputs. The [Stark study](../supplements/stark/README.md) adds eleven hypothetical parameter sets and compares the emission model for 1151906 with [COBE/FIRAS data](../supplements/stark/spectrum.md). Run these separate checks from the repository root with Python 3.9 or later. The second and third commands require NumPy.
+The preprint, original supplements, geometry and RF studies use synthetic inputs. The [Stark study](../supplements/stark/README.md) lists [eleven hypothetical configurations and their analogs](../supplements/stark/README.md#candidate-analogs) and compares the emission model for 1151906 with [COBE/FIRAS data](../supplements/stark/spectrum.md). Run these separate checks from the repository root with Python 3.9 or later. The second and third commands require NumPy.
 
     python -B supplements/stark/candidate.py
     python -B supplements/stark/firas.py

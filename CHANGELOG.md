@@ -2,7 +2,7 @@
 
 ## 3.52.0 — 24 December 2026
 
-- Added the [Stark quenching calculation](supplements/stark/README.md) for proposed dark particle 1151906 and the inputs for ten other candidates.
+- Added the [Stark quenching calculation](supplements/stark/README.md) for proposed dark particle 1151906 and the inputs for ten other candidates. The [candidate list](supplements/stark/README.md#candidate-analogs) includes the ordinary analogs for each property.
 - Compared its proposed broadband emission with [43 COBE/FIRAS channels](supplements/stark/spectrum.md). The fit gives no significant signal. The abundance of all eleven remains unknown.
 - Removed device layouts and apparatus comparisons. Retained the PT3.51 preprint, both original PDF supplements, the mathematical studies and their numerical references.
 

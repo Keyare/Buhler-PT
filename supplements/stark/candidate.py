@@ -80,11 +80,14 @@ def example(m):
 
 if __name__ == "__main__":
     rows = read_rows()
-    print("ID         Mc^2/MeV   gap/h/GHz    1/Gm (d)  1/Gb (ps)    A_vis (/s)")
+    print("ID         Mc^2/MeV   gap/h/GHz    1/Gm (d)  1/Gb (ps)    A_vis (/s)"
+          "  | Parity doublet | Stark quenching | Approximate mass analog")
     for row in rows:
         m = model(row)
         print(f"{row['id']} {m['mass']*C**2/E/1e6:11.6g} {m['nu']/1e9:11.6g} "
-              f"{1/m['gm']/86400:11.6g} {1/m['gb']*1e12:10.6g} {m['avis']:13.6g}")
+              f"{1/m['gm']/86400:11.6g} {1/m['gb']*1e12:10.6g} {m['avis']:13.6g}"
+              f"  | {row['parity_doublet_analogue']} | {row['stark_quenching_analogue']}"
+              f" | {row['approximate_mass_analogue'] or '-'}")
     m = model(rows[0])
     assert isclose(m["nu"], 99.228257e9, rel_tol=1e-8)
     assert isclose(m["gb"], 8.532934836e11, rel_tol=1e-8)
