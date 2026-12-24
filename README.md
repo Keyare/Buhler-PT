@@ -28,23 +28,6 @@ We have identified **11 hypothetical dark-particle configurations**. [Candidate 
 | Read the scientific proposal and inspect the equations | [Main preprint PDF](pdfs/Buhler-PT3.51-main.pdf) · [Extended technical theory](docs/theory.md) |
 | Reproduce the mathematics or propose a physical test | [Numerical reproduction](results/README.md) · [Independent validation manual](docs/validation.md) |
 
-## Spatial geometry and charge distribution
-
-Within its conditional mathematical model, PT3.51 predicts that changing the arrangement of electrically prepared layers — including their spacing, charge asymmetry, material-axis alignment, and overlapping hypothetical interaction regions — can influence its signed normalized force. Independent contributions would add; when the interaction regions overlap, the model permits reinforcement or cancellation instead.
-
-**Evidence at a glance**
-
-| Established in the mathematical study | Still hypothetical or unmeasured |
-|---|---|
-| Conditional algebra, symmetry/null predictions and reproducible synthetic numerical examples | The physical carrier, its independent force scale and actual plate-to-response coupling |
-| Specified mathematical parameters, geometries and comparison ratios | Physical thrust in newtons, manufacturing dimensions, energy efficiency or a universal optimization rule |
-
-The current draft does not establish a measured new force. See the [claim and evidence register](docs/claim-register.md) and [build record](pdfs/README.md) for the exact claim and verification scope.
-
-The [geometry study](docs/geometry-exploration.md) compares 2,376 original and 8,874 extended synthetic cases. The calculated response depends strongly on whether total material weight, total electrical preparation or spatial extent is held fixed. The physical interaction length and force scale remain unknown.
-
-The [radio-frequency study](docs/rf-stack-control.md) examines how the timing of a periodic electrical drive can enhance, suppress or reverse the calculated response. Its numerical examples depend on the assumed transition rates and waveform symmetry.
-
 ## Download the research papers
 
 - **[Main preprint (PDF)](pdfs/Buhler-PT3.51-main.pdf)** — the independent PT3.51 effective theory.
@@ -95,7 +78,7 @@ See the dedicated [missing-field research and candidate-submission guide](docs/m
 | [Plain-language introduction and glossary](docs/start-here.md) | Model idea, examples, reader questions, and [definitions](docs/glossary.md) |
 | [Exploratory geometry](docs/geometry-exploration.md) | Conditional spatial order and overlap calculations |
 | [Stark quenching](supplements/stark/README.md) | [Eleven candidate inputs](supplements/stark/candidates.csv), [particle and impulse calculation](supplements/stark/candidate.py) and [microwave comparison](supplements/stark/spectrum.md) |
-| [RF extension](docs/rf-stack-control.md) | Conditional finite-rate model, numerical examples, limitations and tests |
+| [Radio-frequency study](docs/rf-stack-control.md) | How drive timing and waveform symmetry affect the calculated response, with examples and tests |
 | [Validation manual](docs/validation.md) | Ordered experiments, controls, independent parameter estimation, uncertainty, data schema, and rejection conditions |
 | [Claim and evidence register](docs/claim-register.md) | Traceable statements, assumptions, evidence level and rejection criteria |
 | [References](docs/references.md) | Independent scientific literature plus the publicly available starting-point recordings |

@@ -44,7 +44,9 @@ Here m decays to b and b decays to the ground state. We omit additional decay pa
 | Visible transition dipole | 1.24504 × 10⁻³¹ C m |
 | Level separation Δ | 6.57493 × 10⁻²³ J |
 | Nominal transition frequency | 99.228257 GHz |
-| Lifetimes of m and b | 35.61 days and 1.172 ps |
+| Nominal dipole lifetimes of m and b | 35.61 days and 1.172 ps |
+
+The width of b is comparable to the gap between the states. A calculation that accounts for the full spectrum of b could change the 35.61-day lifetime and the [microwave prediction](spectrum.md).
 
 ## 2. Electric-field dependence
 
@@ -73,7 +75,7 @@ The real shift slows an incident particle. The imaginary shift gives the additio
 
 ## 3. From survival to signed momentum
 
-Assume a maintained external population of excited particles with total number density n. Two opposing streams of speed V each supply flux nV/2. Take a sequence of field values with residence times $`t_i`$. Assume adiabatic entry, negligible spontaneous loss during transit, no reflection and negligible interaction after the first decay. The products and any radiation escape. An unquenched particle recovers its incident momentum on exit.
+Assume a maintained external population of excited particles with total number density n. Two opposing streams of speed V each supply flux nV/2. Take a sequence of field values with residence times $`t_i`$. Assume the field changes adiabatically at entry, between intervals and at exit, with negligible loss during those changes. We neglect spontaneous loss during transit, reflection and further interactions after the first decay. The products and any radiation escape. An unquenched particle recovers its incident momentum on exit.
 
 For a transmitted particle the speed, accumulated loss exponent and conditional loss probability in interval i are
 
