@@ -1,7 +1,7 @@
 # PT3.51 claim, evidence and rejection register
 
 **Brad Hammerstron · Independent researcher**  
-Model PT3.51 · repository revision 3.51.2
+Model PT3.51 · repository revision 3.52.0
 
 [Theory](theory.md) · [Derivations](derivations.md) · [Validation](validation.md) · [Numerical results](../results/README.md) · [Research contribution guide](start-here.md#how-to-contribute)
 
@@ -13,6 +13,7 @@ This register is a map from stated assumptions to mathematical predictions and p
 |---|---|
 | **D — conditional derivation** | Algebraic or analytical consequence of explicitly stated assumptions. A valid mathematical counterexample with those assumptions intact rejects the claim in its stated mathematical domain. |
 | **N — synthetic numerical result** | Computation for declared, nonempirical inputs. Independent implementations and convergence checks can test its numerical correctness; it is not independent evidence for the assumed coupling. |
+| **O — observational comparison** | A model-dependent numerical test against published data. The assumed signal and foregrounds determine what can be inferred. |
 | **P — physical hypothesis** | A material law, carrier, dynamics or physical mapping that must be measured, derived from an independently evidenced mechanism or otherwise tested. |
 | **U — unresolved physical magnitude or mechanism** | No sufficient independently calibrated implementation, experimental force dataset or absolute normalization has been supplied. |
 
@@ -53,7 +54,8 @@ These are not additional established postulates of the core model.
 | **S05 — RF and retention-control extension (P, N).** Time-varying preparation or drive may change a conditional response while retaining charge-state evolution as a separate measured variable. | [RF supplement](rf-stack-control.md) and [retention-control outputs](../results/README.md#rf-exploration--separate-finite-rate-model-extension). The modeled time dependence does not assign a physical charge lifetime, operating frequency or sustained thrust to a device. | Independently characterize charge decay/preparation, local modulation and relaxation; compare the preregistered trajectory and gate/RF-off controls with measured energy input and signed force response. |
 | **S06 — Time-asymmetric quasistatic RF waveform example (N).** Breaking joint exchange symmetry of identical phase-shifted local waveforms may yield a nonzero quasistatic average even at equal mean preparation. | [RF supplement](rf-stack-control.md), [separate asymmetric waveform results](../results/rf-asymmetric.json). An example computed from prescribed synthetic waveforms, not experimental RF thrust or universal phase response. | Independently compute swapped state-distribution symmetry and quasistatic cycle average, check time/space convergence and compare with the reflection-even control; T7 requires local waveform calibration and held-out signed prediction. |
 | **C01 — Conventional thermal near-field comparator (D within separate premises).** A particular passive linear near-equilibrium two-body nonreciprocal thermal channel admits scoped coefficient and depth-filter tests. | [Derivations §8](derivations.md#8-separate-near-field-comparator) and [T8](validation.md#t8-distinguish-a-conventional-thermal-near-field-channel). Reference comparator, not explanation or constraint selecting the unidentified carrier. | Verify the specified bound and ideal filter algebra; measure the signed response coefficients and heat/geometry under the same verified premises. A violation rejects that comparator branch, not all possible interactions. |
-| **C02 — Public comparison reports (U as model evidence).** Five descriptive inventor-reported readings are preserved with source timestamps and limitations. | [Separate public report ledger](comparison-data.md). No independently verified raw measurement dataset, model calibration, like-for-like sample or uncertainty budget is established. | Check original recordings and seek documented raw data, calibration, controlled apparatus conditions and independent replication. These readings alone cannot reject or validate a physical PT3.51 realization. |
+| **S07 — Stark quenching (P, D, N).** Survival through a nonuniform field can give opposite impulses for mirror profiles and zero for a symmetric profile. | [Model and limits](../supplements/stark/README.md). The PT3.51 tensor and independent controls remain open. | Check the state spectrum, loss law, outgoing momentum, excitation supply and absolute sign independently. |
+| **S08 — Microwave comparison (O).** A specified visible spectrum for 1151906 has no significant excess in the FIRAS monopole residuals. | [Data, covariance and fit](../supplements/stark/spectrum.md). The inferred column depends on the emission and foreground models. | Test the predicted shape and branching fraction with independent data. The other ten candidates were outside this fit. |
 
 ## Review and revision protocol
 

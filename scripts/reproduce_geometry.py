@@ -2,7 +2,6 @@
 """Dimensionless PT3.51 static geometry finite-grid study; standard library only."""
 import argparse, csv, json, math
 from pathlib import Path
-from xml.sax.saxutils import escape
 ROOT=Path(__file__).resolve().parents[1]
 COUNTS=(2,3,7,8,9,11,12,13,23,24,25,47,48,49)
 SP=(.10,.20,.30,.45,.65,1.0)
@@ -52,7 +51,8 @@ def row(n,s,g,r,p,m,**kw):
     return dict(n=n,within=s,between=g,ratio=r,policy=p,t_low=a,t_high=b,
                 F=f,halfTV=bound,peak_u=peak)
 def generate(out):
-    results=out/"results";figures=out/"figures";results.mkdir(parents=True,exist_ok=True);figures.mkdir(parents=True,exist_ok=True)
+    results = out / "results"
+    results.mkdir(parents=True, exist_ok=True)
     scan=[]; best=[]
     for n in COUNTS:
         before=len(scan)
@@ -98,39 +98,7 @@ def generate(out):
             w=csv.DictWriter(file,fieldnames=list(rows[0]),lineterminator="\n");w.writeheader();w.writerows(rows)
     write_csv("geometry-screen.csv",scan);write_csv("geometry-best.csv",best);write_csv("geometry-sensitivity.csv",sensitivity)
     (results/"geometry-study.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    poster(figures/"pt351-plate-configuration-guide.svg",best)
     return report
-def poster(path,best):
-    W,H=1160,920
-    items=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial,sans-serif" role="img"><title>Conditional geometry study</title><rect width="1160" height="920" fill="#f8fafc"/>']
-    def txt(x,y,s,size=16,color="#16324a",weight=400):
-        items.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-weight="{weight}">{escape(str(s))}</text>')
-    def rect(x,y,w,h,color,stroke="none"):
-        items.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{color}" stroke="{stroke}"/>')
-    txt(36,44,"PT3.51 | spatial layout, charge contrast and overlap",30,weight=700)
-    txt(36,74,"Best sampled layouts (fixed per-pair response proxy) · lengths in unknown interaction range ℓ",17)
-    txt(36,100,"L = weak response tag     H = strong response tag     Each colored bar = one mathematical response site, not necessarily a physical plate.",14)
-    rect(36,115,14,18,"#277da1");txt(56,129,"L",13);rect(83,115,14,18,"#d97732");txt(103,129,"H",13)
-    txt(250,129,"Within-pair distance / between-pair distance",13);txt(733,129,"Ratio | normalized force vs 2-site set",13)
-    for j,n in enumerate((2,8,12,24,48)):
-        v=next(x for x in best if x["n"]==n and x["policy"]=="pair")
-        total=next(x for x in best if x["n"]==n and x["policy"]=="total")
-        y=150+j*94;rect(30,y,1100,82,"white","#d5dfe8");txt(48,y+27,f"{n} sites",20,weight=700)
-        sites=[i//2*(v['within']+v['between'])+i%2*v['within'] for i in range(n)]
-        scale=min(200,430/max(sites[-1],.01))
-        for i,z in enumerate(sites):rect(215+z*scale,y+13,3 if n>24 else 5,22,"#d97732" if i%2 else "#277da1")
-        txt(215,y+58,f"within {v['within']:.2f} ℓ / between {v['between']:.2f} ℓ",15)
-        txt(735,y+30,f"{v['ratio']:g}:1 field magnitude proxy | {v['multiple_of_2_site_baseline']:.3g}×",18,weight=700)
-        txt(735,y+58,f"Fixed total tag proxy: {total['multiple_of_2_site_baseline']:.3g}× (separate layout)",14)
-    txt(36,650,"What do these results mean?",22,weight=700)
-    txt(36,682,"Collective overlap: kernels from different sites add before nonlinear response; overlap can reinforce or cancel.",16)
-    txt(36,709,"How do we increase the modeled force?  Vary site separation, relative tag magnitude and ordered orientation together.",16)
-    txt(36,736,"Odd or even?  No universal advantage. Odd counts leave one group unmatched; see sampled neighbor-count results.",16)
-    txt(36,763,"100% of what?  1× = best sampled two-site set under the same resource convention, not measured thrust.",16)
-    txt(36,800,"No manufacturing dimensions or newtons can be inferred without the unknown interaction range and force scale.",16,weight=700)
-    txt(36,830,"Geometry in ℓ units is illustrative; plate dimensions, relative absolute charge, efficiency and operating limits are uncalibrated.",15)
-    txt(36,867,"Full grid, fixed-total comparisons, sensitivity, and convergence checks: docs/geometry-exploration.md",15)
-    items.append("</svg>");path.write_text("\n".join(items)+"\n",encoding="utf-8")
 def verify(out):
     names=("geometry-screen.csv","geometry-best.csv","geometry-sensitivity.csv","geometry-study.json")
     for name in names:

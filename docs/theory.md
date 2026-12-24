@@ -2,7 +2,7 @@
 
 **Brad Hammerstron** — Independent researcher
 
-Model PT3.51 · Repository revision 3.51.2 · 22 December 2026 · Extended technical manuscript (not peer reviewed)
+Model PT3.51 · Repository revision 3.52.0 · Original model dated 22 December 2026 · Extended technical manuscript (not peer reviewed)
 
 ## 1. Purpose and scope
 
@@ -241,6 +241,8 @@ The full cubic response separates A and B even though the two-face approximation
 ![Full conditional force curves versus applied bias](../figures/bias.svg)
 
 The result concerns internal spatial order, not a force difference between ordinary isolated planar capacitors (whose whole-system electrostatic force is zero in the ideal shielded limit). A real comparison must match exterior stresses and readout conditions.
+
+The [separate Stark calculation](../supplements/stark/README.md) uses these same three profiles to test a different transport law. Its sign for A differs from the example above.
 
 ### 6.3 Supply removal is not zero internal field
 

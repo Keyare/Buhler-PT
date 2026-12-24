@@ -1,20 +1,21 @@
 cff-version: 1.2.0
 message: "If you use this theoretical manuscript or its reproducibility code, please cite the manuscript and specify the repository version or commit."
-title: "Buhler-PT3.51-bound-charge-model"
+title: "Buhler-PT: PT3.51 bound-charge model and Stark quenching study"
 authors:
   - family-names: "Hammerstron"
     given-names: "Brad"
     affiliation: "Independent researcher"
-version: "3.51.2"
+version: "3.52.0"
 repository-code: "https://github.com/Keyare/Buhler-PT"
 url: "https://github.com/Keyare/Buhler-PT"
-abstract: "A conditional theory of spatial charge order and driven-medium momentum exchange, motivated by publicly presented equations of Charles Buhler. The mathematical and numerical predictions are unvalidated physically."
+abstract: "A conditional theory of spatial charge order and driven-medium momentum exchange, motivated by publicly presented equations of Charles Buhler. Includes a hypothetical particle model and a comparison with COBE/FIRAS residuals. The proposed interaction remains unverified."
 keywords:
   - "nonequilibrium statistical forces"
   - "dielectric space charge"
   - "tensor invariants"
   - "momentum conservation"
   - "falsifiable hypothesis"
+  - "Stark quenching"
 preferred-citation:
   type: unpublished
   title: "Buhler-PT3.51-bound-charge-model: A conditional theory of spatial charge order and driven-medium momentum exchange"
@@ -23,6 +24,6 @@ preferred-citation:
       given-names: "Brad"
       affiliation: "Independent researcher"
   year: 2026
-  url: "https://github.com/Keyare/Buhler-PT"
+  url: "https://github.com/Keyare/Buhler-PT/releases/tag/v3.51.2"
   version: "3.51.2"
-  notes: "Model PT3.51, repository revision 3.51.2; unpublished preprint draft, not submitted or peer reviewed. Cite the exact reviewed source commit or matching versioned release; revision 3.51.1 is separately archived as v3.51.1."
+  notes: "The PT3.51 preprint draft was compiled for revision 3.51.2. Cite repository revision 3.52.0 and the exact commit separately for the Stark study."

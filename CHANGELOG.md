@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.52.0 — 24 December 2026
+
+- Added the [Stark quenching calculation](supplements/stark/README.md) for proposed dark particle 1151906 and the inputs for ten other candidates.
+- Compared its proposed broadband emission with [43 COBE/FIRAS channels](supplements/stark/spectrum.md). The fit gives no significant signal. The abundance of all eleven remains unknown.
+- Removed device layouts and apparatus comparisons. Retained the PT3.51 preprint, both original PDF supplements, the mathematical studies and their numerical references.
+
 ## 3.51.2 — second review revision (preprint draft)
 
 The model remains PT3.51. This revision documents mathematical qualifications and improves research traceability. No experimental validation, newly identified carrier or external scientific peer-review acceptance is claimed.
@@ -7,7 +13,7 @@ The model remains PT3.51. This revision documents mathematical qualifications an
 - Clarified the stationary thermal branch's fixed-parameter rate-denominator and dissipation bound: nonnegative local dissipation is bounded by the no-response reference; excess integrated over the same finite active region is nonpositive. This is not a claim of energy generation and does not cover dynamic RF.
 - Qualified the quasistatic RF phase-null statement: the joint local waveform distribution must be exchange-symmetric. Time-asymmetric waveforms can require a separate, nonzero quasistatic mean calculation even with matched means.
 - Distinguished fixed-material weighting, numerical resolution, physical span and electrical tag-budget comparison in the geometry interpretation. Conditional normalized ratios do not establish absolute measured thrust or physical optimization.
-- Expanded the scientific claim register and validation workflow, clarified the reader-facing evidence levels and glossary, and documented attempted access to the five previously transcribed external reports. No transcript or reported measurement could be independently re-extracted in the source-access check; no new readings were inferred.
+- Expanded the scientific claim register and validation workflow and clarified the reader-facing evidence levels and glossary.
 - Revised the results index and manuscript-preparation instructions to prioritize immutable-reference verification and identify the exact checked revision. Added separately scoped RF waveform outputs and retained previous reproducibility references. Extended geometry search: 8,874 rows and 50 independent-mesh/refinement checks; harmonic RF screen: 1,440 rows with ten mathematical/numerical checks and independent time integration of selected high-response samples. Updated layout and waveform graphics, and expanded the measurement schema.
 
 The [previous public prerelease v3.51.1](https://github.com/Keyare/Buhler-PT/releases/tag/v3.51.1) remains a stable citation target for that revision, including its compiled artifacts. Revision 3.51.2-specific native execution and PDF compilation status must be established from the actual [build records](pdfs/README.md), not inherited from the previous release. Licensing is undecided.
@@ -17,7 +23,6 @@ The [previous public prerelease v3.51.1](https://github.com/Keyare/Buhler-PT/rel
 The model name remains PT3.51. This repository revision improves the presentation, separation of evidence, numerical methods and research documentation; it is not a claim of an experimentally validated new physical model.
 
 - Added reader paths, a plain-language introduction and glossary, more explicit chart captions, a validation roadmap and a contribution pathway.
-- Separated public inventor-reported comparison values into a source ledger, retaining timestamps and descriptive arithmetic while documenting missing raw data, comparable apparatus metadata and uncertainties. These observations are not a fit or calibration dataset for the independent model.
 - Clarified exploratory geometry and normalized force comparisons, their assumed parameters, distinction between mathematical sites and physical plates, and the need for independent scale and range calibration. Withdrawn unsupported numerical extrapolation to physical thrust in newtons. Geometry and RF extensions remain separate from the independent preprint.
 - Added calibrated response-site weights, continuum-limit and normalization/parameter-identifiability conventions, and finite driven-region/background-dissipation accounting.
 - Added structured claim, evidence and rejection criteria; strengthened validation precursor tests, preregistration, held-out predictions, uncertainty reporting, charge-order/parity comparisons and RF artifact controls.

@@ -1,8 +1,8 @@
-# Buhler-PT3.51-bound-charge-model
+# Buhler-PT 3.52.0
 
 **A conditional theory of spatial charge order and driven-medium momentum exchange**
 
-Model PT3.51 · Repository revision 3.51.2 · Physics preprint draft; not submitted, peer reviewed, or experimentally established.
+PT3.51 bound-charge model · [Repository revision 3.52.0](CHANGELOG.md) · Unsubmitted preprint draft. Peer review and experimental confirmation remain open.
 
 **The starting point of this theory was Charles Buhler’s equations**, as publicly presented in his [29 August 2026 conference presentation (12:35)](https://www.youtube.com/watch?v=H3uQ9DObmZU&t=755s), with earlier mathematical motivation in his [2 August 2025 interview (23:22)](https://www.youtube.com/watch?v=VuOx7n77G78&t=1402s). PT3.51 is an independent theoretical development; it does not claim to reproduce, verify, or receive endorsement of Buhler’s physical proposal.
 
@@ -11,6 +11,12 @@ Model PT3.51 · Repository revision 3.51.2 · Physics preprint draft; not submit
 PT3.51 asks whether the **arrangement of electrical charge inside a material** could control the direction or strength of a force produced by interaction with a still-unidentified physical field or environment. Two electrically prepared bodies can have similar external electrical readings yet very different internal charge distributions. If the proposed coupling exists, reversing that internal order could reverse the modeled force.
 
 The proposal is a mathematical model for the *response*, not a discovery of the interaction that produces it. The equations demonstrate conditional relationships; a real material coupling, the external interaction, its dynamics and absolute force still need to be identified experimentally. The model does not establish that a device can propel itself.
+
+## Stark quenching and a proposed dark particle
+
+An electric field can shorten the life of an excited state through **Stark quenching**. If particles arrive equally from opposite directions, reversing the order of strong and weak fields could change where they decay and reverse the momentum transferred to the material.
+
+We have identified **11 hypothetical dark-particle configurations**. [Candidate 1151906](supplements/stark/README.md) is our worked example. We have [**ten other candidates**](supplements/stark/candidates.csv) to investigate. We have found no evidence that these particles are abundant in space. The [COBE/FIRAS comparison](supplements/stark/spectrum.md) tested only 1151906 and found no significant microwave signal under the assumed emission model.
 
 ![Concept diagram: electrical preparation informs a proposed material response; an unidentified interaction mediates force and energy/momentum exchange](figures/concept.svg)
 
@@ -22,7 +28,7 @@ The proposal is a mathematical model for the *response*, not a discovery of the 
 | Read the scientific proposal and inspect the equations | [Main preprint PDF](pdfs/Buhler-PT3.51-main.pdf) · [Extended technical theory](docs/theory.md) |
 | Reproduce the mathematics or propose a physical test | [Numerical reproduction](results/README.md) · [Independent validation manual](docs/validation.md) |
 
-## Predicted dependence of thrust on spatial geometry and charge distribution
+## Spatial geometry and charge distribution
 
 Within its conditional mathematical model, PT3.51 predicts that changing the arrangement of electrically prepared layers — including their spacing, charge asymmetry, material-axis alignment, and overlapping hypothetical interaction regions — can influence its signed normalized force. Independent contributions would add; when the interaction regions overlap, the model permits reinforcement or cancellation instead.
 
@@ -35,23 +41,9 @@ Within its conditional mathematical model, PT3.51 predicts that changing the arr
 
 The current draft does not establish a measured new force. See the [claim and evidence register](docs/claim-register.md) and [build record](pdfs/README.md) for the exact claim and verification scope.
 
-**How to read the geometry study:**
+The [geometry study](docs/geometry-exploration.md) compares 2,376 original and 8,874 extended synthetic cases. The calculated response depends strongly on whether total material weight, total electrical preparation or spatial extent is held fixed. The physical interaction length and force scale remain unknown.
 
-- **Publicly reported comparison:** inventor-reported force values from Andrew Aurigema at the Alternative Propulsion Engineering Conference (APEC), listed with timestamps and limitations in the [comparison-data ledger](docs/comparison-data.md). These are not independent replications and do not calibrate PT3.51.
-- **Conditional model calculation:** dimensionless forces and ratios for specified mathematical response sites, not measured thrust.
-- **Unknown physical quantities:** the interaction length, material coupling, calibrated relation between charge and local field, rate scale and force normalization. Illustrative spacings are not manufacturing dimensions; the model does not tell us how to build a prescribed-output device.
-
-The resource comparison needs particular care: fixing the tag sum **per pair** allows the total tag budget to grow as sites are added. Fixing the **total** tag sum holds that particular model proxy constant but can still add structural response weight. Fixing physical span or total material contribution is a separate control: the same specimen must not acquire extra coupling merely because it is divided into more mathematical sites. No one of these conventions establishes equal physical material, electrical energy, or drive power.
-
-[Read the geometry exploration, calculation methods and assumptions](docs/geometry-exploration.md) · [Download or enlarge the geometry graphic (SVG)](figures/pt351-plate-configuration-guide.svg)
-
-![Separate geometry exploration: conditional predictions for charge asymmetry, layer spacing, and collective overlap](figures/pt351-plate-configuration-guide.svg)
-
-The original 2,376-configuration grid is preserved for historical reproduction. The **extended 8,874-configuration study** includes the prior RF spacings and independently compares fixed structural weight, fixed weighted tag budget, and fixed center-to-center span. With added unit structural response per site and constant tag proxy per pair, the strongest sampled 48-site layout gives 526.8× the tiny two-site reference (dimensionless force 0.0000247715). Holding the total structural and weighted tag proxies fixed instead reduces the optimized 48-site ratio to 0.00538× that reference; holding those proxies and a 3.75ℓ span gives 0.00630×. The extreme unit-weight gain is not an intrinsic gain from merely subdividing material; the assumed high-coupling cubic response remains uncalibrated. No physical thrust or efficiency follows. See the separate geometry study and data for all conventions and sensitivity.
-
-The independent preprint and its original verification package use only synthetic model inputs. The comparison data and the geometry exploration are separate from the core theory.
-
-**Related technical study — [Proposed radio-frequency (RF) control](docs/rf-stack-control.md).** RF means periodically changing an electrical drive; phase describes the timing difference between layer groups. In one assumed finite-rate response model, varying phase can reinforce, suppress or reverse the calculated signed mean force. An original sampled 24-site configuration gives a 1.870× normalized response relative to its own moderately imbalanced static baseline; an expanded joint geometry/RF screen found 2.529× relative to that candidate's own static baseline. Both remain below the original strongly imbalanced static example in absolute normalized force. The phase-null result for identical symmetric preparations requires an exchange-symmetric joint waveform distribution, as with suitable sinusoidal waveforms; arbitrary time-asymmetric waveforms need a separate calculation. The expanded 1,440-row waveform study gives a nonzero quasistatic response for specified time-asymmetric waveforms; the strongest sampled reflection-even bichromatic candidate reaches 2.684× its own strong static reference and the largest matched ratio is 5.210× for a moderate preparation. Both depend on the same prescribed proxy and unknown rate scale, not measured power or thrust. No universal enhancement or established physical operating frequency follows. See the linked supplement for mathematics, comparison plots and tests.
+The [radio-frequency study](docs/rf-stack-control.md) examines how the timing of a periodic electrical drive can enhance, suppress or reverse the calculated response. Its numerical examples depend on the assumed transition rates and waveform symmetry.
 
 ## Download the research papers
 
@@ -59,7 +51,7 @@ The independent preprint and its original verification package use only syntheti
 - [Mathematical Supplement A (PDF)](pdfs/Buhler-PT3.51-Supplement-A.pdf) — illustrative orientational partition derivation.
 - [Mathematical Supplement B (PDF)](pdfs/Buhler-PT3.51-Supplement-B.pdf) — illustrative quantum rank-two operator derivation.
 
-See the [build and verification record](pdfs/README.md) for the exact native execution and compilation status, and the [current versioned prerelease v3.51.2](https://github.com/Keyare/Buhler-PT/releases/tag/v3.51.2) and [previous published prerelease v3.51.1](https://github.com/Keyare/Buhler-PT/releases/tag/v3.51.1) for its immutable citation target. The [revision 3.51.2 notes](docs/release-3.51.2.md) identify the current changes; consult the recorded revision-specific checks and artifacts. The supplements remain separate from the main theory.
+The [preprint and its two PDF supplements](pdfs/README.md) retain their [v3.51.2 build](https://github.com/Keyare/Buhler-PT/releases/tag/v3.51.2). The [Stark calculation](supplements/stark/README.md) is a separate addition to the repository in 3.52.0. See the [revision history](CHANGELOG.md) and [earlier archive](https://github.com/Keyare/Buhler-PT/releases/tag/v3.51.1).
 
 ## Technical abstract
 
@@ -67,7 +59,7 @@ PT3.51 asks whether an electrically prepared solid can control a directional sta
 
 The central construction is the tensor-dependent effective spatial-loop force and its charge-order predictions. The theory also gives tests for charge retention, polarity, layer axes, interaction length, charge redistribution, and driven-state kinetics.
 
-The mathematical results are reproducible consequences of specified assumptions, not evidence of an unidentified field. The physical carrier, material coupling, drive, momentum receiver, and absolute force remain unestablished. No measured anomalous force or historical experimental dataset is used or fitted in the independent preprint or core numerical verification. The separate geometry exploration uses synthetic model inputs; its companion ledger preserves descriptive public reports without using them for calibration.
+The mathematical results are reproducible consequences of specified assumptions, not evidence of an unidentified field. The physical carrier, material coupling, drive, momentum receiver, and absolute force remain unestablished. No measured anomalous force or historical experimental dataset is used or fitted in the independent preprint or core numerical verification. The separate microwave study tests a proposed emission spectrum against astronomical data.
 
 ## The missing field or force: active research objective
 
@@ -101,7 +93,8 @@ See the dedicated [missing-field research and candidate-submission guide](docs/m
 | [Mathematical derivations](docs/derivations.md) | Step-by-step electrostatics, statistical kinetics and the geometric force law |
 | [Mathematical supplements](supplements/README.md) | Separate, optional mathematical constructions, derivations, numerical results and their conditional tests |
 | [Plain-language introduction and glossary](docs/start-here.md) | Model idea, examples, reader questions, and [definitions](docs/glossary.md) |
-| [Separate exploratory geometry](docs/geometry-exploration.md) | Conditional spatial-layout and overlap calculations; [public comparison ledger](docs/comparison-data.md) is distinct from the core |
+| [Exploratory geometry](docs/geometry-exploration.md) | Conditional spatial order and overlap calculations |
+| [Stark quenching](supplements/stark/README.md) | [Eleven candidate inputs](supplements/stark/candidates.csv), [particle and impulse calculation](supplements/stark/candidate.py) and [microwave comparison](supplements/stark/spectrum.md) |
 | [RF extension](docs/rf-stack-control.md) | Conditional finite-rate model, numerical examples, limitations and tests |
 | [Validation manual](docs/validation.md) | Ordered experiments, controls, independent parameter estimation, uncertainty, data schema, and rejection conditions |
 | [Claim and evidence register](docs/claim-register.md) | Traceable statements, assumptions, evidence level and rejection criteria |
@@ -112,7 +105,7 @@ See the dedicated [missing-field research and candidate-submission guide](docs/m
 | [Native Python verification](pdfs/python-verification.json) | Executed all three programs and compared all values against their committed references |
 | [Results and figure files](results/README.md) | Reproduction commands, CSV data, and figure index |
 
-The mathematical supplements illustrate how a cubic invariant can arise under additional assumptions. They are not necessary assumptions of PT3.51 and do not identify the physical interaction.
+The two original mathematical supplements illustrate how a cubic invariant can arise under additional assumptions. The Stark study tests a possible source of order sensitivity. The physical interaction remains unidentified.
 
 ## Two defining predictions
 
@@ -140,7 +133,8 @@ Here the angle between the modeled preferred material directions changes while t
 
 | Claim | Status |
 |---|---|
-| Native Python verification and PDF compilation | Passed for revision 3.51.2; see [revision-specific record](pdfs/README.md) for the source and artifacts |
+| Native Python verification and PDF compilation | Original PDFs and core calculations passed for revision 3.51.2. See [revision-specific record](pdfs/README.md) for the source and artifacts |
+| Candidate 1151906 | Conditional sign reversal and symmetry null. The link to the two independent PT3.51 controls remains open. |
 | Closed-loop force and symmetry conditions | Derived within the assumed open-system model |
 | Electrostatic endpoint and charge-profile constraints | Derived for ideal planar geometry |
 | Actual coupling between trapped charge and the proposed tensor | Hypothesis; measure independently |

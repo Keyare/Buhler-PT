@@ -1,4 +1,4 @@
-# Radio-frequency control of PT3.51 plate stacks
+# Radio-frequency response in PT3.51
 
 **Supplementary research proposal · Brad Hammerstron, independent researcher · 22 December 2026**
 
@@ -6,21 +6,23 @@
 
 ## In plain language
 
-- RF may change the **timing** and size of a layer's electrical response. Under the assumed finite-rate population dynamics, phase changes can reinforce the signed mean force, cancel it or reverse it.
+- RF may change the **timing** and size of a site's electrical response. Under the assumed finite-rate population dynamics, phase changes can reinforce the signed mean force, cancel it or reverse it.
 - It is not a universal amplifier. The original 1.870× result is for a moderately imbalanced 1.5:1 preparation, and an already strongly imbalanced static example has a larger normalized force.
 - The model does not establish a physical operating frequency, absolute force, electrical efficiency, or an actual RF-controlled interaction. The unknown field and its response rate still have to be measured.
 
 ## Abstract
 
-Radio-frequency (RF) electrical excitation gives a potential additional means of controlling the spatial charge-dependent response of the PT3.51 stack. This supplement derives the quadratic mixing of local electric fields, the phase-sensitive response of a finite-rate two-sector population, and a conditional time-averaged force. Independently commanded alternating layer groups may change mean force, suppress it, or reverse its direction without mechanically changing the stack. In an illustrative 24-response-site geometry, a moderate mean field-magnitude proxy ratio of 1.5:1 yields a 1.870-fold normalized force at one sampled RF phase and rate, while the opposite phase reverses the normalized force. Conversely, the already strongly imbalanced 8:1 stack receives no robust increase from the sampled RF settings. A further reproducible discrete geometry/RF screen, independent numerical solver, sensitivity branches and slowly varying retention-compensation snapshots are reported in Section 5.4. The physical carrier, its RF coupling, and its relaxation rate remain unidentified; no physical operating frequency, absolute thrust, electrical-efficiency improvement, or demonstrated RF effect is claimed.
+A periodic electric field changes the local response in PT3.51. This supplement derives the quadratic mixing of local fields and the phase-sensitive response of a finite-rate population. In an illustrative 24-site calculation with a 1.5:1 mean field-magnitude proxy ratio, one sampled phase and rate give 1.870 times the normalized static force. The opposite phase reverses the sign. For the larger 8:1 imbalance, the sampled settings give no robust increase. Section 5.4 presents a joint spatial and RF study, independent numerical checks, sensitivity calculations and slowly varying retention examples.
 
-**Scope:** this is a proposed finite-frequency extension and synthetic calculation, separate from the independent core preprint. No reported experimental RF-thrust data are used. The RF waveform represents a prescribed local material response; it is not an assertion that a practical device realizes that response.
+This proposed extension uses prescribed local waveforms and synthetic data. The physical carrier, its RF coupling and its relaxation rate remain unidentified.
 
-## 1. How RF could control a stack
+## 1. Relative phase and local response
 
-The geometry study describes alternating low- and high-retained-charge response groups (L and H). RF potentially adds four independent control variables: local modulation amplitude, relative phase, modulation frequency, and envelope/duty cycle. It is the **local response of each layer**, not merely the voltage or phase at the terminals, that enters the model.
+The geometry study labels two alternating groups of response sites L and H. For a sinusoidal modulation, the pair of local oscillations traces a path over each cycle. Changing their relative phase can reverse the direction around this path while preserving both amplitudes. The path alone says nothing about the force. Section 3 adds the population dynamics needed to calculate it.
 
-![Conceptual RF control of alternating response-site groups](../figures/rf-stack-control.svg)
+![Two normalized oscillations trace a line at zero phase difference and opposite circles at plus and minus 90 degrees](../figures/rf-stack-control.svg)
+
+The next plot shows how squaring each biased local field turns the two oscillations into the response tags defined in Section 2.
 
 ![Calculated local response-tag waveforms for two alternating groups](../figures/rf-charge-modulation.svg)
 
@@ -28,13 +30,13 @@ The geometry study describes alternating low- and high-retained-charge response 
 |---|---|---|
 | Mean retained/local electrical state | Mean tags and their spatial order | Set the static force bias; establish asymmetry. |
 | RF amplitude | Mean-square field contribution and modulation of the tags | Vary the mean response; possibly rectify a nonlinear response or reduce it. |
-| Relative phase | Temporal order of changes across the two layer groups | Change the circulation of the driven response, including possible sign reversal. |
+| Relative phase | Temporal order of changes across the two response groups | Change the circulation of the driven response, including possible sign reversal. |
 | Frequency | Ratio of modulation time to the hypothetical carrier's local relaxation time | Control lag; distinguish a finite-rate response from an instantaneous one. |
-| Envelope and duty cycle | Time dependence of amplitude, rates, and potentially charge retention | Proposed throttling, controlled transients and drive/hold comparisons; not yet simulated. |
+| Envelope and duty cycle | Time dependence of amplitude, rates, and potentially charge retention | Transient response and comparisons between driven and held states remain to be calculated. |
 
-The grouping and dimensionless response-site positions in this supplement follow the illustrative 2-, 8-, 12- and 24-site stack geometries. A response site is a mathematical element, not an independently established physical plate interface. The spatial overlap kernel and all its parameters remain hypotheses.
+The illustrative profiles contain 2, 8, 12 or 24 mathematical sites at dimensionless positions. Both the spatial overlap kernel and its parameters remain hypotheses.
 
-## 2. Electrical mixing: what RF adds to a prepared plate
+## 2. Electrical mixing at a response site
 
 ### 2.1 Local field and charge-sensitive tag
 
@@ -62,7 +64,7 @@ t_i(t)=\frac{\chi_i}{E_{\ast}^2}
 
 Consequences:
 
-- RF can shift the **mean** tag by $`\chi_i E_{i,1}^2/(2E_{\ast}^2)`$, even if its electric field has zero mean. Unequal shifts among plates change spatial order. This is an algebraic consequence of the assumed square-law tag, not evidence of anomalous RF momentum transfer.
+- RF can shift the **mean** tag by $`\chi_i E_{i,1}^2/(2E_{\ast}^2)`$, even if its electric field has zero mean. Unequal shifts among sites change the spatial pattern. This is an algebraic consequence of the assumed square-law tag, not evidence of anomalous RF momentum transfer.
 - A nonzero bias or retained field produces a fundamental component at $`\omega`$; without it, the ideal square law contains a mean term and a second harmonic at $`2\omega`$, not a fundamental term.
 - Changing the sign of the *entire local field* leaves the tag unchanged. Changing only the applied modulation in the presence of a retained field does not generally leave it unchanged.
 - Unequal modulation can increase the tag contrast; common-mode modulation need not do so. Changing RF amplitude is distinct from changing the trapped-charge distribution.
@@ -92,7 +94,7 @@ m_L=\frac{0.4}{1+r^2},\qquad m_H=\frac{0.4r^2}{1+r^2}.
 
 The ratio $`r=\sqrt{m_H/m_L}`$ refers to the mean-square-field proxy (an RMS charge-magnitude ratio only if the assumed common charge-to-field mapping is verified). It is not an asserted instantaneous charge ratio, a voltage prescription, or a measured dielectric state.
 
-Holding $`m_L+m_H=0.4`$ per pair isolates RF modulation from simply raising the mean-square-field proxy. The baseline is the static stack with tags $`m_L,m_H`$. This is **not** equality of true total stored energy, dissipation, terminal real power, or RF input power. In a dense physical stack those quantities must be measured independently.
+Holding $`m_L+m_H=0.4`$ per pair isolates RF modulation from simply raising the mean-square-field proxy. The baseline is the static profile with tags $`m_L,m_H`$. This is **not** equality of true total stored energy, dissipation, terminal real power, or RF input power. In a dense physical stack those quantities must be measured independently.
 
 ## 3. Time-dependent tensor and population dynamics
 
@@ -111,7 +113,7 @@ Here $`A_0`$ is a dimensionless source amplitude, $`\ell`$ is the hypothesized i
 u=(X^2+Y^2)/2,\quad v=\frac{Y(Y^2-3X^2)}{3\sqrt6}.
 ```
 
-These sums are formed before calculating the nonlinear invariants. RF phase relationships therefore act on the collective tensor response; adding individual plate forces is not generally valid.
+These sums are formed before calculating the nonlinear invariants. RF phase relationships therefore act on the collective tensor response; adding individual site forces is not generally valid.
 
 Use the established proposed PT3.51 rates (see [effective theory, section 5](theory.md#5-driven-two-state-kinetics-and-the-force-law)):
 
@@ -211,220 +213,9 @@ The terms distinguish a shifted average state, a shifted average gap, and phase-
 
 ### Symmetry and limiting cases
 
-Suppose an even stack has mirror-symmetric positions and aligned identical structural tensors, with equal mean tags and equal modulation depths in the two groups. Reflection exchanges L and H. For a reflection-even waveform (including the prescribed DC-plus-cosine field after squaring), displaced by phase # Radio-frequency control of PT3.51 plate stacks
+Suppose reflection exchanges groups L and H in a mirror-symmetric profile of aligned, identical sites. Take equal mean tags and modulation depths. For an even periodic waveform $`f`$, the change $`\theta\mapsto-\theta-\phi`$ exchanges $`f(\theta)`$ and $`f(\theta+\phi)`$. The squared, biased cosine satisfies this condition. The quasistatic force changes sign when the two groups exchange, so its cycle average vanishes **at every relative phase**.
 
-**Supplementary research proposal · Brad Hammerstron, independent researcher · 22 December 2026**
-
-[Main preprint](../pdfs/Buhler-PT3.51-main.pdf) · [Effective theory](theory.md) · [Geometry study](geometry-exploration.md) · [Numerical report](../results/rf-control.json) · [Reproduction code](../scripts/reproduce_rf.mjs)
-
-## In plain language
-
-- RF may change the **timing** and size of a layer's electrical response. Under the assumed finite-rate population dynamics, phase changes can reinforce the signed mean force, cancel it or reverse it.
-- It is not a universal amplifier. The original 1.870× result is for a moderately imbalanced 1.5:1 preparation, and an already strongly imbalanced static example has a larger normalized force.
-- The model does not establish a physical operating frequency, absolute force, electrical efficiency, or an actual RF-controlled interaction. The unknown field and its response rate still have to be measured.
-
-## Abstract
-
-Radio-frequency (RF) electrical excitation gives a potential additional means of controlling the spatial charge-dependent response of the PT3.51 stack. This supplement derives the quadratic mixing of local electric fields, the phase-sensitive response of a finite-rate two-sector population, and a conditional time-averaged force. Independently commanded alternating layer groups may change mean force, suppress it, or reverse its direction without mechanically changing the stack. In an illustrative 24-response-site geometry, a moderate mean field-magnitude proxy ratio of 1.5:1 yields a 1.870-fold normalized force at one sampled RF phase and rate, while the opposite phase reverses the normalized force. Conversely, the already strongly imbalanced 8:1 stack receives no robust increase from the sampled RF settings. A further reproducible discrete geometry/RF screen, independent numerical solver, sensitivity branches and slowly varying retention-compensation snapshots are reported in Section 5.4. The physical carrier, its RF coupling, and its relaxation rate remain unidentified; no physical operating frequency, absolute thrust, electrical-efficiency improvement, or demonstrated RF effect is claimed.
-
-**Scope:** this is a proposed finite-frequency extension and synthetic calculation, separate from the independent core preprint. No reported experimental RF-thrust data are used. The RF waveform represents a prescribed local material response; it is not an assertion that a practical device realizes that response.
-
-## 1. How RF could control a stack
-
-The geometry study describes alternating low- and high-retained-charge response groups (L and H). RF potentially adds four independent control variables: local modulation amplitude, relative phase, modulation frequency, and envelope/duty cycle. It is the **local response of each layer**, not merely the voltage or phase at the terminals, that enters the model.
-
-![Conceptual RF control of alternating response-site groups](../figures/rf-stack-control.svg)
-
-![Calculated local response-tag waveforms for two alternating groups](../figures/rf-charge-modulation.svg)
-
-| Control | What it changes in the effective model | Possible benefit |
-|---|---|---|
-| Mean retained/local electrical state | Mean tags and their spatial order | Set the static force bias; establish asymmetry. |
-| RF amplitude | Mean-square field contribution and modulation of the tags | Vary the mean response; possibly rectify a nonlinear response or reduce it. |
-| Relative phase | Temporal order of changes across the two layer groups | Change the circulation of the driven response, including possible sign reversal. |
-| Frequency | Ratio of modulation time to the hypothetical carrier's local relaxation time | Control lag; distinguish a finite-rate response from an instantaneous one. |
-| Envelope and duty cycle | Time dependence of amplitude, rates, and potentially charge retention | Proposed throttling, controlled transients and drive/hold comparisons; not yet simulated. |
-
-The grouping and dimensionless response-site positions in this supplement follow the illustrative 2-, 8-, 12- and 24-site stack geometries. A response site is a mathematical element, not an independently established physical plate interface. The spatial overlap kernel and all its parameters remain hypotheses.
-
-## 2. Electrical mixing: what RF adds to a prepared plate
-
-### 2.1 Local field and charge-sensitive tag
-
-Let the local electric field component relevant to the postulated tag be
-
-```math
-E_i(t)=E_{i,0}+\mathrm{Re}\{\widetilde E_i(\omega)e^{i\omega t}\}
-       =E_{i,0}+E_{i,1}\cos(\omega t+\phi_i).
-```
-
-Here $`E_{i,0}`$ includes the bias and independently characterized retained-charge contribution, and $`E_{i,1}`$ is the local peak modulation amplitude. In the simple even-in-field tag of PT3.51,
-
-```math
-t_i(t)=\chi_i\left(\frac{E_i(t)}{E_{\ast}}\right)^2 .
-```
-
-With fixed real $`\chi_i`$, the exact expansion is
-
-```math
-t_i(t)=\frac{\chi_i}{E_{\ast}^2}
-\left[E_{i,0}^2+\frac{E_{i,1}^2}{2}
-+2E_{i,0}E_{i,1}\cos(\omega t+\phi_i)
-+\frac{E_{i,1}^2}{2}\cos(2\omega t+2\phi_i)\right].
-```
-
-Consequences:
-
-- RF can shift the **mean** tag by $`\chi_i E_{i,1}^2/(2E_{\ast}^2)`$, even if its electric field has zero mean. Unequal shifts among plates change spatial order. This is an algebraic consequence of the assumed square-law tag, not evidence of anomalous RF momentum transfer.
-- A nonzero bias or retained field produces a fundamental component at $`\omega`$; without it, the ideal square law contains a mean term and a second harmonic at $`2\omega`$, not a fundamental term.
-- Changing the sign of the *entire local field* leaves the tag unchanged. Changing only the applied modulation in the presence of a retained field does not generally leave it unchanged.
-- Unequal modulation can increase the tag contrast; common-mode modulation need not do so. Changing RF amplitude is distinct from changing the trapped-charge distribution.
-
-For realistic materials, two measured or hypothesized quantities must not be conflated: ordinary complex permittivity, and the unknown coefficient of the proposed coupling. The local-field transfer matrix can be written
-
-```math
-\widetilde E_i(\omega)=\sum_j \mathcal T_{ij}(\omega)\widetilde V_j(\omega).
-```
-
-The complex $`\mathcal T_{ij}`$ includes coupling among layers and their electrical dispersion. This is a characterization prescription, not a specified RF circuit. Commanded phase at an input is not necessarily the local phase; measure it. Complex dielectric properties and loss vary with frequency, material and temperature [1]. The simple tag model must be tested for dispersion, nonlinearities, and history dependence before these calculations can be translated to any apparatus.
-
-### 2.2 Matched-average comparison used in the calculations
-
-Define $`m_i=\overline{t_i}`$ and $`0\leq\eta_i\leq1`$, the fraction of the mean tag supplied by the AC mean-square contribution in the prescribed waveform. With $`\chi_i>0`$,
-
-```math
-t_i(\theta)=\left[\sqrt{(1-\eta_i)m_i}+\sqrt{2\eta_i m_i}\cos(\theta+\phi_i)\right]^2,
-\quad\theta=\omega t.
-```
-
-Then $`\overline{t_i}=m_i`$ exactly. For aligned L/H sites with a common charge-to-field mapping, take
-
-```math
-m_L=\frac{0.4}{1+r^2},\qquad m_H=\frac{0.4r^2}{1+r^2}.
-```
-
-The ratio $`r=\sqrt{m_H/m_L}`$ refers to the mean-square-field proxy (an RMS charge-magnitude ratio only if the assumed common charge-to-field mapping is verified). It is not an asserted instantaneous charge ratio, a voltage prescription, or a measured dielectric state.
-
-Holding $`m_L+m_H=0.4`$ per pair isolates RF modulation from simply raising the mean-square-field proxy. The baseline is the static stack with tags $`m_L,m_H`$. This is **not** equality of true total stored energy, dissipation, terminal real power, or RF input power. In a dense physical stack those quantities must be measured independently.
-
-## 3. Time-dependent tensor and population dynamics
-
-Retain the core tensor construction, for fixed source positions $`z_i`$. Time $`t`$ is physical time in the equations; the numerical examples use $`k_0t`$:
-
-```math
-H(z,t)=A_0\sum_i e^{-|z-z_i|/\ell}\left[D_i+t_i(t)P\right],
-\quad
-u=\tfrac12\mathrm{tr}(H^2),\quad
-v=\det H,\quad w=Gv.
-```
-
-Here $`A_0`$ is a dimensionless source amplitude, $`\ell`$ is the hypothesized interaction range, $`D_i`$ is the rotated structural tensor, and $`P`$ is the charge-sensitive tensor. For the parallel-axis examples let $`X=\sum_i a_i`$, $`Y=\sum_i a_it_i(t)`$, $`a_i=A_0e^{-|z-z_i|/\ell}`$. Then
-
-```math
-u=(X^2+Y^2)/2,\quad v=\frac{Y(Y^2-3X^2)}{3\sqrt6}.
-```
-
-These sums are formed before calculating the nonlinear invariants. RF phase relationships therefore act on the collective tensor response; adding individual plate forces is not generally valid.
-
-Use the established proposed PT3.51 rates (see [effective theory, section 5](theory.md#5-driven-two-state-kinetics-and-the-force-law)):
-
-```math
-k_a^+=k_0e^{a\beta u+w/2+a\delta},\qquad
-k_a^-=k_0e^{a\beta u-w/2-a\delta},\qquad a=\pm1 .
-```
-
-Let
-
-```math
-\kappa=\sum_a(k_a^++k_a^-)
-=2k_0[e^{w/2}\cosh(\beta u+\delta)+e^{-w/2}\cosh(\beta u-\delta)],
-```
-
-```math
-b(u)=2\mathrm{atanh}[\tanh(\beta u)\tanh\delta],\qquad
-p_{\ast}(z,t)=\frac{1}{1+e^{-[w(z,t)+b(u(z,t))]}}.
-```
-
-For a fixed translated-source position, a local Markovian extension is
-
-```math
-\frac{\partial p}{\partial t}=\kappa(z,t)[p_{\ast}(z,t)-p(z,t)].
-```
-
-The instantaneous steady occupation $`p_{\ast}`$ differs from the actual $`p`$ when relaxation is finite. Its local relaxation time is $`\tau_p=1/\kappa`$; the base rate $`k_0`$ sets the unknown overall rate scale. This is a proposed equation of motion for the hypothesized population, not a measured RF response.
-
-The conditional instantaneous generalized source force in this extension is
-
-```math
-F(t)=-\rho_{\rm ext}\Theta A
-\int_{-\infty}^{\infty}p(z,t)\partial_z w(z,t)\,dz.
-```
-
-The common sector free-energy derivative cancels if distant endpoints match at each time. Here $`\rho_{\rm ext}\Theta`$ is an unknown pressure scale and $`A`$ is the defined interaction area. The signed dimensionless average is
-
-```math
-\boxed{
-\overline{\mathcal F}=\frac{\overline F}{\rho_{\rm ext}\Theta A}
-=-\frac1T\int_0^T dt\int_{-\infty}^{\infty}dz~
-p(z,t)\partial_z w(z,t)
-}
-```
-
-where $`T=2\pi/\omega`$. For slowly varying excitation, substitute $`p=p_{\ast}`$ and average the spatial-loop force over one period. At finite frequency, transport, RF momentum exchange, spatial memory, reaction and complete dynamical closure are not derived by this local equation. In particular, a moving source may require an advection/transport term. The expression is a testable candidate extension, not a completed physical RF theory. Literature on driven statistical forces motivates investigating rates and nonadditivity [2]; work on periodically driven stochastic systems motivates studying time ordering and no-pumping conditions [3]. Neither validates this force law or identifies its carrier.
-
-## 4. Small-signal derivation and phase control
-
-Write a steady state with subscript 0 and let a small dimensionless amplitude $`\epsilon`$ multiply the first harmonic. For example,
-
-```math
-w=w_0+\epsilon\mathrm{Re}[\widehat w e^{i\omega t}]
-+\epsilon^2 w_{2,0}+\text{second harmonics}+\cdots .
-```
-
-Use the same expansion for $`u,p,\kappa`$. Let $`p_0=[1+e^{-(w_0+b(u_0))}]^{-1}`$, $`b'_0=db/du|_{u_0}`$, and $`\widehat s=\widehat w+b'_0\widehat u`$. Linearizing the master equation gives
-
-```math
-\widehat p_{\ast} = p_0(1-p_0)\widehat s,\qquad
-\boxed{\widehat p=\frac{\kappa_0}{\kappa_0+i\omega}\,\widehat p_{\ast}}.
-```
-
-The transfer function yields
-
-```math
-|\widehat p/\widehat p_{\ast}|=[1+(\omega/\kappa_0)^2]^{-1/2},
-\qquad \arg(\widehat p/\widehat p_{\ast})=-\arctan(\omega/\kappa_0).
-```
-
-At a fixed point, fast modulation diminishes population following and changes its phase. The rates depend on position and preparation, so $`\omega/\kappa_0`$ is generally not uniform across the stack.
-
-For a complete second-order mean correction, define
-
-```math
-p_{\ast ,2,0}=p_0(1-p_0)
-\left[w_{2,0}+b'_0u_{2,0}+\tfrac14 b''_0|\widehat u|^2\right]
-+\tfrac14p_0(1-p_0)(1-2p_0)|\widehat s|^2.
-```
-
-Averaging the second-order population equation yields
-
-```math
-p_{2,0}=p_{\ast ,2,0}+\frac{1}{2\kappa_0}
-\mathrm{Re}\left[\widehat\kappa(\widehat p_{\ast}-\widehat p)^{\ast}\right].
-```
-
-Thus the first nonzero mean change from a zero-mean small modulation is generally quadratic:
-
-```math
-\Delta\overline{\mathcal F}=-\epsilon^2\int dz
-\left[p_{2,0}\partial_z w_0+p_0\partial_z w_{2,0}
-+\tfrac12\mathrm{Re}\left(\widehat p(\partial_z\widehat w)^{\ast}\right)\right]+O(\epsilon^3).
-```
-
-The terms distinguish a shifted average state, a shifted average gap, and phase-sensitive correlations. A positive result is not guaranteed; the integrand can have either sign. The often-cited phase lag by itself is not sufficient evidence of enhancement. For large modulation depth the full time-dependent numerical integral, rather than this truncated expansion, must be used.
-
-### Symmetry and limiting cases
-
-Suppose an even stack has mirror-symmetric positions and aligned identical structural tensors, with equal mean tags and equal modulation depths in the two groups. Reflection exchanges L and H. \phi`$, time reflection around the midpoint of the phase exchanges the two instantaneous electrical configurations. More generally the joint tag distribution over one period must be invariant under exchanging the groups; an arbitrary identical but time-asymmetric waveform need not have this symmetry. The instantaneous quasistatic force changes sign under spatial reflection; their cycle average therefore vanishes **for any relative phase in the quasistatic limit**.
+The more general sufficient condition is that exchanging the two tags preserves their joint distribution over a cycle. An asymmetric waveform can violate this condition even when both groups use the same waveform with a phase offset.
 
 For the finite-rate equation, time reflection no longer preserves dissipative dynamics; the same proof does not force zero. Spatial reflection combined with a time *translation* maps $`+\phi`$ to $`-\phi`$, giving the conditional relation
 
@@ -434,7 +225,7 @@ For the finite-rate equation, time reflection no longer preserves dissipative dy
 
 for equal mean tags and identical waveforms. At $`\phi=0`$ or $`\pi`$ the cycle is mapped to itself, so the mean remains zero. In the fast-drive limit the occupation tends to $`p_\infty(z)=\overline{\kappa p_{\ast}}/\overline{\kappa}`$. For the exchange-symmetric equal-mean case it is mirror-even, while the mean spatial gap derivative is mirror-odd; the mean force again tends to zero. For asymmetric waveforms, neither limiting null follows at general phase; zero and half-cycle phase shifts still exchange the groups under a time translation. An intermediate response maximum is a relaxation phenomenon in this example, **not a demonstrated RF resonance**.
 
-## 5. Numerical study: can RF increase or reverse the force?
+## 5. Numerical study of the signed response
 
 ### 5.1 Declared inputs and algorithm
 
@@ -453,9 +244,9 @@ The equal-mean 24-site model has essentially zero static and quasistatic average
 
 ![Calculated phase control at fixed frequency and several mean charge ratios](../figures/rf-phase-control.svg)
 
-For the illustrated 24-site stack with moderate mean tag imbalance $`r=1.5`$, $`\eta_L=\eta_H=0.25`$, the $`+90^\circ`$ phase at $`\Omega=100`$ increases the signed average, while $`-90^\circ`$ reverses it relative to the positive static state. The phase curve is not assumed sinusoidal; the plot comes from a 15-degree sample grid. The 8:1 comparison stays positive in this sampled phase sweep and does not show a gain. The control direction and enhancement depend on which group is advanced, geometry, electrical state, and kinetics.
+For the illustrated 24-site profile with moderate mean tag imbalance $`r=1.5`$, $`\eta_L=\eta_H=0.25`$, the $`+90^\circ`$ phase at $`\Omega=100`$ increases the signed average, while $`-90^\circ`$ reverses it relative to the positive static state. The phase curve is not assumed sinusoidal; the plot comes from a 15-degree sample grid. The 8:1 comparison stays positive in this sampled phase sweep and does not show a gain. The control direction and enhancement depend on which group is advanced, geometry, electrical state, and kinetics.
 
-### 5.3 Does RF increase thrust?
+### 5.3 When does the normalized mean force increase?
 
 The strongest refined examples below are **normalized model calculations**, not measured forces.
 
@@ -472,7 +263,7 @@ The best sampled strong-imbalance case used only L-group modulation and returned
 
 The simulations give experimentally distinguishable mechanisms:
 
-1. **Static redistribution:** unequal RF mean-square shifts change charge-sensitive tags, so a stack can gain force even in the quasistatic limit if its previous spatial pattern was ineffective.
+1. **Static redistribution:** unequal RF mean-square shifts change charge-sensitive tags, so the mean force can increase even in the quasistatic limit if its previous spatial pattern was ineffective.
 2. **Nonlinear waveform rectification:** average force need not equal force evaluated at average tags, even with fixed mean tag sum.
 3. **Finite-rate phase control:** time-ordered activation and lag create a phase-dependent correction that can reinforce or oppose the static response; the 24-site numerical example illustrates both.
 4. **Direct modulation of the hidden drive or coupling:** a further hypothesis could permit $`\delta(t)=\delta_0+\delta_\omega\cos(\omega t+\phi_\delta)`$ or frequency-dependent $`G,\beta,\ell`$. Such effects could enhance, suppress or reshape response, but they are not included or established by this calculation. Their transfer functions require independent measurement.
@@ -597,7 +388,7 @@ See [the full screen CSV](../results/rf-asymmetric.csv) and [the refined cases a
 
 ## 6. Power, loss and interpretation
 
-An amplifier's delivered RF power and the plate stack's actual losses are not determined by the mean tag proxy. For a homogeneous linear lossy dielectric, with relative complex permittivity convention $`\epsilon_r^{\ast}=\epsilon_r'-i\epsilon_r''`$ and peak sinusoidal electric field, the dielectric-loss density is
+An amplifier's delivered RF power and actual material losses are not determined by the mean tag proxy. For a homogeneous linear lossy dielectric, with relative complex permittivity convention $`\epsilon_r^{\ast}=\epsilon_r'-i\epsilon_r''`$ and peak sinusoidal electric field, the dielectric-loss density is
 
 ```math
 \overline q_{\rm diel}=\tfrac12\omega\epsilon_0\epsilon_r''|\widetilde E|^2.
@@ -624,7 +415,7 @@ These are qualification and discrimination tests for a suitably equipped profess
 | Quasistatic symmetry | Use equivalent mirrored groups at equal mean tags and equal modulation amplitudes; test several relative phases sufficiently slowly for internal equilibration. | For reflection-even local waveforms or exchange-symmetric joint distributions the predicted mean is null; asymmetric waveform comparisons are separate. A reproducible resolved discrepancy rejects the assumed quasistatic model if symmetry and calibration hold. |
 | Finite-rate directional control | Randomize relative phase, including $`\phi=0,\pm\pi/2,\pi`$, measure signed mean force, hold mean tags and environmental variables fixed. | Opposite phase sequences predict opposite signed mean force when means and waveforms are equal; zero and antiphase controls predict null. |
 | Frequency-response turnover | Identify the relevant relaxation times independently. Sweep frequency relative to those measured rates with calibrated local fields and temperatures. | Confirm the predicted suppression at both limiting frequencies for the exchange-symmetric sample. Fit-free comparison to the frozen frequency curve is stronger than selecting a peak after the test. |
-| Positive/negative gain in biased stack | Compare static and RF-modulated preparations with independently matched mean tags; test both moderate and strong imbalance. | Test the calculated sign and relative response using independently inferred model coefficients and uncertainty. No universal enhancement factor is predicted. |
+| Change in response for a biased profile | Compare static and RF-modulated preparations with independently matched mean tags; test both moderate and strong imbalance. | Test the calculated sign and relative response using independently inferred model coefficients and uncertainty. No universal enhancement factor is predicted. |
 | RF direct modulation of unknown field or drive | Seek independent evidence that the coupling or the channel rates change with RF after controlling electrical-state modulation. | Treat as a separate mechanism, not a fit to force alone. |
 | Complete device reaction and power | Measure RF real input power, temperature, force on the complete isolated test assembly, emitted momentum and other couplings with suitable dummy controls. | Reject attribution to the proposed interaction if controls identify an alternative source. Do not turn a component-level force into a whole-device thrust claim. |
 
@@ -647,4 +438,3 @@ This document is a proposed RF-control supplement only. The core preprint and it
 3. S. Rahav, J. Horowitz and C. Jarzynski (2008), [Directed Flow in Nonadiabatic Stochastic Pumps](https://doi.org/10.1103/PhysRevLett.101.140602), *Physical Review Letters* 101, 140602. General background on directed response and no-pumping conditions in driven Markov systems; its specific theorem is not being applied as a proof of thrust here.
 4. IEC TS 62758:2012, [Calibration of space charge measuring equipment based on the pulsed electro-acoustic (PEA) measurement principle](https://webstore.iec.ch/en/publication/7418). Measurement methodology reference, not evidence of a new interaction.
 5. U. Seifert (2012), [Stochastic thermodynamics, fluctuation theorems and molecular machines](https://doi.org/10.1088/0034-4885/75/12/126001), *Reports on Progress in Physics* 75, 126001. Framework for thermodynamic accounting of stochastic dynamics.
-

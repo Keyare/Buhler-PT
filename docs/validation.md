@@ -212,10 +212,6 @@ Even a convincing interior-order force contrast is insufficient to establish phy
 
 **Acceptance:** the particular physical realization must pass its predeclared state/operator tests; signed, null and absolute-force predictions on conditions not fitted to force; conventional-force controls; and momentum/energy balances consistent with conservation. If no external reaction is established or the measurement uncertainty cannot distinguish expected force from ordinary artifacts, keep the result provisional. Never call a missing reaction proof of a new field.
 
-## Separate comparison with public force reports
-
-If a specific implementation is eventually independently calibrated and force-tested, compare its documented measurements with other apparatus results only under defined comparable conditions. The [public report ledger](comparison-data.md) preserves five descriptive inventor-reported force readings outside the core proposal. These lack independently established matching, raw records and uncertainty estimates in this repository. Do not treat a descriptive average as a standard plate calibration, infer an unidentified carrier from that average, or multiply reported force by synthetic geometry/RF ratios.
-
 ## Data record and analysis checklist
 
 Use one row per force sample or synchronized sample group. Keep larger raw profile, spectroscopy and calibration records by immutable file identifiers. An empty template is included in [results/measurement-template.csv](../results/measurement-template.csv). At minimum record:

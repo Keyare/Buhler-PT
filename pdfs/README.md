@@ -1,6 +1,8 @@
 # Compiled preprint and mathematical supplements
 
-**Brad Hammerstron · Independent researcher · Model PT3.51 · repository revision 3.51.2**
+**Brad Hammerstron · Independent researcher · Model PT3.51 · PDF build 3.51.2**
+
+Repository revision 3.52.0 retains these files unchanged. The new [Stark study](../supplements/stark/README.md) is available separately.
 
 | Document | PDF | LaTeX source | Pages |
 |---|---|---|---:|

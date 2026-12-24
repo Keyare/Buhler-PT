@@ -11,8 +11,6 @@ import csv
 import json
 import math
 from pathlib import Path
-from xml.sax.saxutils import escape
-import xml.etree.ElementTree as ET
 from reproduce_geometry import COUNTS, SP, GAPS, RATIOS, mesh, force
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,53 +181,9 @@ def csv_write(path,rows):
         writer=csv.DictWriter(file,fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader();writer.writerows(rows)
 
-def poster(path,best,base):
-    W,H=1160,1135
-    out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial,sans-serif" role="img"><title>PT3.51 conditional geometry and resource comparison</title><rect width="{W}" height="{H}" fill="#f8fafc"/>']
-    def txt(x,y,t,s=16,c="#16324a",w=400):
-        out.append(f'<text x="{x}" y="{y}" font-size="{s}" fill="{c}" font-weight="{w}">{escape(str(t))}</text>')
-    def rect(x,y,w,h,c,stroke="none"):
-        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{c}" stroke="{stroke}"/>')
-    def pick(n,p,span=None):
-        return next(v for v in best if v["n"]==n and v["policy"]==p and
-                    (v["family"]=="spacing_grid" if span is None else v["family"]=="fixed_span" and v["span"]==span))
-    txt(36,44,"PT3.51 | geometry, charge contrast and resource limits",29,w=700)
-    txt(36,75,"Conditional calculations only · mathematical response sites, not specified physical plates",17)
-    txt(36,102,"Lengths are center-to-center site intervals in unknown interaction lengths ℓ; the bars indicate relative position.",15)
-    rect(36,118,14,18,"#277da1");txt(58,132,"L = weak tag",13);rect(164,118,14,18,"#d97732");txt(187,132,"H = strong tag",13)
-    txt(36,166,"Best sampled layout with constant per-pair tag proxy and unit response weight",19,w=700)
-    for j,n in enumerate(EVEN_COUNTS):
-        v=pick(n,"unit_pair"); y=181+j*76
-        rect(30,y,1100,68,"white","#d5dfe8");txt(48,y+25,f"{n} sites",18,w=700)
-        pos=positions(n,v["within"],v["between"]); scale=min(180.,415/max(pos[-1],.01))
-        for i,z in enumerate(pos):rect(205+z*scale,y+11,3 if n>24 else 5,18,"#d97732" if i%2 else "#277da1")
-        between = "N/A" if n==2 else f"{v['between']:.3g}ℓ"
-        txt(205,y+51,f"within {v['within']:.3g}ℓ / between {between}",16)
-        txt(695,y+24,f"{v['ratio']:g}:1 field proxy · {v['F']/base:.3g}× two-site baseline",16,w=700)
-        txt(695,y+50,f"F = {v['F']:.4g} (dimensionless)  |  peak u = {v['peak_u']:.3g}",14)
-    txt(36,590,"Does the same gain survive when modeled resources are held fixed?",20,w=700)
-    txt(36,615,"Each entry is the best sampled dimensionless response in its own resource convention; common denominator:",14)
-    txt(36,638,f"extended two-site unit-pair reference F = {base:.5g}. Neither resource proxy equals measured energy or power.",14)
-    xs=[48,170,356,550,758,946]; heads=["Sites","Unit pair","Unit total tag","Fixed structure","Fixed structure","Fixed span 3.75ℓ"]
-    for x,t in zip(xs,heads):txt(x,669,t,13,w=700)
-    txt(xs[3],687,"raw total tag",12);txt(xs[4],687,"weighted total tag",12);txt(xs[5],687,"weighted tag",12)
-    for j,n in enumerate(EVEN_COUNTS):
-        y=704+j*32;rect(36,y-3,1087,28,"#e9f1f5" if j%2==0 else "white")
-        txt(xs[0]+2,y+16,str(n),15,w=700)
-        for x,v in zip(xs[1:],[pick(n,"unit_pair"),pick(n,"unit_total"),pick(n,"fixed_structure_raw_total"),
-                                 pick(n,"fixed_structure_weighted_total"),pick(n,"fixed_structure_weighted_total",3.75)]):
-            txt(x,y+16,f"{v['F']/base:.3g}×",15)
-    txt(36,896,"Collective overlap: summed site tensors enter nonlinear invariants; overlap may reinforce or cancel.",15)
-    txt(36,923,"Odd or even?  The scanned adjacent counts favor some layouts, but count parity alone is not decisive.",15)
-    txt(36,950,"How high can 48 plates get?  Unknown: a plate-to-site map, interaction length and physical force scale are missing.",15,w=700)
-    txt(36,978,"What does 1× mean?  The stated two-site synthetic reference, not the measured output of a plate set.",15)
-    txt(36,1005,"High-density calculations use an unvalidated cubic gap law; higher-order and saturating variants can alter the result.",15)
-    txt(36,1032,"Full grids, numerical checks, fixed physical-span scenarios and sensitivity: docs/geometry-exploration.md",15)
-    txt(36,1070,"No absolute thrust, efficiency, manufacturing dimensions, or operating parameters follow from this figure.",16,w=700)
-    out.append("</svg>"); path.write_text("\n".join(out)+"\n",encoding="utf-8")
-
 def generate(output):
-    res=output/"results"; fig=output/"figures";res.mkdir(parents=True,exist_ok=True);fig.mkdir(parents=True,exist_ok=True)
+    res = output / "results"
+    res.mkdir(parents=True, exist_ok=True)
     rows=scan(); best,base=best_rows(rows); verified=checks(best); sens=sensitivities(best); legacy=legacy_audit()
     summary=dict(schemaVersion=1,scope="Conditional geometry with fixed structural response weight; no physical calibration.",
                  parameters=dict(counts=COUNTS,within=WITHIN,gaps=GAPS,field_ratios=RATIOS,
@@ -240,7 +194,6 @@ def generate(output):
                  common_reference=base,allPassed=True)
     csv_write(res/NAMES[0],rows);csv_write(res/NAMES[1],best);csv_write(res/NAMES[2],sens)
     (res/NAMES[3]).write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
-    poster(fig/"pt351-plate-configuration-guide.svg",best,base)
     return summary
 
 def verify(output):
@@ -269,7 +222,6 @@ def verify(output):
                     except ValueError:
                         if x[k]!=y[k]:raise AssertionError((name,k,x[k],y[k]))
                     else: compare(ax,by)
-    assert ET.parse(output/"figures"/"pt351-plate-configuration-guide.svg").getroot().tag=="{http://www.w3.org/2000/svg}svg"
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--output-dir",type=Path,required=True);p.add_argument("--verify",action="store_true")

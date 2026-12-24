@@ -39,7 +39,7 @@ See [the full model](theory.md#6-trapped-charge-depth-voltage-and-retention) and
 - **Layer direction:** The preferred direction of a material's response can alter the calculated sign. This is not a universal angle rule for real plates.
 - **Radio-frequency (RF) excitation:** A periodic electrical drive could change the timing of responses. Under the additional finite-rate assumptions in the RF supplement, changing relative phase can reinforce, suppress or reverse the calculated force; it does not always increase it.
 
-[Geometry exploration and graphic](geometry-exploration.md) · [RF proposal, graphics, mathematics and tests](rf-stack-control.md)
+[Geometry exploration](geometry-exploration.md) · [RF proposal, graphics, mathematics and tests](rf-stack-control.md)
 
 ## What is known, assumed, or still missing?
 
@@ -57,10 +57,11 @@ See [the full model](theory.md#6-trapped-charge-depth-voltage-and-retention) and
 No. A mathematically consistent response can be derived from stated assumptions even if its proposed physical realization is absent. A successful Python reproduction is verification of the calculation, not evidence for a new field.
 
 **What is the hidden field?**  
-It remains unidentified. The [missing-field research guide](missing-field.md) and [research criteria](../README.md#the-missing-field-or-force-active-research-objective) describe the effective behavior a candidate interaction needs to explain. They do not select a specific mechanism.
+The interaction remains unidentified. The [Stark study](../supplements/stark/README.md) explores one way that particles could transfer momentum. That proposal still needs a source of excited particles and a link to the two independent responses in the [research criteria](missing-field.md).
 
-**Can this tell me how much thrust a physical plate stack will produce?**  
-Not yet. There are conditional normalized force ratios but no independently established physical force normalization. The [geometry exploration](geometry-exploration.md) identifies layouts in the mathematical model, not a manufacturing plan. Published inventor-reported force numbers, recorded separately in the [comparison ledger](comparison-data.md), are not a calibration dataset.
+**Can we predict an absolute force?**
+
+The [geometry study](geometry-exploration.md) gives conditional ratios. The physical force scale still requires independent measurement.
 
 **Why might an even number of layers work differently from an odd number?**  
 An even number can form complete low/high-response pairs in a selected arrangement. An odd number can, but need not, create a symmetric ordering that cancels parts of the model response. Parity alone does not determine force. The relevant tests compare explicitly specified charge order, endpoint conditions, geometry and independent response measurements.

@@ -7,7 +7,6 @@ This revision follows an AI-assisted mathematical, experimental, editorial and n
 - Calibrated response-site weighting, continuum limit, parameter-identifiability conventions and finite driven-volume accounting.
 - Mechanism-neutral missing-field research guide and candidate submission template.
 - Separate reproducible exploratory geometry and RF calculations, including sensitivity, conditional phase control and additional numerical verification.
-- Distinct, source-attributed ledger of selected publicly reported comparison values. They do not calibrate the independent theory.
 - Plain-language documentation, glossary, visual roadmap, claim register, and stronger independent validation protocol.
 - Immutable-reference reproduction checks, native code execution and PDF build provenance.
 

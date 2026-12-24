@@ -4,6 +4,8 @@
 
 [Core effective theory](theory.md) · [Mathematical derivations](derivations.md) · [Validation manual](validation.md) · [Independent references](references.md)
 
+The [Stark quenching study](../supplements/stark/README.md) works through one hypothesis. Candidate 1151906 illustrates how survival through a varying field could distinguish two charge orders. The independent energy and kinetic responses required below still need a physical derivation.
+
 ## What would completing the model mean?
 
 The core theory specifies a conditional relationship between spatially prepared electrical states, an independent gap and activity response, and a modeled directional force. Its simplest case gives
