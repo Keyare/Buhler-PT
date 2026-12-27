@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buhler-PT · Device lab</title><meta name="description" content="Explore curved plates, layered dielectrics and inverse design under hypothetical particle and site assumptions.">
+<style>
+:root{--ink:#152e33;--muted:#52696e;--bg:#edf1f0;--rule:#d9e1df;--teal:#006e64;--light:#e4f4ef;--warm:#8b4a19;--paper:#fff;--nav:#102e32;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:var(--nav);color:white}main,.wrap{width:min(1264px,95%);margin:auto}
+.top,.flex,.tools,.tabs,.nav,.spread,.segment,.tag{display:flex;align-items:center;gap:10px}
+.top{min-height:68px;justify-content:space-between}.logo{font-size:18px;font-weight:700;letter-spacing:.13em;gap:12px}.logo span{font-weight:400;font-size:16px;letter-spacing:0;color:#bed3d1;border-left:1px solid #5b7476;padding-left:14px}.tools{gap:7px}
+button,a.button{font:inherit;color:var(--ink);border:1px solid #c8d6d3;background:#fff;border-radius:7px;cursor:pointer;font-weight:600;padding:8px 12px;font-size:13px;text-decoration:none;transition:.15s}button:hover{background:#e4f5f0;border-color:#8dbcb3}button:disabled{cursor:default;opacity:.45}.top button{background:transparent;color:white;border-color:#547076}.top button:hover{background:#24474c}
+button.primary{color:#fff;background:var(--teal);border-color:var(--teal)}button.primary:hover{background:#00594e}button.sm{padding:5px 9px;font-size:12px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #50bba9;outline-offset:2px}
+.nav{gap:26px;flex-wrap:wrap}.nav button{padding:10px 0 13px;border:0;border-bottom:3px solid transparent;color:#c1d3d3;border-radius:0;background:none;font-size:14px}
+.nav button.active{color:#fff;border-color:#74e6c4}.nav button:hover{color:#fff}
+main{padding:18px 0 50px}.context{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:#37565a;font-size:13px}.tag,.chip{width:fit-content;line-height:1.3;background:var(--light);color:var(--teal);font-size:11px;text-transform:uppercase;font-weight:750;letter-spacing:.08em;padding:6px 9px;border-radius:5px}.tag{background:#ffefd9;color:#844418;white-space:nowrap}.chip{display:inline-block;font-size:11px;letter-spacing:.03em;text-transform:none;white-space:nowrap}.grid{display:grid;grid-template-columns:314px minmax(0,1fr);gap:18px;align-items:start}.card{background:var(--paper);border:1px solid var(--rule);border-radius:13px;min-width:0;overflow:hidden}.pad{padding:20px}.spaced{display:grid;gap:15px;min-width:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.spread{justify-content:space-between;flex-wrap:wrap}h1,h2,h3,h4,p{margin:0}h1{font-size:25px;line-height:1.2;letter-spacing:-.03em}h2{font-size:18px;line-height:1.26;letter-spacing:-.02em}h3{font-size:15px;line-height:1.3}h4,.label{font-size:11px;font-weight:700;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}.muted,small{color:var(--muted)}small,.small{font-size:12px;line-height:1.5}.tiny{font-size:11px}.mt{margin-top:13px}.mb{margin-bottom:14px}.bodycopy p+p,.bodycopy p+ul{margin-top:9px}p{line-height:1.55}a{color:var(--teal);text-underline-offset:2px}.segment{border-radius:8px;background:#edf2f1;gap:2px;padding:4px}.segment button{background:transparent;border-color:transparent;color:#435f63;padding:6px 9px;flex:auto}.segment button.active{background:#fff;color:#064e49;border:1px solid #ccdbd8;box-shadow:0 1px 2px #1223240a}
+.inputs{padding:17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0;display:block}.wide{grid-column:1/-1}.field>span,.flabel{display:block;font-size:12px;color:#395358;font-weight:620;margin-bottom:5px}
+.field .entry{display:flex;align-items:center;padding:0 9px 0 0;min-height:37px;background:#f9fbfa;border-radius:6px;border:1px solid #c9d6d5}
+.entry input,input[type=text],select{width:100%;font:inherit;min-width:0;border:0;background:none;color:var(--ink);padding:8px 7px}.entry input{font-family:var(--mono);font-size:13px;font-weight:600}.entry b{font-size:11px;white-space:nowrap;color:#567075;font-weight:500}
+input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+input[type=range]{accent-color:var(--teal);width:100%;margin:8px 0 0;height:14px;cursor:pointer}
+select,input[type=text]{font-size:13px;background:#f9fbfa;border:1px solid #c9d6d5;border-radius:6px;min-height:37px;text-overflow:ellipsis}
+input:invalid,.bad{background:#ffebe4!important}.section{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}.hint,.warn,.note{font-size:12px;color:#39575c;padding:11px 13px;border-radius:7px;background:#eff4f3;line-height:1.55}.note{background:var(--light);color:#135b50}.warn{background:#fff0df;color:#794011}.mono{font-family:var(--mono)}.num{font:600 23px/1.3 var(--mono);letter-spacing:-.06em}.hero{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;align-items:start}.hero>div+div{border-left:1px solid var(--rule);padding-left:18px}.hero .mainval{font:600 clamp(25px,2.25vw,36px)/1.15 var(--mono);letter-spacing:-.055em;color:var(--teal)}.hero .label{margin-bottom:8px}.hero .num,.hero .mainval{min-height:40px;display:flex;align-items:center;word-break:break-word}.hero .unit{white-space:nowrap;margin-left:5px;font:500 14px/1.3 var(--mono);letter-spacing:-.03em}.hero small{display:block;margin-top:4px}
+.figure{background:#102f34;color:#f3fcfa;border-color:#102f34;position:relative}.figure small,.figure .label{color:#b8cecc}.figure .chip{background:#244b4f;color:#bcf8dd}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:var(--mono)}.sketch{margin:8px 0}.figFoot{border-top:1px solid #456065;margin-top:8px;padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.figFoot b{display:block;color:#fff;font:600 13px/1.45 var(--mono)}
+.chart{margin-top:10px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:4px}.dot.gold{background:#bc7026}.dot.grey{background:#94a4a4}.txtlink{border:0;background:none;font-weight:650;color:var(--teal);padding:4px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;line-height:1.4}.row+.row{border-top:1px solid #e6eceb}.row b{font-family:var(--mono);font-size:13px;text-align:right}.row span:first-child{color:var(--muted);font-size:13px}
+.table{overflow:auto;max-height:355px}table{width:100%;border-collapse:separate;border-spacing:0;font:12px/1.5 var(--mono);white-space:nowrap}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid #e3ebe9}th{background:#f1f6f5;font:600 11px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#3b595e;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}tr.pick,tr:hover{background:#eaf7f3}summary{cursor:pointer;font-weight:650}details[open]>summary{margin-bottom:12px}
+.rule{height:1px;background:var(--rule);margin:14px 0}.oneline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.foot{font-size:12px;padding:16px 0;color:var(--muted)}.formula{overflow:auto;background:#f2f7f5;border-left:3px solid #57ab9c;color:#174b4c;border-radius:4px;padding:12px 14px;font:13px/1.8 var(--mono);margin:10px 0;white-space:pre-wrap}.eqgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.callout{font-size:18px;font-weight:650;margin:5px 0}.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}#notice{font-size:13px;color:#853e0e}#notice:not(:empty){margin-bottom:15px}.pinLine{background:#e6f1ee;border:1px solid #c3d9d3;border-radius:9px;padding:10px 15px;margin-bottom:14px}.minicard{padding:13px 14px;border:1px solid var(--rule);border-radius:9px}.btnrow{display:flex;gap:6px;flex-wrap:wrap}.compact{max-width:940px;margin:auto}.sweep .entry{width:126px}
+@media(min-width:1050px){.equal{align-items:stretch}.equal>.card{display:flex;flex-direction:column}.equal>.card>.last{margin-top:auto;padding-top:10px}}
+@media(max-width:1060px){.grid{grid-template-columns:276px minmax(0,1fr);gap:12px}.pair.viz{grid-template-columns:1fr}.pad{padding:15px}.hero .num{font-size:19px}.hero>div+div{padding-left:10px}.hero .mainval{font-size:24px}.hero .unit{font-size:12px}.inputs{padding:14px}.figure svg,.viz .chart{max-width:520px;margin:auto}.fields{gap:10px}.logo span{font-size:14px}.hero .label{font-size:10px}}
+@media(max-width:770px){.grid,.pair,.eqgrid{grid-template-columns:1fr}.nav{gap:18px}.nav button{font-size:13px}.logo span{display:none}.logo{font-size:15px}.top{min-height:58px}.context{align-items:flex-start;flex-wrap:wrap;gap:6px;font-size:12px}.top button{padding:6px 8px;font-size:12px}.wrap,main{width:94%}.inputs{padding:12px 14px}.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:1/-1}.hero>div:nth-child(2){border-left:0;padding:0}.hero .num,.hero .mainval{min-height:26px}.hero .mainval{font-size:32px}.hero .label{margin-bottom:4px}.entry input,select,input[type=text]{font-size:16px}.tools{gap:4px}.inputs .section{margin-top:12px;padding-top:12px}h1{font-size:22px}.stays{grid-template-columns:1fr 1fr}.stays .num{font-size:18px}#quick{display:flex!important;justify-content:space-between;align-items:center;gap:7px;border-top:1px solid #467175;margin-top:5px;padding:7px 0;line-height:1.4}#quick b{color:#a5eddb}.nav{justify-content:space-between;gap:6px}main{padding-top:10px}}
+@media print{header,.tools,.context,.inputs,button,#pinbar{display:none!important}.grid,.pair{display:block}.card{margin:8px 0;break-inside:avoid}.table{max-height:none}.figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}}
+ 
+[hidden]{display:none!important}
+body{font-size:16px}
+button,button.sm,.field>span,.flabel,.row span:first-child,.context,.nav button,.row b,.entry input,select,.segment button,.btnrow button,.small,.hint,.warn,.note,.tools button{font-size:14px}
+small,.tiny,.tag,.chip,.label,.legend,.entry b,.hero .label,.foot,th,td{font-size:12px}
+.hero .unit{font-size:14px}
+#mobileview {display:none}
+select{appearance:none;-webkit-appearance:none;background:#f9fbfa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%23285c5d' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:28px}
+button{touch-action:manipulation;min-height:36px}
+input[type=range]{height:22px}
+.tag{letter-spacing:.04em}
+#quick b{font-size:16px}
+#quick small{color:#d1e7e5}
+#quick[data-show=no]{display:none!important}
+#quick,#mobileview {scroll-margin:12px}
+#purpose{flex:1 1 310px}
+@media(max-width:1050px){.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:1/-1}.hero>div:nth-child(2){border:0;padding:0}}
+@media(max-width:770px){
+header{position:sticky;top:0;z-index:5}
+#mobileview:not([hidden]){display:flex}
+#grid[data-pane=results] #control,#grid[data-pane=inputs] #output{display:none}
+#grid{grid-template-columns:minmax(0,1fr)}
+#quick{margin-top:1px!important;padding:5px 0!important}
+#mobileview button{min-height:38px}
+#quick button{padding:5px 8px;min-height:32px}
+.top{min-height:54px}.tools button{font-size:13px;padding:6px 8px}
+.nav button{font-size:14px;max-width:36%;padding:8px 0}
+input,select,.entry input{font-size:16px;scroll-margin-top:152px}
+.entry input{padding:9px 7px}
+.panel,.inputs{max-width:100%}
+input[type=range]{height:27px}
+#mobileview{margin-top:8px}
+#purpose{line-height:1.36}
+.table{max-width:100%;-webkit-overflow-scrolling:touch}
+.oneline button{min-height:40px}
+.card{min-width:0}
+}
+@media(max-width:415px){.nav button{font-size:13px}.logo{gap:6px;font-size:13px}.logo svg{width:25px!important}.tools button{padding:5px 6px}.wrap,main{width:95%}.tag{font-size:12px}.hero .num{font-size:17px}.hero .unit{font-size:12px}}
+@media(max-width:359px){.nav button{font-size:12px}.logo svg{display:none}.tools button{font-size:12px}.hero{grid-template-columns:1fr}.hero>div+div{padding:0;border:0}.stays{grid-template-columns:1fr}}
+@media(max-width:385px){.logo{letter-spacing:0}.tools{gap:3px}.logo svg{display:none}}
+</style></head>
+<body>
+<div id="boot" style="max-width:620px;margin:12vh auto;padding:28px;font:16px/1.6 system-ui;color:#193b3b;background:#fff;border-radius:12px">
+ <h1>Buhler-PT Device Lab</h1>
+ <p style="margin:15px 0" id="loadmsg">Device Lab needs JavaScript. Open the live calculator in a browser, or download index.html from GitHub and open it locally.</p>
+ <a id="entry" href="https://github.com/Keyare/Buhler-PT/tree/main/device-lab" style="display:inline-block;background:#006e64;color:#fff;text-decoration:none;padding:10px 16px;border-radius:6px;font-weight:600">View on GitHub</a>
+</div><div id="running" hidden>
+<header><div class="wrap">
+<div class="top"><div class="flex logo"><svg style="width:32px" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10Q16 0 30 10M2 17Q16 7 30 17M2 24Q16 14 30 24" stroke="#7bdfc8" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>BUHLER-PT<span>Device lab</span></div>
+<div class="tools"><button id="pin">Pin</button><button id="save">Export</button><button id="load">Load</button><button id="reset">Reset</button><input type="file" id="file" accept=".json" hidden></div></div>
+<nav class="nav" id="nav" aria-label="Model views"><button data-page="model">Explore</button><button data-page="inverse">Reverse design</button><button data-page="records">Readings</button><button data-page="math">Equations</button></nav><div id="quick" style="display:none"></div>
+</div></header>
+<main>
+<div class="context"><span class="tag">Exploratory model</span><span id="purpose">Thrust and site effects depend on unverified assumptions.</span></div>
+<div id="mobileview" class="segment mb" aria-label="Workspace view"><button data-mobile data-pane="inputs">Inputs</button><button data-mobile data-pane="results">Results</button></div>
+<div id="notice" role="alert"></div><div id="pinbar"></div>
+<div class="grid" id="grid"><aside class="card inputs" id="control"></aside><section id="output" class="spaced"></section></div>
+<div class="foot">Buhler-PT &nbsp; / &nbsp; Device lab 1.1 &nbsp; · &nbsp; 26 Dec 2026 &nbsp; · &nbsp; Local calculations only. No hardware control. <span id="rev"></span></div>
+</main></div>
+<script>
+
+const REV='public-1.1';
+const familyRaw=[["M15346",0.00521527488718,0.000377374283477],["M45137",0.00814377171895,0.000241670652322],["M74928",0.0127166868948,0.00015476598897],["M104719",0.0198573991463,0.0000991122054397],["M134510",0.0310077856062,0.0000634714986964],["M164301",0.0484193705893,0.0000406471748751],["M194092",0.0756079611112,0.0000260304681512],["M223883",0.118063570712,0.0000166699229222],["M253674",0.184358981837,0.0000106754257594],["M283465",0.287880791502,0.00000683654721601],["M313256",0.449532478915,0.00000437812775716],["M343047",0.701955307771,0.00000280375488567],["M372838",1.09611936227,0.00000179552582632],["M402629",1.7116156015,0.00000114985550608],["M432420",2.67272713918,7.3636795722e-7],["M462211",4.17352491659,4.71570354321e-7],["M492002",6.51705517337,3.01993856324e-7],["M521793",10.1765315846,1.93396994578e-7],["M551584",15.8908881906,1.23851517931e-7],["M581375",24.8139874955,7.93145649825e-8],["M611166",38.7476123448,5.07930812916e-8],["M640957",60.5052881039,3.25279109539e-8],["M670748",94.480399359,2.08308880682e-8],["M700539",147.533317215,1.33401096161e-8],["M730330",230.376668983,8.543011896e-9],["M760121",359.738468663,5.47094846709e-9],["M789912",561.73989496,3.50359773507e-9],["M819703",877.169769369,2.243705486e-9],["M849494",1369.72077504,1.43686995156e-9],["M879285",2138.85050202,9.20172130697e-10],["M909076",3339.8642653,5.89278625522e-10]];
+const examples=[["Rise-01",1000,10],["Rise-02",2000,30],["Rise-03",3000,65],["Rise-04",4000,120],["Rise-05",5000,200],["Rise-06",6000,310],["Plateau-01",1000,25],["Plateau-02",2000,65],["Plateau-03",3000,120],["Plateau-04",4000,160],["Plateau-05",5000,160],["Plateau-06",6000,180],["Turn-01",1000,20],["Turn-02",2000,80],["Turn-03",3000,150],["Turn-04",4000,190],["Turn-05",5000,125],["Turn-06",6000,50]];
+'use strict';
+const K=1.380649e-23, EPS=8.8541878188e-12, rad=Math.PI/180, RE=6371000;
+const fam=familyRaw.map(([name,ev,tau],i)=>({name,ev,tau,i,m:1.8035524200280343e-27*ev/familyRaw[10][1],guard:7.548841368892708*(ev/familyRaw[10][1])**2}));
+const defaults={w:70,L:100,g:4,t:0.5,N:3,bend:60,V:25,er:3.5,wiring:'parallel',feed:'shared',pattern:'aligned',mask:'+-+',first:10,second:11,share:0,T:77,density:1e20,eta:25,half:4,flight:'fixed',d:1,geo:'flat',alt:0,scale:1000,lat:50,lon:-110,gst:8,ra:2,dec:35,az:0,el:90,target:150,maxL:250,maxN:12,minGap:1,maxGap:8,keep:50,obs:0,trial:4000,meas:120,run:'Rise'};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const sinc=x=>Math.abs(x)<1e-8?1:Math.sin(x)/x;
+const fweight=(a,b,t)=>a+(b-a)*t;
+// Maxwell normal momentum weight. Integrate out to sixteen thermal standard deviations.
+const grid=Array.from({length:1024},(_,j)=>{const x=(j+.5)/64;return [x,Math.sqrt(2/Math.PI)*x*x*Math.exp(-x*x/2)/64]});
+function direct(z){if(z===0)return 1;let v=0;for(const [x,w] of grid)v+=w*Math.exp(-z/x);return v}
+const ln0=-16, perLog=512, tail=1000;
+const survivalTable=Float64Array.from({length:Math.ceil((Math.log(tail)-ln0)*perLog)+2},(_,i)=>Math.log(direct(Math.exp(ln0+i/perLog))));
+function survive(z){
+ if(z<Math.exp(ln0))return 1-Math.sqrt(2/Math.PI)*z;
+ if(z>tail)return 0;
+ const k=(Math.log(z)-ln0)*perLog, i=Math.floor(k);
+ return Math.exp(fweight(survivalTable[i],survivalTable[i+1],k-i));
+}
+function cutoff(f){if(f<=0)return Infinity;if(f>=1)return 0;let a=0,b=1000;for(let i=0;i<60;i++){let z=(a+b)/2;if(survive(z)>f)a=z;else b=z}return (a+b)/2}
+const z50=cutoff(.5);
+function species(p){
+ const fraction=p.share/100;
+ return [[fam[p.first],1-fraction],[fam[p.second],fraction]].filter(x=>x[1]>0).map(([r,f])=>({...r,f,ell:1e3*Math.sqrt(K*p.T/r.m)*r.tau}));
+}
+function locationModel(p){
+ const phi=p.lat*rad, A=p.az*rad,e=p.el*rad,D=p.dec*rad;
+ const u=Math.sin(e),n=Math.cos(e)*Math.cos(A),east=Math.cos(e)*Math.sin(A);
+ const a=Math.cos(D)*(u*Math.cos(phi)-n*Math.sin(phi)),b=-east*Math.cos(D),c=Math.sin(D)*(u*Math.sin(phi)+n*Math.cos(phi));
+ const phase=(p.gst-p.ra)*15+p.lon;
+ const sky=['sky','both'].includes(p.geo), height=['height','both'].includes(p.geo);
+ const proj=sky?clamp(a*Math.cos(phase*rad)+b*Math.sin(phase*rad)+c,-1,1):1;
+ const factor=height?RE/(RE+p.alt)*Math.exp(-p.alt/p.scale):1;
+ return {a,b,c,dir:Math.abs(proj)<1e-14?0:proj,factor,sky,height};
+}
+function orientation(p,i){
+ switch(p.pattern){
+ case 'aligned':return 1;
+ case 'opposed':return -1;
+ case 'alternate':return i%2?-1:1;
+ case 'split':return i<Math.ceil(p.N/2)?1:-1;
+ case 'custom':return ({'+':1,'-':-1,'0':0})[p.mask[i%p.mask.length]]||0;
+ }
+}
+function prepare(p){
+ const mix=species(p),loc=locationModel(p),guard=Math.min(...mix.map(r=>r.guard));
+ const S=mm=>mix.reduce((v,r)=>v+r.f*survive(mm/r.ell),0);
+ return {mix,loc,guard,S,p0:p.density*K*p.T};
+}
+// Dimensions in mm, potential in kV, fields in MV/m, areas in m², force in µN.
+// A shared inlet is counted once. Each fresh inlet is explicitly a different stock.
+function solve(p,ctx=prepare(p),detail=true){
+ const {loc,guard,S,p0}=ctx, theta=p.bend*rad, curved=theta>0,R=curved?p.w/theta:Infinity,flat=!curved;
+ const axial=sinc(theta/2),pitch=p.g+p.t,depth=p.N*p.g+(p.N+1)*p.t;
+ if(R<=p.t)return {valid:false,fit:false,F:NaN,reason:'Inside radius must exceed the electrode thickness.'};
+ const outer=R+(p.N-1)*pitch+p.g+p.t;
+ const width=flat?p.w:2*outer*Math.sin(theta/2);
+ const height=flat?depth:outer-(R-p.t)*Math.cos(theta/2);
+ const fpath=p.flight==='gap'?p.g:p.d, entry=S(fpath);
+ const bank=[],fresh=p.feed==='fresh', series=p.wiring==='series';
+ let sum=0,csum=0;
+ for(let i=0;i<p.N;i++){
+  const ri=R+i*pitch;
+  const wid=flat?p.w:ri*theta;
+  const shape=flat?p.g/p.w:Math.log1p(p.g/ri)/theta;
+  const cap=EPS*p.er*(p.L/1000)/shape;
+  sum+=shape;csum+=cap;
+  bank.push({i,ri,wid,shape,cap});
+ }
+ let peak=0,weighted=0,remaining=1,area=0,absWeight=0;
+ const baseA=p.w*p.L*axial*1e-6;
+ for(const b of bank){
+   const U=p.V*(series?b.shape/sum:1);
+   const E=U/(b.shape*b.wid);
+   peak=Math.max(peak,E);
+   const sign=orientation(p,b.i);
+   const q=sign?-Math.expm1(-Math.LN2*(E/p.half)**2):0;
+   const dist=fpath+(fresh?0:b.i*pitch);
+   const alive=b.i===0||fresh?entry:S(dist);
+   const inc=fresh?1:remaining;
+   const A=fresh?b.wid*p.L*axial*1e-6:baseA;
+   if(fresh||b.i===0)area+=A;
+   const cred=A*alive*q*inc;
+   weighted+=sign*cred;absWeight+=cred;
+   if(!fresh)remaining*=1-q;
+   if(detail)Object.assign(b,{U,E,sign,q,dist,alive,inc,A,cred});
+ }
+ if(Math.abs(weighted)<absWeight*1e-13)weighted=0;
+ const response=1e6*p0*loc.factor*loc.dir*weighted;
+ const raw=response*p.eta/100;
+ const capF=1e6*p0*loc.factor*area*entry;
+ const fit=peak<=guard*(1+1e-11);
+ const C=series?EPS*p.er*p.L*.001/sum:csum;
+ return {F:fit?raw:NaN,valid:true,fit,peak,guard,capF,weighted,entry,response,axial,C,Ue:.5*C*(1000*p.V)**2,width,height,depth,area,baseA,R,outer,bank,ctx,reason:fit?'':'Peak field exceeds the particle-model guard. Force estimate withheld.'};
+}
+function minGap(p,ctx=prepare(p)){
+ if(p.V===0)return 0;
+ if(p.bend===0)return p.V/ctx.guard/(p.wiring==='series'?p.N:1);
+ const R=p.w/(p.bend*rad);
+ if(R<=p.t)return Infinity;
+ if(p.wiring==='parallel')return R*Math.expm1(p.V/(R*ctx.guard));
+ // Fixed innermost radius and equal radial gaps. The log sum increases with gap.
+ let a=0,b=1;
+ while(b<1e8&&!solve({...p,g:b},ctx,false).fit)b*=2;
+ if(b>=1e8)return Infinity;
+ for(let i=0;i<65;i++){let z=(a+b)/2;if(solve({...p,g:z},ctx,false).fit)b=z;else a=z}
+ return b;
+}
+function single(p,r,target){
+ const ok=r.fit, ratio=target/r.F;
+ let L=ok&&ratio>0&&Number.isFinite(ratio)?p.L*ratio:null;
+ const unit=r.fit?solve({...p,density:1}).F:0;
+ const density=unit&&target/unit>0&&Number.isFinite(target/unit)?target/unit:null;
+ const eta=ok&&r.response!==0?100*target/r.response:null;
+ let alt=null,longitudes=null;
+ if(ok){
+   const {a,b,c,sky,height}=r.ctx.loc;
+   const f0=solve({...p,alt:0}).F;
+   if(height&&f0!==0&&target/f0>0&&target/f0<=1+1e-12){
+     const range=p.scale; let lo=0,hi=1e5;
+     if(RE/(RE+hi)*Math.exp(-hi/range)<=target/f0){
+     for(let j=0;j<58;j++){let z=(lo+hi)/2;if(RE/(RE+z)*Math.exp(-z/range)>target/f0)lo=z;else hi=z}alt=(lo+hi)/2;}
+   }
+   if(sky){
+    const f=solve({...p,geo:height?'height':'flat'}).F,amp=Math.hypot(a,b);
+    const x=(target/f-c)/amp;
+    if(amp>1e-12&&f!==0&&Math.abs(x)<1+1e-11){
+     const phase=Math.atan2(b,a)/rad-(p.gst-p.ra)*15,ang=Math.acos(clamp(x,-1,1))/rad;
+     longitudes=[phase+ang,phase-ang].map(v=>((v+900)%360)-180);
+     if(Math.abs(Math.sin(ang*rad))<1e-6)longitudes.pop();
+    }
+   }
+ }
+ return {L,density,eta,alt,longitudes};
+}
+
+function designs(p){
+ const ctx=prepare(p),out=[],counts={tried:0,field:0,keep:0,target:0,fit:0};
+ if(p.minGap>p.maxGap||!p.target)return {out,counts};
+ const bends=Array.from(new Set([0,30,60,90,120,150,p.bend])).sort((a,b)=>a-b);
+ const gaps=Array.from(new Set(Array.from({length:21},(_,i)=>+fweight(p.minGap,p.maxGap,i/20).toFixed(8)).concat(p.g>=p.minGap&&p.g<=p.maxGap?[p.g]:[])));
+ for(let N=1;N<=p.maxN;N++){
+  for(const bend of bends){
+   const g0=minGap({...p,N,bend},ctx);
+   const candidates=new Set(gaps);
+   if(g0>=p.minGap&&g0<=p.maxGap)candidates.add(g0*(1+1e-12)<=p.maxGap?g0*(1+1e-12):g0);
+   let best=null;
+   for(const g of candidates){
+    counts.tried++;
+    const q={...p,g,bend,N,L:1},r=solve(q,ctx,false);
+    if(!r.fit){counts.field++;continue}
+    if(r.entry<p.keep/100){counts.keep++;continue}
+    const L=p.target/r.F;
+    if(!(L>=1&&L<=p.maxL)){counts.target++;continue}
+    counts.fit++;
+    const volume=L*r.height*r.width/1000;
+    if(!best||volume<best.volume)best={N,bend,g,L,volume,peak:r.peak,entry:r.entry,width:r.width,height:r.height};
+   }
+   if(best)out.push(best);
+  }
+ }
+ out.sort((a,b)=>a.volume-b.volume);
+ return {out,counts};
+}
+const readings={};
+for(const [id,v,y] of examples){
+ const key=id.slice(0,-3); if(!readings[key])readings[key]=[]; readings[key].push({id,v,y});
+}
+function getCurve(key){
+ const rows=[...readings[key]].sort((a,b)=>a.v-b.v);const bin=[];
+ for(const row of rows){
+  let g=bin[bin.length-1];
+  if(!g||row.v-g[0].v>1){g=[];bin.push(g)}
+  g.push(row);
+ }
+ return bin.map(g=>({v:g.reduce((s,r)=>s+r.v/g.length,0),y:g.reduce((s,r)=>s+r.y/g.length,0),lo:g[0].v,hi:g[g.length-1].v,min:Math.min(...g.map(r=>r.y)),max:Math.max(...g.map(r=>r.y)),n:g.length}));
+}
+function forwardCurve(a,v){
+ if(v<a[0].lo||v>a[a.length-1].hi)return null;
+ for(let j=0;j<a.length;j++){
+  if(v>=a[j].lo&&v<=a[j].hi)return a[j].y;
+  if(j&&v<a[j].v)return fweight(a[j-1].y,a[j].y,(v-a[j-1].hi)/(a[j].lo-a[j-1].hi));
+ }
+ return null;
+}
+function reverseCurve(a,y){
+ const res=[];
+ function add(lo,hi){let last=res[res.length-1];if(last&&lo<=last[1]+1e-8)last[1]=Math.max(hi,last[1]);else res.push([lo,hi])}
+ for(let i=0;i<a.length;i++){
+  let u=a[i],v=a[i+1];
+  if(Math.abs(u.y-y)<1e-9)add(u.lo,u.hi);
+  if(!v)break;
+  if(Math.abs(u.y-v.y)<1e-9&&Math.abs(u.y-y)<1e-9){add(u.lo,v.hi);continue}
+  if((u.y-y)*(v.y-y)<0){
+   let r=fweight(u.hi,v.lo,(y-u.y)/(v.y-u.y));add(r,r);
+  }
+ }
+ return res;
+}
+function loo(a){
+ const d=a.slice(1,-1).map((r,i)=>forwardCurve(a.filter((_,j)=>j!==i+1),r.v)-r.y);
+ return d.length?Math.sqrt(d.reduce((s,x)=>s+x*x,0)/d.length):null;
+}
+
+function pinPanel(){
+ if(!pinned||!['model','inverse'].includes(page))return '';
+ const q=solve(pinned);
+ return '<div class="pinLine"><div class="spread"><div><strong>Pinned reference</strong> · '+pinned.N+' gaps / '+fmt(pinned.bend)+'° / '+fmt(pinned.g,4)+' mm / '+fmt(pinned.L,3)+' mm long &nbsp; <b>'+(q.fit?fmt(q.F,3)+' µN modeled':'Withheld')+'</b></div><div class="btnrow">'+btn('restore','Restore')+btn('clear','Remove')+'</div></div><div class="pair mt" style="grid-template-columns:minmax(114px,1fr) 2.3fr;align-items:center">'+input('obs','Measured at pin','µN')+'<div id="cal" class="small"></div></div><small>Use a signed measurement from the pinned configuration. Zero leaves calibration off. This estimates a ratio at constant supply and efficiency. Reset the reference if preparation, materials or instrument conditions change.</small></div>';
+}
+function calText(){
+ if(!pinned)return '';
+ const norm=v=>solve({...v,density:1e20,eta:100});
+ const a=norm(pinned),b=norm(p);
+ if(!a.fit||!b.fit||Math.abs(a.F)<1e-14)return 'The reference is effectively zero or outside a field guard. A ratio is unavailable.';
+ if(['first','second','share','T','half','geo','scale','ra','dec','feed','er','flight'].some(k=>p[k]!==pinned[k]))return 'The material, population or response assumptions changed. Pin a new matched reference for a ratio.';
+ const ratio=b.F/a.F,f=p.obs*ratio,len=p.L*p.target/f;
+ return 'Current / pin <b>'+fmt(ratio,5)+'×</b> &nbsp; '+(p.obs===0?'Enter a nonzero measurement for a scaled estimate.':p.obs*a.F<0?'The measurement has the opposite sign to the pinned model. Check orientation.':'Scaled force <b>'+fmt(f,4)+' µN</b>'+(page==='inverse'?' · Matched length for target <b>'+(len>0&&Number.isFinite(len)?fmt(len,4)+' mm':'unavailable')+'</b>':'')+'<br>Independent of assumed n₀ and η. Values below still use the raw scenario.');
+}
+function allModels(){
+ const rows=fam.map(o=>{
+ const s={...p,first:o.i,share:0},r=solve(s),h=species(s)[0].ell*z50;
+ const g=minGap(s);
+ return [o.name,fmt(o.guard,4),Number.isFinite(g)&&g<1e8?fmt(g,4):'&gt;10⁸',fmt(h,4),h>=g?'Possible':'No overlap',r.fit?fmt(r.F,4):'Withheld',btn('pick'+o.i,'Use')];
+ });
+ return '<details class="card pad" id="family"><summary>Compare all 31 particle models</summary><p class="small mb">Each row uses your current device, site and total bright density for one species alone. Overlap means a single distance can meet both the field guard and half-pressure condition in the simplified check. Force uses the selected flight policy. A pass gives no evidence of abundance or capture.</p>'+table(['Candidate','Guard MV/m','Min gap mm','Half path mm','Same distance','µN',''],rows)+'</details>';
+}
+const $=id=>document.getElementById(id), base='https://github.com/Keyare/Buhler-PT/blob/main/';
+let pane='inputs';
+let p={...defaults},page='model',sub='device',axis='g',pinned=null,choices=[],lastResult=null;
+const fmt=(x,d=2)=>x===null||!Number.isFinite(x)?'—':Math.abs(x)>=1e6||Math.abs(x)>0&&Math.abs(x)<.001?x.toExponential(2):x.toLocaleString('en-US',{maximumFractionDigits:d});
+const sig=x=>Number.isFinite(x)?+x.toPrecision(10):'';
+const options=(obj,v)=>Object.entries(obj).map(([k,x])=>'<option value="'+k+'" '+(String(v)===k?'selected':'')+'>'+x+'</option>').join('');
+const btn=(action,s,cls='sm')=>'<button class="'+cls+'" data-action="'+action+'">'+s+'</button>';
+const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>';
+const hint=(s,cls='hint')=>'<div class="'+cls+' mt">'+s+'</div>';
+const num=(x,u,d=2)=>fmt(x,d)+'<span class="unit"> '+u+'</span>';
+const title=(s)=>'<h3 class="mb">'+s+'</h3>';
+const section=(s)=>'<div class="section">'+title(s)+'</div>';
+const fields=s=>'<div class="fields">'+s+'</div>';
+const table=(labels,items)=>'<div class="table"><table><thead><tr>'+labels.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+items.map(([a,...r])=>'<tr><td>'+[a,...r].join('</td><td>')+'</td></tr>').join('')+'</tbody></table></div>';
+const link=(path,s)=>'<a href="'+base+path+'" target="_blank" rel="noopener noreferrer">'+s+'</a>';
+const bounds={w:[1,2000],L:[1,5000],g:[.001,200],t:[.001,20],N:[1,48,1],bend:[0,160],V:[0,100],er:[1,10000],first:[0,30,1],second:[0,30,1],share:[0,100],T:[1,2000],density:[0,1e40],eta:[0,100],half:[1e-6,1e6],d:[0,1e5],alt:[0,1e5],scale:[1,1e9],lat:[-90,90],lon:[-180,180],gst:[0,24],ra:[0,24],dec:[-90,90],az:[0,360],el:[-90,90],target:[-1e10,1e10],maxN:[1,48,1],maxL:[1,5000],minGap:[.001,200],maxGap:[.001,200],keep:[0,100],trial:[0,100000],meas:[-1e6,1e6],obs:[-1e10,1e10]};
+const configs={
+ wiring:{parallel:'Parallel',series:'Series'},feed:{shared:'One shared inlet',fresh:'Fresh supply per layer'},
+ pattern:{aligned:'Aligned  + + +',alternate:'Alternating  + − +',split:'Half forward, half reversed',opposed:'All reversed  − − −',custom:'Custom sequence'},
+ first:fam.reduce((a,r,i)=>{a[i]=r.name;return a},{}),flight:{fixed:'Independent path',gap:'Use gap as path'},
+ geo:{flat:'No site effect',height:'Earth-fed altitude',sky:'Directional projection',both:'Altitude + projection'},
+ run:{Rise:'Rising curve',Plateau:'Plateau',Turn:'Peak and decline'}
+};configs.second=configs.first;
+function input(k,label,unit='',wide=false,slide=false){
+ const [a,b,step]=bounds[k]||[];
+ const select=configs[k];
+ let inside=select?'<select data-key="'+k+'">'+options(select,p[k])+'</select>':k==='mask'?'<input type="text" data-key="mask" maxlength="48" value="'+p.mask+'" required pattern="[+0\\-]+">':
+ '<div class="entry"><input id="v_'+k+'" type="number" inputmode="'+(a<0||k==='density'?'text':'decimal')+'" data-key="'+k+'" required min="'+a+'" max="'+b+'" step="'+(step||'any')+'" value="'+sig(p[k])+'"><b>'+unit+'</b></div>';
+ if(slide)inside+='<input aria-label="'+label+'" type="range" data-key="'+k+'" min="'+a+'" max="'+b+'" step="'+(step||.5)+'" value="'+p[k]+'">';
+ return '<label class="field '+(wide?'wide':'')+'"><span>'+label+'</span>'+inside+'</label>';
+}
+const makeTabs=(entries,current,attr)=>'<div class="segment mb">'+Object.entries(entries).map(([k,v])=>'<button aria-pressed="'+(current===k)+'" class="'+(current===k?'active':'')+'" data-'+attr+'="'+k+'">'+v+'</button>').join('')+'</div>';
+function controls(){
+ let s=makeTabs({device:'Stack',particles:'Particles',site:'Site'},sub,'sub');
+ if(sub==='device'){
+ s+=fields(input('w','Inner arc width','mm')+input('L','Plate length','mm')+input('g','Clear gap','mm')+input('t','Electrode','mm')+input('N','Gap count','',true,true)+input('bend','Arc angle','°',true,true))
+ +'<div class="oneline mt">'+btn('flat','Flat')+btn('arc','90° arc')+btn('one','One gap')+btn('many','12 gaps')+'</div>'
+ +section('Electrical layout')+fields(input('V','Total bias','kV')+input('er','Relative ε')+input('wiring','Connection','',true)+input('pattern','Response direction','',true)+(p.pattern==='custom'?input('mask','Repeat +, − (hyphen) or 0','',true):'')+input('feed','Particle supply','',true))
+ +hint(p.feed==='shared'?'One inlet supplies every layer. A captured particle cannot push again.':'Each layer gets new particles. Any gain assumes additional external supply.','hint')
+ +'<div class="mt small muted">Prototype dimensions. The model assumes uniform dielectric gaps and ignores edge fields. The field guard is unrelated to electrical safety.</div>';
+ }else if(sub==='particles'){
+ s+=title('Hydrogen-like 2P candidates')+fields(input('first','Primary')+input('second','Secondary')+input('share','Secondary share of total','%',true,true)+input('T','Gas temperature','K')+input('density','Bright density','m⁻³',false)+input('eta','Net directional efficiency','%',true,true)+input('half','Field at 50% encounter response','MV/m',true))
+ +section('Flight before first contact')+fields(input('flight','Path assumption','',true)+(p.flight==='fixed'?input('d','Path distance','mm',true):''))
+ +hint('The 31 rows are alternative hypotheses. A mixture splits one total density. Temperature, population, efficiency and response law are editable assumptions.')
+ +'<div class="btnrow mt">'+btn('null','Set zero imbalance')+btn('lab','77 K')+btn('room','300 K')+'</div>';
+ }else{
+ const sky=['sky','both'].includes(p.geo), geo=['height','both'].includes(p.geo);
+ s+=title('Location hypothesis')+fields(input('geo','Location model','',true)+(geo?input('alt','Altitude','m')+input('scale','Decay length','m'):'')+(sky?input('lat','Latitude N','°')+input('lon','Longitude E','°')+input('az','Axis azimuth','°')+input('el','Axis elevation','°')+input('gst','Greenwich sidereal time','h',true,true)+input('ra','Source RA','h')+input('dec','Declination','°'):''))
+ +hint((sky?'Azimuth runs clockwise from north. Elevation 90° points up. The source coordinate and time are illustrative. ':'')+(geo?'Altitude is measured above a spherical reference surface. ':'')+'No matched site readings establish geographic variation. The default assumes none.')
+ +'<div class="btnrow mt">'+btn('earth','Try altitude')+btn('sky','Try direction')+'</div>';
+ }
+ if(page==='inverse')s+='<div class="section">'+btn('back','Back to Explore')+'</div>';
+ $('control').innerHTML=s;
+}
+function summary(r){
+ const s=species(p),label=s.map(x=>x.name+(s.length===2?' '+fmt(x.f*100,1)+'%':'')).join(' + ');
+ if(!r.valid)return '<div class="warn">'+r.reason+'</div>';
+ return '<div class="card pad"><div class="spread mb"><h2>'+label+'</h2><span class="chip">'+configs.geo[p.geo]+'</span></div><div class="hero"><div><div class="label">Conditional axial force</div><div class="mainval">'+(r.fit?num(r.F,'µN'):'Withheld')+'</div><small>η '+fmt(p.eta)+'% · n₀ '+p.density.toExponential(2)+' m⁻³</small></div><div><div class="label">Pressure ceiling × area</div><div class="num">'+num(r.capF,'µN')+'</div><small>'+(p.feed==='shared'?'One inlet':'Separate supplies')+' · before imbalance</small></div><div><div class="label">Peak field</div><div class="num">'+num(r.peak,'MV/m',3)+'</div><small>Model limit '+fmt(r.guard,3)+' MV/m</small></div></div>'
+ +(!r.fit?hint(r.reason+' Minimum gap at this bend and bias is '+fmt(minGap(p,r.ctx),4)+' mm.','warn'):'')
+ +(p.eta===0||p.density===0?hint('With no directed momentum imbalance or no supply, external thrust is zero.'):p.feed==='fresh'?hint('This calculation uses '+p.N+' separate supplies. The available momentum changes with layer count.','warn'):'')+'</div>';
+}
+
+function picture(r){
+ if(!r.valid)return '';
+ let s='<svg viewBox="0 0 400 230" role="img" aria-label="Electrode cross-section showing aligned and reversed responses"><defs><pattern id="gr" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M 19 0 H 0 V19" fill="none" stroke="#2a474c"/></pattern></defs><rect width="400" height="230" fill="url(#gr)"/>';
+ const half=p.bend*rad/2,scale=Math.min(338/r.width,138/r.height),ytop=43+(138-r.height*scale)*.5;
+ const xy=(h,t)=>[200+scale*(half?(r.R+h)*Math.sin(t):p.w*t/2),ytop+scale*(r.depth-p.t-h+(half?(r.R+h)*(1-Math.cos(t)):0))];
+ function band(h,g,col,outline){
+ const pts=[];for(let j=0;j<=60;j++)pts.push(xy(h+g,(j/30-1)*(half||1)));
+ for(let j=60;j>=0;j--)pts.push(xy(h,(j/30-1)*(half||1)));
+ s+='<polygon points="'+pts.map(a=>a.map(z=>z.toFixed(2)).join(',')).join(' ')+'" fill="'+col+'" stroke="'+(outline||'none')+'" stroke-width=".65"/>';
+ }
+ for(const b of r.bank)band(b.i*(p.g+p.t),p.g,b.sign>0?'#1f7874':b.sign<0?'#9a5e2f':'#435456');
+ for(let j=0;j<=p.N;j++)band(j*(p.g+p.t)-p.t,p.t,'#cfede7','#8dcac3');
+ for(const b of r.bank){
+ if(scale*p.g<12||p.w*scale<20)continue;
+ const y=xy(b.i*(p.g+p.t)+p.g/2,0)[1];
+ s+='<text x="200" y="'+(y+4)+'" fill="white" text-anchor="middle" font-size="13">'+(b.sign>0?'↑':b.sign<0?'↓':'·')+'</text>';
+ }
+ const x1=200-r.width*scale/2,x2=400-x1;
+ s+='<path d="M'+x1+' 193v10m0 -5H'+x2+'m0 -5v10" stroke="#89b2b1" fill="none"/><text x="200" y="220" text-anchor="middle" fill="#d5e6e6" font-size="12">'+fmt(r.width)+' mm outer span</text><path stroke="#a6efd8" stroke-width="2" d="M200 31 V8m-5 5 5 -5 5 5" fill="none"/><text x="213" y="18" fill="#b1d4ce" font-size="11">+ axis</text></svg>';
+ return '<div class="card figure pad"><div class="spread"><h2>Stack section</h2><span class="chip">'+p.N+' gap'+(p.N===1?'':'s')+' · '+fmt(p.bend)+'°</span></div><div class="sketch">'+s+'</div><div class="figFoot"><small>Inner radius<b>'+(p.bend?fmt(r.R)+' mm':'Flat')+'</b></small><small>Total height<b>'+fmt(r.height)+' mm</b></small><small>Projection<b>'+fmt(r.axial*100,1)+'%</b></small></div><small class="last mt">Teal acts forward, amber in reverse. Plate length extends into the page.</small></div>';
+}
+function chart(lines,xlabel,ylabel,points=[],current=null){
+ const all=[].concat(...lines.map(o=>o.data)).concat(points),data=all.filter(q=>Number.isFinite(q[1]));
+ if(!data.length)return hint('No eligible points at this setting.','warn');
+ let min=Math.min(...all.map(q=>q[0])),max=Math.max(...all.map(q=>q[0]));
+ let bottom=Math.min(0,...data.map(q=>q[1])),top=Math.max(0,...data.map(q=>q[1]));
+ if(top===bottom){top+=1;bottom-=1}if(max===min)max+=1;
+ const X=x=>67+(x-min)/(max-min)*308,Y=y=>188-(y-bottom)/(top-bottom)*153;
+ let s='<svg viewBox="0 0 405 240" role="img" aria-label="'+ylabel+' by '+xlabel+'"><text x="8" y="17" font-size="11" fill="#48686b">'+ylabel+'</text>';
+ for(let i=0;i<=4;i++){
+ const v=fweight(bottom,top,i/4),y=Y(v),w=fweight(min,max,i/4),x=X(w);
+ s+='<path d="M67 '+y+'H375" stroke="#dce6e3"/><text x="59" y="'+(y+4)+'" text-anchor="end" fill="#52696e" font-size="10">'+fmt(v,2)+'</text><text x="'+x+'" y="206" fill="#52696e" font-size="10" text-anchor="middle">'+fmt(w,2)+'</text>';
+ }
+ s+='<text x="220" y="230" text-anchor="middle" font-size="11" fill="#48686b">'+xlabel+'</text><path d="M67 '+Y(0)+' H375" stroke="#aec1c0"/>';
+ if(current!==null&&current>=min&&current<=max)s+='<path d="M'+X(current)+' 32V188" stroke="#829b99" stroke-dasharray="3 3"/>';
+ for(const line of lines){
+ let path='',next='M';
+ for(const [x,y] of line.data){if(!Number.isFinite(y)){next='M';continue}path+=next+X(x).toFixed(2)+' '+Y(y).toFixed(2);next='L'}
+ s+='<path d="'+path+'" fill="none" stroke="'+line.color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>';
+ }
+ for(const [v,y,color] of points)if(Number.isFinite(y))s+='<circle cx="'+X(v)+'" cy="'+Y(y)+'" r="4.3" fill="'+(color||'#bc7026')+'" stroke="#fff"><title>'+fmt(v,3)+' / '+fmt(y,3)+'</title></circle>';
+ return '<div class="chart">'+s+'</svg></div>';
+}
+function graph(r){
+ let scale={g:['Gap · mm',.001,Math.max(10,p.g*1.6)],N:['Gap count',1,48],bend:['Bend · degrees',0,160],alt:['Altitude · m',0,Math.max(3000,p.alt*1.2)],gst:['Greenwich sidereal time · h',0,24],V:['Bias · kV',0,Math.max(30,p.V*1.25)]}[axis],data=[],n=axis==='N'?47:96;
+ for(let j=0;j<=n;j++){
+ const x=axis==='N'?j+1:fweight(scale[1],scale[2],j/n);
+ const q=solve({...p,[axis]:x});data.push([x,q.F]);
+ }
+ return '<div class="card pad"><div class="spread"><h2>Force sweep</h2><select id="axis" aria-label="Sweep variable" style="width:120px">'+options({g:'Gap',N:'Layer count',bend:'Curvature',V:'Voltage',alt:'Altitude',gst:'Sidereal time'},axis)+'</select></div>'
+ +chart([{data,color:'#00786a'}],scale[0],'Conditional force · µN',[[p[axis],r.F]],p[axis])
+ +'<div class="legend"><span><i class="dot"></i>Model</span><span><i class="dot gold"></i>Current input</span></div><small class="last mt">'+(axis==='alt'&&!r.ctx.loc.height||axis==='gst'&&!r.ctx.loc.sky?'The selected site model ignores this variable. Change the Site controls to test a dependence.':'Other inputs are fixed. Missing segments fall outside the field guard or geometry domain.')+'</small></div>';
+}
+
+function halfPath(ctx){
+ if(ctx.mix.length===1)return z50*ctx.mix[0].ell;
+ let lo=0,hi=Math.max(...ctx.mix.map(a=>a.ell))*2;
+ for(let j=0;j<60;j++){let mid=(lo+hi)/2;if(ctx.S(mid)>.5)lo=mid;else hi=mid}
+ return hi;
+}
+function limits(r){
+ if(!r.valid)return '';
+ const {mix,loc}=r.ctx;
+ const rows=mix.map(x=>[x.name,fmt(x.ev,5),fmt(x.tau*1e6,4),fmt(x.guard,4),fmt(x.ell*z50,4),fmt(100*survive((p.flight==='gap'?p.g:p.d)/x.ell),2)+'%']);
+ const gmin=minGap(p,r.ctx),maxFlight=halfPath(r.ctx);
+ return '<div class="card pad"><div class="spread mb"><h2>Particle constraints</h2>'+btn('solve','Reverse design','primary')+'</div>'+
+ '<div class="pair stays"><div class="minicard"><div class="label">Minimum gap</div><div class="num">'+(gmin>1e8?'&gt;10⁸':fmt(gmin,4))+' mm</div><small>Under the field guard</small></div><div class="minicard"><div class="label">Half-pressure path</div><div class="num">'+fmt(maxFlight,4)+' mm</div><small>Field-free thermal flight</small></div></div>'
+ +hint((gmin>maxFlight?'No shared distance meets both limits.':'If one distance sets both, the conditional window is '+fmt(gmin,4)+' to '+fmt(maxFlight,4)+' mm.')+' '+(p.flight==='gap'?'The linked path applies this comparison to the first gap.':'Flight path and gap currently vary independently.')+' An energized gap requires a coupled transport calculation.',gmin>maxFlight?'warn':'note')
+ +'<div class="mt">'+table(['Model','Gap energy · eV','2P life · µs','Guard · MV/m','Half path · mm','Entry survival'],rows)+'</div><div class="pair mt"><div>'+row('Terminal capacitance',fmt(r.C*1e12,3)+' pF')+row('Stored field energy',fmt(r.Ue*1000,3)+' mJ')+'</div><div>'+row('Site density factor',fmt(loc.factor,5))+row('Direction factor',fmt(loc.dir,5))+'</div></div></div>';
+}
+function breakdown(r){
+ if(!r.valid)return '';
+ const co=1e6*r.ctx.p0*r.ctx.loc.factor*r.ctx.loc.dir*p.eta/100;
+ const data=r.bank.map(x=>[x.i+1,x.sign===1?'Forward':x.sign===-1?'Reverse':'Passive',fmt(x.U,3),fmt(x.E,3),fmt(x.dist,3),fmt(100*x.inc*x.alive,2),fmt(100*x.q,2),r.fit?fmt(co*x.cred*x.sign,4):'—']);
+ return '<div class="card pad"><div class="spread mb"><h2>Layer contributions</h2><small>Inner to outer</small></div>'+table(['Gap','Response','kV','MV/m','Flight · mm','Arriving %','Encounter %','µN'],data)+'<p class="small muted mt">Arriving pressure accounts for decay and previous encounters. A passive layer still contributes to capacitance. These modeled external impulses exclude internal plate attraction.</p></div>';
+}
+function inversions(r){
+ const z=single(p,r,p.target),loc=locationModel(p);
+ const res=designs(p),c=res.counts;choices=res.out;
+ const list=choices.map((o,i)=>[o.N,fmt(o.bend)+'°',fmt(o.g,4),fmt(o.L,3),fmt(o.width,2),fmt(o.height,2),fmt(o.volume,2),btn('apply'+i,'Use')]);
+ let s='<section class="card pad"><div class="spread mb"><h1>Reverse design</h1><span class="chip">One variable at a time</span></div>'+fields(input('target','Target or measured force','µN')+'<div style="align-self:end" class="btnrow">'+btn('preset150','150 µN')+btn('match','Use current force')+'</div>')+'<p class="small mt">Hold all other controls fixed. Each solution below is an alternative way to match the target.</p><div class="pair mt"><div>'
+ +row('Plate length',z.L?fmt(z.L,4)+' mm':'No unique positive length')
+ +row('Bright density',z.density?fmt(z.density,4)+' m⁻³':'Unresolved')
+ +row('Required efficiency',z.eta===null?'Unresolved':fmt(z.eta,3)+'%'+(z.eta>100.0000001||z.eta<0?' · infeasible':''))+'</div><div>'
+ +row('Altitude',!loc.height?'Model off':z.alt===null?'No distinct solution':fmt(z.alt,2)+' m')
+ +row('Longitude',!loc.sky?'Model off':z.longitudes?z.longitudes.map(x=>fmt(x,2)+'°').join(' or '):'No distinct solution')
+ +row('Current force',r.fit?fmt(r.F,4)+' µN':'Withheld')+'</div></div>'
+ +'<div class="btnrow mt">'+(z.L>=1&&z.L<=5000?btn('length','Apply length'):'')+(z.density>0&&z.density<=1e40?btn('density','Fit density'):'')+(z.eta!==null&&z.eta>=0&&z.eta<=100.0000001?btn('fit','Fit efficiency'):'')+(z.alt!==null?btn('altitude','Apply altitude'):'')+btn('site','Edit site')+'</div>'
+ +hint('One reading constrains the product of density, efficiency, area and site response. A fitted value reproduces that point by construction. Pin a measured reference to cancel an unknown common scale. Longitude also depends on latitude, time, axis and assumed source direction.')+'</section>';
+ s+='<section class="card pad"><h2 class="mb">Find compact configurations</h2>'+fields(input('minGap','Min gap','mm')+input('maxGap','Max gap','mm')+input('maxL','Max length','mm')+input('maxN','Max gaps')+input('keep','Minimum entry pressure retained','%',true,true))
+ +'<p class="small mt">Uses your width, supply, wiring and response pattern. Varies angle, gap and layer count, then solves plate length. Ranks the smallest rectangular envelope for each count and angle. Length must be at least 1 mm.</p>';
+ if(p.minGap>p.maxGap)s+=hint('Minimum gap exceeds maximum gap.','warn');
+ else if(!p.target)s+=hint('Zero force has many trivial solutions. Use a nonzero target for a dimension search.','warn');
+ else {
+ s+=hint(fmt(c.fit,0)+' of '+fmt(c.tried,0)+' sampled combinations fit. Rejected by field or geometry '+fmt(c.field,0)+', survival '+fmt(c.keep,0)+', sign or length '+fmt(c.target,0)+'.',list.length?'note':'warn');
+ if(list.length)s+='<div class="spread mt mb"><h3>'+list.length+' design alternatives</h3>'+btn('csv','Export CSV')+'</div>'+table(['Gaps','Bend','Gap mm','Length mm','Span mm','Height mm','cm³',''],list);
+ else s+='<p class="mt">No solution in the sampled family. Check the supply, signed target, field limit and entry survival before changing the size range.</p>';
+ }
+ return s+hint('Grid candidates are mathematical examples. Boundary solutions have no tolerance margin. This search does not certify voltage safety, total mass, net lift or an optimum for real hardware.')+'</section>'+limits(r);
+}
+function recordPanel(){
+ const a=getCurve(p.run),raw=readings[p.run],v=forwardCurve(a,p.trial),ranges=reverseCurve(a,p.meas),error=loo(a);
+ const data=[].concat(...a.map(r=>[[r.lo,r.y],[r.hi,r.y]]));
+ const pts=raw.map(r=>[r.v,r.y,'#1b6963']);if(v!==null)pts.push([p.trial,v,'#d27720']);
+ return '<div class="card pad"><div class="spread mb"><h1>Synthetic device readings</h1><span class="chip">'+p.run+' · '+raw.length+' readings</span></div><div class="pair"><div>'+chart([{data,color:'#5e9c95'}],'Voltage · V','Example force · µN',pts,v===null?null:p.trial)+'<div class="legend"><span><i class="dot"></i>Example points</span><span><i class="dot gold"></i>Lookup</span></div></div><div>'
+ +row('Example range',fmt(a[0].lo)+'–'+fmt(a[a.length-1].hi)+' V')+row('Interpolated force',v===null?'Outside run':fmt(v,3)+' µN')
+ +row('Voltage for target',ranges.length?ranges.map(([l,h])=>fmt(l)+(Math.abs(h-l)>1e-7?'–'+fmt(h):'')+' V').join(' or '):'Outside run')
+ +row('Interior holdout RMSE',fmt(error,2)+' µN')
+ +hint('Interior points are withheld one at a time. The resulting interpolation error is a diagnostic within this run. It cannot quantify reliability for a different device.')+(v===null?'':'<div class="mt">'+btn('transfer','Use lookup as design target','primary')+'</div>')+'</div></div></div>'
+ +'<div class="card pad"><h2 class="mb">Synthetic inputs</h2>'+table(['Record','Voltage · V','Example µN'],raw.map(r=>[r.id,fmt(r.v,3),fmt(r.y,5)]))
+ +'<p class="small mt">These invented values illustrate interpolation within a single curve. The calculator never extrapolates beyond it. A flat section can give a voltage range, and a peak can give two voltages for one force. To scale a model using your own measurement, choose Explore and then Pin.</p></div>';
+}
+
+function methods(){
+ return '<div class="card pad bodycopy"><h1 class="mb">What the model can answer</h1><p>Compare flat and curved plates or ask which dimensions reach a target under the same assumptions. The calculator uses a simplified pressure model. It does not implement the full PT3.51 theory or establish that the proposed particles exist. The particle density, efficiency, field response and geographical effects are assumptions. The Readings tab uses synthetic data, independent of the model.</p>'
+ +hint('A closed, stationary electrostatic stack has no sustained thrust from its internal forces. With an isotropic equilibrium population and no maintained imbalance, choose η = 0. A nonzero result requires an external momentum partner and continued supply. Mechanical support, preparation recoil, power balance and all reaction forces remain unresolved.','warn')+'</div>'
+ +'<div class="eqgrid"><div class="card pad bodycopy"><h2>Particle scale</h2><div class="formula">σ = √(kT / m)     ℓ = σ τ₂ₚ\nS(d) = √(2/π) ∫₀∞ x² exp(−x²/2 − d/(ℓ x)) dx\nEguard = B / (1280 |q| a)</div>'
+ +'<p>A bright 2P particle moving at normal speed σx survives field-free flight by a factor exp(−d/ℓx). Incident flux times reflection impulse weights the thermal distribution by x². Half of the initial normal pressure survives at d ≈ 0.9802 ℓ. This is a flight scale, independent of the optical wavelength.</p><p>For the fixed-coupling M family, mass scales with the 2→1 energy and the guard scales with its square. B is binding energy, q the effective constituent charge and a the Bohr radius. The guard is a chosen weak-field screen. Use the smaller guard for a mixture. The fixed-path option treats preparation distance separately. Linking the gap to field-free flight is a sensitivity test.</p></div>'
+ +'<div class="card pad bodycopy"><h2>Geometry and fields</h2><div class="formula">rⱼ = W/θ + j(g+t)\nhⱼ = ln(1+g/rⱼ)/θ   (flat limit g/W)\nCⱼ = ε₀ εᵣ L / hⱼ\nEmax,ⱼ = Vⱼ / (hⱼ rⱼ θ)\nAⱼ = L rⱼ θ sinc(θ/2)</div>'
+ +'<p>SI units and radians. W is the arc length at the first gap’s inner face. j begins at zero. Each gap has width g and adjacent electrodes have thickness t. For flat plates rθ → W. Uniform normal loading projects onto the central axis, giving the sinc factor sin(x)/x. At fixed arc width, 90° retains 90.03% of the projected area.</p><p>Parallel gaps see full voltage. In series Vⱼ = V hⱼ / Σh for equal permittivity. Capacitances follow standard series and parallel rules. This is a homogeneous, concentric sector approximation without edges, leads, trapped charge, breakdown or field distortion. Changing εᵣ changes capacitance and energy, with no assumed material thrust boost.</p></div>'
+ +'<div class="card pad bodycopy"><h2>External pressure scenario</h2><div class="formula">qⱼ = 1 − 2^(−(Emax,ⱼ / E₅₀)²)\nBⱼ = product of (1 − qᵢ) for i &lt; j\nS̄(d) = Σₖ fₖ Sₖ(d)\nF = n₀ kT G η μ Σⱼ sⱼ A qⱼ Bⱼ S̄(dⱼ)</div><p>n₀ counts bright particles. k is Boltzmann’s constant, T the assumed population temperature. A one-sided passive reflector transferring up to 2mv per incidence sets the thermal pressure scale n₀kT. The assumed directional efficiency η is between zero and one. G and μ are site factors. The sign s is the response orientation, independent of wiring. A passive gap has s = q = 0.</p><p>The saturating encounter probability and E₅₀ are exploratory assumptions. In shared mode a common projected inlet A₀ feeds one sequence of encounters. Bⱼ is the fraction not intercepted earlier and dⱼ = d + j(g + t). We assume ballistic transmission through intervening material, with no extra scattering. In fresh mode use Aⱼ, Bⱼ = 1 and dⱼ = d for each separate supply. With one inlet, changing layer count redistributes a fixed supply. The pressure ceiling uses the initial S̄(d) and counts the supplied inlet area once. It bounds this passive model only.</p></div>'
+ +'<div class="card pad bodycopy"><h2>Site assumptions</h2><div class="formula">G = Rₑ/(Rₑ + h) exp(−h/λ)\nH = 15°(GST − RA) + longitude\nμ = axis · source</div><p>Uniform mode sets G = μ = 1. The alternative spherical diffusion scenario assumes Earth radius 6,371 km, altitude h and an unknown decay length λ = √(Dτ). The directional scenario projects a proposed sky vector onto the central device axis. In local east, north, up coordinates it is</p><div class="formula">east  = −cos δ sin H\nnorth = sin δ cos φ − cos δ sin φ cos H\nup    = sin δ sin φ + cos δ cos φ cos H</div><p>φ is latitude and δ declination. The signed projection is a trial first harmonic applied to the whole stack. Neither this nor altitude dependence is measured. One force may produce two longitudes, or no useful coordinate. The altitude search is restricted to 0–100 km. Do not infer a device location without matched site data.</p></div></div>'
+ +'<div class="card pad bodycopy"><h2>Inverse calculations and boundaries</h2><div class="formula">Lrequired = L × Ftarget / F\nFlat parallel minimum g = V / Eguard\nCurved parallel minimum g = r₀ expm1[V/(r₀ Eguard)]</div><p>Length, density and efficiency each enter linearly when every other input stays fixed. The inverse search uses 21 gap values including the endpoints, the current gap when in range and the field boundary when possible. It tests 0°, 30°, 60°, 90°, 120°, 150° and the current angle for every requested layer count. It minimizes the enclosing box volume among those samples, holding the layer pattern and wiring fixed. No cost, structural strength, thermal limit, support hardware or insulation margin is included.</p><p>Use Pin before changes. Export saves a JSON scenario for later loading. A design CSV records the ranked combinations for the current assumptions. The application runs locally. The pinned reference uses Fscaled = Fmeasured × Fcurrent / Fpin with a common nonzero unit supply and efficiency for the ratio. This cancels a common unknown normalization while retaining assumptions about field dependence, geometry and survival. A null, negative or missing result should be retained.</p></div>'
+ +'<div class="card pad bodycopy"><h2 class="mb">Model inputs and further reading</h2><p>The 31 M models sample one hypothetical family. They are separate from the 11 configurations discussed in the Stark supplement. The embedded table lists transition energies in eV and lifetimes in seconds. M313256 sets the reference mass (1.80355 × 10⁻²⁷ kg) and weak-field limit (7.54884 MV/m). The limit does not specify safe operating conditions.</p><ul>'+
+ [['docs/theory.md','PT3.51 theory'],['docs/geometry-exploration.md','Geometry exploration'],['docs/validation.md','Validation tests'],['supplements/stark/README.md','Stark supplement'],['device-lab/index.html','Calculator source and model table']].map(([a,b])=>'<li>'+link(a,b)+'</li>').join('')+'</ul></div>';
+}
+function benchControls(){
+ return title('Choose an example')+fields(input('run','Synthetic curve','',true)+input('trial','Look up force at','V',true)+input('meas','Look up voltage for','µN',true))+hint('The two lookups are independent. Selecting a curve resets both inputs to an example point.');
+}
+
+function show(preserve=false){
+ const r=solve(p);lastResult=r;
+ paintPane(r);
+ const retain=document.activeElement && document.activeElement.dataset && document.activeElement.dataset.key==='obs';
+ if(!retain)$('pinbar').innerHTML=pinPanel();
+ if($('cal'))$('cal').innerHTML=calText();
+ const familyOpen=$('family') && $('family').open;
+ $('pin').textContent=pinned?'Re-pin':'Pin';
+ const html=page==='math'?methods():page==='records'?recordPanel():page==='inverse'?inversions(r):summary(r)+(r.valid?'<div class="pair viz equal">'+picture(r)+graph(r)+'</div>'+limits(r)+breakdown(r)+allModels():'');
+ if(preserve&&page==='inverse'){
+  // Keep editable fields and focus while refreshing the computed rows.
+  const next=document.createElement('div'); next.innerHTML=html;
+  for(let i=0;i<2;i++){
+    const a=$('output').children[i],b=next.children[i];
+    const fieldBlock=a.querySelector('.fields'),incoming=b.querySelector('.fields');
+    if(!fieldBlock||!incoming){$('output').innerHTML=html;return}
+    while(fieldBlock.nextSibling)fieldBlock.nextSibling.remove();
+    while(incoming.nextSibling)a.appendChild(incoming.nextSibling);
+  }
+  while($('output').children.length>2)$('output').lastElementChild.remove();
+  while(next.children.length>2)$('output').appendChild(next.children[2]);
+ }else $('output').innerHTML=html;
+ if(familyOpen&&$('family'))$('family').open=true;
+}
+function render(){
+ $('notice').textContent='';
+ $('grid').style.display=page==='math'?'block':'grid';
+ $('control').hidden=page==='math';
+ $('pin').disabled=!['model','inverse'].includes(page);
+ $('purpose').textContent=page==='records'?'Synthetic examples only. These values are independent of the particle and device models.':'Thrust and site effects depend on unverified assumptions. No experimental calibration.';
+ for(let b of document.querySelectorAll('[data-page]')){b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-pressed',b.dataset.page===page)}
+ if(page==='records')$('control').innerHTML=benchControls();else if(page!=='math')controls();
+ show();
+}
+function paintPane(r){
+ 
+ $('mobileview').hidden=page==='math';
+ $('grid').dataset.pane=page==='math'?'results':pane;
+ $('quick').dataset.show=(page==='math'||page==='records')?'no':'yes';
+ $('quick').innerHTML='<span>Model force</span><b>'+(r.fit?fmt(r.F,3)+' µN':'Withheld')+'</b>'+btn('jump',pane==='inputs'?'View results':'Edit inputs','sm');
+ const labels=page==='inverse'?['Device inputs','Solve for target']:page==='records'?['Choose run','Readings table']:['Edit inputs','Stack & results'];
+ let j=0;
+ for(const b of document.querySelectorAll('[data-pane][data-mobile]')){
+  const on=b.dataset.pane===pane;
+  b.textContent=labels[j++];b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);
+ }
+}
+function switchPane(next){pane=next;paintPane(lastResult);window.scrollTo(0,0)}
+function move(to,focus){page=to;pane=focus||(to==='inverse'||to==='math'?'results':'inputs');render();window.scrollTo(0,0)}
+function notice(s){$('notice').textContent=s}
+function allowed(k,v){
+ if(k==='mask')return typeof v==='string'&&/^[+0-]{1,48}$/.test(v);
+ if(configs[k]&&!Object.prototype.hasOwnProperty.call(configs[k],String(v)))return false;
+ if(bounds[k]){let [a,b,n]=bounds[k];return Number.isFinite(v)&&v>=a&&v<=b&&(!n||Number.isInteger(v))}
+ return typeof v==='string';
+}
+function exportText(name,text,type){
+ const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+function safeState(v){
+ const next={};for(const k of Object.keys(defaults)){if(!allowed(k,v[k]))throw Error(k);next[k]=v[k]}return next;
+}
+function change(el){
+ const k=el.dataset.key;
+ if(!k)return;
+ const v=bounds[k]?Number(el.value):el.value;
+ if(el.value===''||!allowed(k,v)){
+ el.classList.add('bad');notice('Check the highlighted input. Results retain the last valid value.');return;
+ }
+ el.classList.remove('bad');notice('');p[k]=v;
+ for(const peer of document.querySelectorAll('[data-key="'+k+'"]'))if(peer!==el)peer.value=el.value;
+ if(k==='run'){
+ const run=readings[p.run];const picked=run[Math.floor(run.length/2)];
+ p.trial=picked.v;p.meas=picked.y;
+ }
+ if(['run','pattern','flight','geo'].includes(k)){if(k==='geo')axis=['height','both'].includes(v)?'alt':v==='sky'?'gst':'g';render()}
+ else if($('output').contains(el)){
+ show(true);
+ }else show();
+}
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.dataset.key&&el.tagName!=='SELECT')change(el);
+ 
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='axis'){axis=el.value;show();return}
+ if(el.dataset.key&&el.tagName==='SELECT')change(el);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.key)e.target.blur()});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el)return;
+ const d=el.dataset;
+ if(d.page){move(d.page);return}
+ if(d.mobile!==undefined){switchPane(d.pane);return}
+ if(d.sub){sub=d.sub;render();return}
+ const act=d.action||el.id;
+ if(act==='save'){
+ const r=solve(p);
+ exportText('Buhler-PT-scenario.json',JSON.stringify({format:'Buhler-PT-device-1',revision:REV,inputs:p,pin:pinned,conditional_uN:r.F,ceiling_uN:r.capF,field_MVm:r.peak,context:'Illustrative assumptions. No verified force or site response.'},null,2),'application/json');return}
+ if(act==='load'){$('file').click();return}
+ if(act==='reset'){p={...defaults};pinned=null;axis='g';sub='device';move('model');return}
+ if(act==='jump'){switchPane(pane==='inputs'?'results':'inputs');return}
+ if(act==='csv'){
+ const rows=[['rank','gaps','bend_deg','gap_mm','length_mm','outer_span_mm','total_height_mm','box_cm3','peak_MV_m','retention','target_uN','arc_width_mm','electrode_mm','voltage_kV','supply','wiring','pattern','mask_codes','model_A','model_B','B_percent','n0_m3','temperature_K','eta_percent','E50_MV_m','flight_policy','flight_mm','site_model','alt_m','scale_m','lat_deg','lon_deg','az_deg','elev_deg','GST_h','RA_h','dec_deg'],...choices.map((o,i)=>[i+1,o.N,o.bend,o.g,o.L,o.width,o.height,o.volume,o.peak,o.entry,p.target,p.w,p.t,p.V,p.feed,p.wiring,p.pattern,'mask_'+p.mask,fam[p.first].name,fam[p.second].name,p.share,p.density,p.T,p.eta,p.half,p.flight,p.flight==='gap'?o.g:p.d,p.geo,p.alt,p.scale,p.lat,p.lon,p.az,p.el,p.gst,p.ra,p.dec])];
+ exportText('Buhler-PT-conditional-designs.csv',rows.map(x=>x.join(',')).join('\n'),'text/csv');return}
+ const r=solve(p),z=single(p,r,p.target);
+ if(act.startsWith('pick')){p.first=+act.slice(4);p.share=0;sub='particles';move('model');return}
+ if(act.startsWith('apply')){const {L,N,g,bend}=choices[+act.slice(5)];Object.assign(p,{L,N,g,bend});sub='device';move('model','results');return}
+ if(act==='solve'){move('inverse');return}
+ if(act==='back'){move('model');return}
+ if(act==='transfer'){p.target=forwardCurve(getCurve(p.run),p.trial);sub='device';move('inverse');return}
+ switch(act){
+ case 'pin':p.obs=0;pinned={...p};window.scrollTo(0,0);break;
+ case 'restore':p={...pinned,obs:p.obs};break;
+ case 'clear':pinned=null;break;
+ case 'flat':p.bend=0;break;
+ case 'arc':p.bend=90;break;
+ case 'one':p.N=1;break;
+ case 'many':p.N=12;break;
+ case 'null':p.eta=0;break;
+ case 'room':p.T=300;break;
+ case 'lab':p.T=77;break;
+ case 'earth':p.geo='height';axis='alt';break;
+ case 'sky':p.geo='sky';axis='gst';break;
+ case 'preset150':p.target=150;break;
+ case 'match':if(r.fit&&Math.abs(r.F)<=1e10)p.target=r.F;else{notice('The current force is outside the target domain.');return}break;
+ case 'fit':p.eta=clamp(z.eta,0,100);sub='particles';break;
+ case 'density':p.density=z.density;sub='particles';break;
+ case 'length':p.L=z.L;sub='device';break;
+ case 'site':sub='site';pane='inputs';window.scrollTo(0,0);break;
+ case 'altitude':p.alt=z.alt;sub='site';break;
+ default:return;
+ }
+ render();
+});
+$('file').onchange=async e=>{
+ try{const file=e.target.files[0];if(!file)return;if(file.size>1e5)throw Error('large');
+ const raw=await new Promise((resolve,reject)=>{let fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsText(file)});const v=JSON.parse(raw);if(v.format!=='Buhler-PT-device-1'||v.revision!==REV)throw Error('version');
+ const next=safeState(v.inputs),pin=v.pin?safeState(v.pin):null;p=next;pinned=pin;sub='device';move('model');
+ }catch(e){notice('This file is not a compatible Buhler-PT device scenario. Current inputs were preserved.')}
+ finally{$('file').value=''}
+};
+$('rev').innerHTML='<a href="https://github.com/Keyare/Buhler-PT" rel="noopener noreferrer" target="_blank">GitHub</a>';
+render();
+
+$('boot').hidden=true;
+$('running').hidden=false;
+
+</script></body></html>

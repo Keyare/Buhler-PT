@@ -12,6 +12,14 @@ PT3.51 asks whether the **arrangement of electrical charge inside a material** c
 
 The proposal is a mathematical model for the *response*, not a discovery of the interaction that produces it. The equations demonstrate conditional relationships; a real material coupling, the external interaction, its dynamics and absolute force still need to be identified experimentally. The model does not establish that a device can propel itself.
 
+## Interactive Device Lab
+
+**[Open Device Lab in your browser](https://keyare.github.io/Buhler-PT/)** · [View or download the standalone HTML](device-lab/index.html)
+
+Compare flat and curved plates, change layer layouts, or enter a target force and search for dimensions that meet it under your assumptions. Use **Pin** to compare a second design with the first. Calculations run in your browser.
+
+The calculator uses a simplified pressure model with 31 hypothetical variants of one particle family. These are separate from the 11 configurations discussed below. The Readings tab uses synthetic examples. The force estimates and geographic effects have no experimental calibration.
+
 ## Stark quenching and a proposed dark particle
 
 An electric field can shorten the life of an excited state through **Stark quenching**. If particles arrive equally from opposite directions, reversing the order of strong and weak fields could change where they decay and reverse the momentum transferred to the material.
