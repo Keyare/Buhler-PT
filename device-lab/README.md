@@ -1,8 +1,24 @@
-# DM-CONVERGE Device Lab
+# Paddle
 
-**[Compare particles](https://keyare.github.io/Buhler-PT/?v=2.3)** · [Open the 3D designer](https://keyare.github.io/Buhler-PT/?v=2.3#design) · [View or download index.html](index.html)
+**[Open the designer](https://keyare.github.io/Buhler-PT/?v=3.0)** · [Equations, LaTeX and Python](https://keyare.github.io/Buhler-PT/?v=3.0#equations) · [Standalone HTML](index.html)
 
-Device Lab 2.3 compares three hypothetical polar doublets using two alternative momentum-transfer calculations. The 3D designer uses a separate pressure approximation. All results depend on an assumed external population. A sustained force would require an external momentum partner and a way to maintain the incident state. No candidate, source, or device force has been verified.
+Paddle is a 3D sandbox for the DM-CONVERGE hypothesis. Change an electrode shape, adjust the distance between faces and compare modeled thrust. No particle supply, sustained net force or working propulsion device has been established. The numbers describe conditional model behavior and provide no basis for choosing safe operating voltages.
+
+## First design
+
+The T-blade preset uses nine parallel ribs on a common backing, facing one return electrode. The reference dimensions follow the multi-blade example in [US11511891B2, Figs. 21–22](https://patents.google.com/patent/US11511891B2/en). The assumed 6.35 mm pitch, 0.635 mm electrode thickness and material model are illustrative. One stack layer is one complete pair. The default pressure trial uses 1054689 at 10²⁰ m⁻³ and 77 K with a 25% directional efficiency. These choices are illustrative and independent of the fitted densities in Particles.
+
+1. Pick **T-blade**, **Flat plates**, **Cone** or **Curve**. Drag the model to orbit. **Spread** exaggerates separation visually and leaves all physical dimensions unchanged.
+2. Add a layer. In **Layout**, pick even, alternating, tapered or individual spacing. One editor covers the gap inside each pair and the link to the next pair. Select an interval to locate it in the drawing. Choose **Dimensions CSV** for numerical values.
+3. In **Stacking**, compare a shared stream that is depleted by earlier encounters with a fresh supply at every active gap. Flipping alternate pairs removes the voltage across links. The signed charge-overlap score can increase, reverse or cancel as spacing changes. It is dimensionless. The separate driven-bath estimate must never be added to the pressure number.
+4. **Optimize gaps** samples uniform, alternating and tapered layouts and refines individual gaps under the current size and field constraints. It holds the shape, layer count, voltage, population and wiring fixed. Choose a forward, magnitude or collective objective. The best sampled result has no global optimality guarantee.
+5. Select **Equations** and tap a name for a short explanation. **Open equation and downloads** gives the full mathematical expression, symbol definitions, a LaTeX document and a Python example. The examples use the standard library or NumPy as indicated by the imports. They can run independently. The catalog includes alternative hypotheses and checks beyond the active pressure calculation.
+
+The blade calculation clips the projected contacts to the return and evaluates tip and valley fields separately. The cylindrical model integrates the radial field and normal projection. Cones use a local curved-field approximation with 48 axial strips and finite overlap. These are geometry-dependent approximations. Fringing fields, the external source and full 3D momentum balance remain unresolved. The 255 mm envelope and weak-field checks gate the displayed force.
+
+**Decay width** describes the range of energies over which a state responds. The induced rate at fixed coupling peaks at ℏ(γᵦ−γₘ)/(2Δ) = 1. For a fixed particle, changing the spacing adjusts the field and residence time. A conversion rate times crossing time near one makes the conversion probability especially sensitive to changes. It need not maximize net thrust. The gap optimizer uses the selected pressure or collective objective.
+
+The **Plate study** tab keeps the earlier parallel, shared and series calculations in a separate workspace. Its **Sweep** and **Reverse** views use that workspace. Its original fixed-count pressure optimizer can change other dimensions as described in the proof below.
 
 ## Test the three candidates
 
@@ -14,11 +30,11 @@ Device Lab 2.3 compares three hypothetical polar doublets using two alternative 
 
 All three have an OH-like pair of opposite-parity levels and use metastable hydrogen as the quenching analogy. The frequency label is the modeled splitting Δ/h. It does not imply a detectable spectral line, a chemical formula, or a specific number of constituent electrons. The two lighter profiles also have a mass comparable to dipositronium.
 
-1. Open **Candidates**. The default rotor comparison uses the same illustrative number density of 10²⁴ m⁻³ for each particle by itself. Select **Fitted at 220 km/s** to reproduce the original comparison with separate inferred densities. **Fitted at 77 K** transfers densities from the thermal calculation. These choices change density only. The rotor velocity distribution stays fixed.
+1. Open **Particles**. The default rotor comparison uses the same illustrative number density of 10²⁴ m⁻³ for each particle by itself. Select **Fitted at 220 km/s** to reproduce the original comparison with separate inferred densities. **Fitted at 77 K** transfers densities from the thermal calculation. These choices change density only. The rotor velocity distribution stays fixed.
 2. Choose one candidate to inspect all six settings, change the area, or enter a signed target to calculate the required number density. The initial 237 µN target changes only the inverse calculation. The two fitted density presets independently inherit this historical target, so their forward values are conditional.
 3. Switch to **Gap test** to vary voltage, face spacing, normal velocity law and terminal delay. Choose **Mix by relative parts** to divide one total incoming population. The three cards show pure populations. The table gives the weighted force and energy contributions. An out-of-domain positive-weight member invalidates the mixture.
-4. **Use particle in Design** or **Use mix in Design** replaces the pressure model’s population and total density. Geometry stays fixed. To test a gap in the other direction, select its faces in **Design**, then choose **Test this gap**. The gap receives its local voltage, separation and projected inner-face area. A design consisting entirely of the three supported candidates also transfers its mix and density. **Copy selected gap** in Candidates keeps the test population. These copies are snapshots.
-5. **Export** saves the scenario, including the selected gap and candidate controls. **Load** accepts earlier Device Lab scenarios. **Export comparison** downloads the current comparison as CSV.
+4. **Use particle in Designer** or **Use mix in Designer** replaces the pressure model’s population and total density. Geometry stays fixed. To test a gap in the other direction, select an interval in **Designer**, then choose **Test selected gap**. The gap receives its local voltage, separation and projected inner-face area. A T-blade within-pair test uses the tip overlap only. A design consisting entirely of the three supported candidates also transfers its mix and density. **Copy selected gap** in Particles keeps the test population. These copies are snapshots.
+5. **Export** saves the scenario, including the full spacing layout and candidate controls. **Load** opens earlier scenarios in the separate plate study. **Export comparison** downloads the current comparison as CSV.
 
 The projected area of a curved face equals its arc width times its length times sinc(θ/2). Gap test uses a one-dimensional, high-field-first coordinate convention. It ignores the pressure model’s efficiency, flight distance, geographic factors and polarity mask. Its single-gap output cannot be multiplied by the number of layers without tracking particle depletion, geometry and replenishment. Use **Optimize pressure** for the original stack objective. It does not optimize the rotor or first-event calculation.
 
@@ -100,9 +116,10 @@ From the repository root, run these checks with Node.js. They extract the functi
 node device-lab/study/rotortest23.cjs
 node device-lab/study/eventtest23.cjs
 node device-lab/study/tests.cjs
+node device-lab/study/shape_test.cjs
 ```
 
-The rotor test checks the 18 signed profiles against stored results and checks inverse densities, area scaling, both source ceilings and ranking. The first-event test exercises immediate and delayed release, the thermal integral, domain guards, and the zero-field limit. The third suite covers the collective calculation. The candidate tests check numerical consistency. They do not test whether the assumed particles exist.
+The rotor test checks the 18 signed profiles against stored results and checks inverse densities, area scaling, both source ceilings and ranking. The first-event test exercises immediate and delayed release, the thermal integral, domain guards, and the zero-field limit. The third suite covers the collective calculation. The fourth checks the blade overlap, flat and curved agreement, cone projection, stack order and field limits. The candidate tests check numerical consistency. They do not test whether the assumed particles exist.
 
 ## Compare spacing across 1–48 layers
 
@@ -112,11 +129,11 @@ Open **Sweep** to vary within-pair and inter-pair spacing independently or alter
 
 The collective score C uses the squared bound charge densities and physical positions on the faces of each gap. The optional driven-bath scale and the original flight pressure are separate, uncalibrated trials. Never add them. The pressure optimizer and inverse tool retain the flight calculation.
 
-## Design a stack
+## Plate study workspace
 
-1. In **Design**, enter 1–48 layers. N layers with shared plates use N + 1 plates. **Separate pairs** uses 2N plates with a spacer between consecutive pairs.
+1. In **Plate study**, enter 1–48 layers. N layers with shared plates use N + 1 plates. **Separate pairs** uses 2N plates with a spacer between consecutive pairs.
 2. Set the length, inner arc width, plate thickness and bend. Choose **Equal gaps** or **Set each gap** to edit the clear dielectric distance for each layer. In **Separate pairs**, use **Set each link** to vary the distances between adjacent pairs.
-3. Drag to rotate the 3D view. Tap a gap or the ruler to highlight its exact face positions. Use the arrow buttons to step through every gap, **Detail** to magnify the ruler, or **Edit this gap only** to change a single distance. Use the front, side or top view for alignment. **Spread** exaggerates thin layers for visibility. Numerical dimensions always use the actual geometry.
+3. Drag to rotate the 3D view. Tap a gap or the ruler to highlight its exact face positions. Use the arrow buttons to step through every gap, **Detail** to magnify the ruler and edit spacing in the stack controls. Use the front, side or top view for alignment. **Spread** exaggerates thin layers for visibility. Numerical dimensions always use the actual geometry.
 4. Open **Exact dimensions** to see and export plate positions, radii, arc lengths, chord widths, clearances and pitches. The CSV preserves the calculated values at browser floating-point precision. These dimensions have no manufacturing tolerances.
 5. Select **Edit mix**, choose a family and variant, and add more populations if desired. Relative parts of 3 and 1 represent 75% and 25% of a single total density.
 6. Select **Limits** to set the minimum gap, minimum plate thickness and maximum terminal voltage. **Optimize pressure** applies the calculated pressure maximum. **Undo** restores the previous design.
@@ -173,7 +190,7 @@ With bend θ in radians, first arc width W, gaps gⱼ and plate thickness t, the
 
 The thermal calculation weights the incident flux by normal momentum. The pressure scale of a perfectly reflecting face is n₀kT. The field-free survival factor S(d) decreases with distance. Mixtures average S using the selected number fractions. A shared inlet counts each arriving particle once. Independent inlets require a fresh supply for each biased gap, including a biased spacer. The **Equations** tab gives the field, survival, geographic and force formulas.
 
-## Why Optimize finds the model maximum
+## Why the plate study optimizer finds its pressure maximum
 
 The optimizer keeps the layer count, particle identities and fractions, total population, temperature, response law, directional efficiency, feed mode, flight policy and site fixed. Changing the supply would change the physical question. Permittivity affects stored energy and capacitance only. The optimization varies dimensions, gaps, plate thickness, curvature, terminal voltage and response orientation. Shared stacks may switch between series and parallel. Separate pairs retain their topology and pair order, so the number of biased intervals stays fixed.
 

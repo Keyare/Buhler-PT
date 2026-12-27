@@ -1,6 +1,6 @@
 # DM-CONVERGE | Charged-face spacing, 1–48 layers
 
-[Open Device Lab](https://keyare.github.io/Buhler-PT/) · [Summary by layer count](summary.csv) · [All trials, including exclusions](raw/) · [Calculator guide](../README.md)
+[Open Paddle](https://keyare.github.io/Buhler-PT/) · [Summary by layer count](summary.csv) · [All trials, including exclusions](raw/) · [Calculator guide](../README.md)
 
 **The calculation gives no universal 24-layer optimum.** A flat stack with two alternating gap widths has a symmetry that cancels its signed collective response for odd counts. At 24 layers that cancellation can disappear. Curvature or a different gap sequence changes the symmetry.
 
@@ -49,7 +49,7 @@ node device-lab/study/run.cjs
 
 The tests compare [model.cjs](model.cjs) with the embedded calculator source, verify archived scores and symmetry, then compare an independent direct line integral using the face table against area quadrature in 60 cases. The largest difference was 3.59 × 10⁻¹⁸ or less. Across the grid the maximum absolute change from six to twelve nodes was 6.80 × 10⁻¹³ or less. These checks test numerical agreement. The geometry-to-response mapping is conjectural.
 
-In Device Lab choose **Sweep**, select the layout, choose **5 kV · flat test**, then **Run 1–48** to repeat the baseline with the default design. **Use** applies one tested geometry. Edit individual spacings in **Design**. The main **Optimize pressure** control uses its own fixed-count pressure objective.
+In Paddle choose **Sweep**, select the layout, choose **5 kV · flat test**, then **Run 1–48** to repeat the baseline with the default design. **Use** applies one tested geometry. Edit individual spacings in **Plate study**. The plate study **Optimize pressure** control uses its own fixed-count pressure objective.
 
 In [summary.csv](summary.csv) each series has 48 rows. A zero best C with blank A and B indicates complete cancellation for that count. Empty best C means no eligible case. Columns ending in C describe the largest absolute collective response. Columns ending in P describe the largest absolute pressure thrust. The table retains the signed values. Exact ties select the first sampled configuration. Differences within integration error or rounding do not identify a unique winner. The interactive sweep flags ties within 10⁻¹⁰ relative or the sum of both quadrature changes, whichever is larger.
 
