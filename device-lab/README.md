@@ -1,24 +1,41 @@
-# Paddle
+# Paddle · Device lab
 
-**[Open the designer](https://keyare.github.io/Buhler-PT/?v=3.0)** · [Equations, LaTeX and Python](https://keyare.github.io/Buhler-PT/?v=3.0#equations) · [Standalone HTML](index.html)
+**[Open the designer](https://keyare.github.io/Buhler-PT/?v=3.1)** · [Equations, LaTeX and Python](https://keyare.github.io/Buhler-PT/?v=3.1#equations) · [Standalone HTML](index.html)
 
 Paddle is a 3D sandbox for the DM-CONVERGE hypothesis. Change an electrode shape, adjust the distance between faces and compare modeled thrust. No particle supply, sustained net force or working propulsion device has been established. The numbers describe conditional model behavior and provide no basis for choosing safe operating voltages.
 
 ## First design
 
-The T-blade preset uses nine parallel ribs on a common backing, facing one return electrode. The reference dimensions follow the multi-blade example in [US11511891B2, Figs. 21–22](https://patents.google.com/patent/US11511891B2/en). The assumed 6.35 mm pitch, 0.635 mm electrode thickness and material model are illustrative. One stack layer is one complete pair. The default pressure trial uses 1054689 at 10²⁰ m⁻³ and 77 K with a 25% directional efficiency. These choices are illustrative and independent of the fitted densities in Particles.
+The T-blade preset uses nine parallel ribs on a common backing, facing one return electrode. The reference dimensions follow the multi-blade example in [US11511891B2, Figs. 21–22](https://patents.google.com/patent/US11511891B2/en). The assumed 6.35 mm pitch, 0.635 mm electrode thickness and material model are illustrative. One stack layer is one complete pair. The default uses the 1054689 profile at 10²⁰ m⁻³ and an illustrative pair of opposing beams at 220 km/s with zero terminal delay. The density is independent of earlier fits.
 
 1. Pick **T-blade**, **Flat plates**, **Cone** or **Curve**. Drag the model to orbit. **Spread** exaggerates separation visually and leaves all physical dimensions unchanged.
 2. Add a layer. In **Layout**, pick even, alternating, tapered or individual spacing. One editor covers the gap inside each pair and the link to the next pair. Select an interval to locate it in the drawing. Choose **Dimensions CSV** for numerical values.
-3. In **Stacking**, compare a shared stream that is depleted by earlier encounters with a fresh supply at every active gap. Flipping alternate pairs removes the voltage across links. The signed charge-overlap score can increase, reverse or cancel as spacing changes. It is dimensionless. The separate driven-bath estimate must never be added to the pressure number.
+3. In **Stacking**, compare a shared stream that is depleted by earlier encounters with a fresh supply at every active gap. Flipping alternate pairs removes the voltage across a link when the adjacent drives match. The signed charge-overlap score can increase, reverse or cancel as spacing changes. It is dimensionless. The separate driven-bath estimate must never be added to the modeled thrust.
 4. **Optimize gaps** samples uniform, alternating and tapered layouts and refines individual gaps under the current size and field constraints. It holds the shape, layer count, voltage, population and wiring fixed. Choose a forward, magnitude or collective objective. The best sampled result has no global optimality guarantee.
-5. Select **Equations** and tap a name for a short explanation. **Open equation and downloads** gives the full mathematical expression, symbol definitions, a LaTeX document and a Python example. The examples use the standard library or NumPy as indicated by the imports. They can run independently. The catalog includes alternative hypotheses and checks beyond the active pressure calculation.
+5. Select **Equations** and tap a name for a short explanation. **Open equation and downloads** gives the full mathematical expression, symbol definitions, a LaTeX document and a Python example. The examples use the standard library or NumPy as indicated by the imports. They can run independently. The catalog includes alternative hypotheses and checks beyond the active calculation.
 
 The blade calculation clips the projected contacts to the return and evaluates tip and valley fields separately. The cylindrical model integrates the radial field and normal projection. Cones use a local curved-field approximation with 48 axial strips and finite overlap. These are geometry-dependent approximations. Fringing fields, the external source and full 3D momentum balance remain unresolved. The 255 mm envelope and weak-field checks gate the displayed force.
 
 **Decay width** describes the range of energies over which a state responds. The induced rate at fixed coupling peaks at ℏ(γᵦ−γₘ)/(2Δ) = 1. For a fixed particle, changing the spacing adjusts the field and residence time. A conversion rate times crossing time near one makes the conversion probability especially sensitive to changes. It need not maximize net thrust. The gap optimizer uses the selected pressure or collective objective.
 
-The **Plate study** tab keeps the earlier parallel, shared and series calculations in a separate workspace. Its **Sweep** and **Reverse** views use that workspace. Its original fixed-count pressure optimizer can change other dimensions as described in the proof below.
+## Change particles and charge in Designer
+
+**Particles** changes the live thrust. **Add particle** creates a mixture. Relative parts of 3 and 1 assign 75% and 25% of one total density. In Auto, a mix drawn entirely from the three featured candidates uses the first-conversion calculation. Other mixes use a common pressure model for all members and can give tied estimates. The active calculation appears beside the thrust. **Pressure only** reproduces the earlier model, including for saved 3.0 designs. You can switch an imported design to Auto.
+
+At the default 25 kV T-blade settings the first-conversion calculation gives 46.392 pN for 1054689, 19.450 pN for 1055689 and 72.561 pN for 1088491. These are modeled forces at equal assumed density. Ranking changes with the inputs. The [stack equation](https://keyare.github.io/Buhler-PT/?v=3.1#equations/stack-events) includes a runnable example.
+
+Each strip uses the local peak field as the high zone in the two-zone gap approximation and the physical separation as its transit length. The shared supply tracks the surviving fraction for each particle and projected strip. It treats transmitted particles as equal opposing beams again at the next gap. It omits repeated scattering. A fresh supply replaces the entire population at each interval. The choice of response direction is independent of electrical polarity. These are unverified transport assumptions.
+
+**Charge** controls first polarity, pair orientation, relative permittivity and each layer’s percentage of the main voltage. Add a layer and enter one relative charge magnitude per layer under **Charge ratios**. **Apply ratio** adjusts drive fractions for the current capacitances. It sets the highest required fraction to 100%. Later changes to spacing keep the voltages fixed, so check the actual ratio after optimizing. Within each ideal gap the two faces have equal and opposite free charges. The [charge equation](https://keyare.github.io/Buhler-PT/?v=3.1#equations/drive-ratios) explains the difference between layer charge and the charge across a link. Changing permittivity alone changes charge at fixed voltage. No extra thrust from that change is assumed.
+
+## Explore the current design
+
+- **Plate study** reports face potentials, fields, signed free and bound charges, and modeled thrust for each pair and link.
+- **Reverse** starts at the current thrust. It searches for the density, voltage or common gap scale that could match a selected target, changing one at a time. It checks proposals with the forward model. A sampled search can miss solutions.
+- **Sweep** varies layer count from 1 to 48, voltage or all gaps together. Added layers repeat the final drive fraction. Individual spacing repeats the last available gap of each kind. Tapered and alternating presets regenerate for the requested count.
+- **Readings** calculates a voltage series and lets you try a specific voltage. These are predictions. The original synthetic examples are separate.
+
+Reviewing a result leaves the design intact until you choose **Use**. Export and load preserve drive settings, population, geometry and response mode. Optional advanced plate tools keep an independent geometry for the original shared-electrode and series studies.
 
 ## Test the three candidates
 
@@ -30,13 +47,13 @@ The **Plate study** tab keeps the earlier parallel, shared and series calculatio
 
 All three have an OH-like pair of opposite-parity levels and use metastable hydrogen as the quenching analogy. The frequency label is the modeled splitting Δ/h. It does not imply a detectable spectral line, a chemical formula, or a specific number of constituent electrons. The two lighter profiles also have a mass comparable to dipositronium.
 
-1. Open **Particles**. The default rotor comparison uses the same illustrative number density of 10²⁴ m⁻³ for each particle by itself. Select **Fitted at 220 km/s** to reproduce the original comparison with separate inferred densities. **Fitted at 77 K** transfers densities from the thermal calculation. These choices change density only. The rotor velocity distribution stays fixed.
+1. Open **Compare**. The default rotor comparison uses the same illustrative number density of 10²⁴ m⁻³ for each particle by itself. Select **Fitted at 220 km/s** to reproduce the original comparison with separate inferred densities. **Fitted at 77 K** transfers densities from the thermal calculation. These choices change density only. The rotor velocity distribution stays fixed.
 2. Choose one candidate to inspect all six settings, change the area, or enter a signed target to calculate the required number density. The initial 237 µN target changes only the inverse calculation. The two fitted density presets independently inherit this historical target, so their forward values are conditional.
 3. Switch to **Gap test** to vary voltage, face spacing, normal velocity law and terminal delay. Choose **Mix by relative parts** to divide one total incoming population. The three cards show pure populations. The table gives the weighted force and energy contributions. An out-of-domain positive-weight member invalidates the mixture.
-4. **Use particle in Designer** or **Use mix in Designer** replaces the pressure model’s population and total density. Geometry stays fixed. To test a gap in the other direction, select an interval in **Designer**, then choose **Test selected gap**. The gap receives its local voltage, separation and projected inner-face area. A T-blade within-pair test uses the tip overlap only. A design consisting entirely of the three supported candidates also transfers its mix and density. **Copy selected gap** in Particles keeps the test population. These copies are snapshots.
-5. **Export** saves the scenario, including the full spacing layout and candidate controls. **Load** opens earlier scenarios in the separate plate study. **Export comparison** downloads the current comparison as CSV.
+4. **Use particle in Designer** or **Use mix in Designer** sets the designer population and total density and selects Auto. A beam-based gap test also copies speed and delay. Geometry stays fixed. To test a gap in the other direction, select an interval in **Designer**, then choose **Test selected gap**. The gap receives its local voltage, separation and projected inner-face area. A T-blade within-pair test uses the tip overlap only. A design consisting entirely of the three supported candidates also transfers its mix and density. **Copy selected gap** in Particles keeps the test population. These copies are snapshots.
+5. **Export** saves the scenario, including the full spacing layout and candidate controls. **Load** opens earlier Paddle designs with the pressure response. Legacy plate scenarios open in the advanced workspace. **Export comparison** downloads the current comparison as CSV.
 
-The projected area of a curved face equals its arc width times its length times sinc(θ/2). Gap test uses a one-dimensional, high-field-first coordinate convention. It ignores the pressure model’s efficiency, flight distance, geographic factors and polarity mask. Its single-gap output cannot be multiplied by the number of layers without tracking particle depletion, geometry and replenishment. Use **Optimize pressure** for the original stack objective. It does not optimize the rotor or first-event calculation.
+The projected area of a curved face equals its arc width times its length times sinc(θ/2). Gap test uses a one-dimensional, high-field-first coordinate convention. It ignores the pressure model’s efficiency, flight distance, geographic factors and polarity mask. Its single-gap output cannot be multiplied by the number of layers without tracking particle depletion, geometry and replenishment. In the advanced workspace use **Optimize pressure** for the original stack objective. It does not optimize the rotor or first-event calculation.
 
 ## Corrected rotor comparison
 
@@ -117,28 +134,29 @@ node device-lab/study/rotortest23.cjs
 node device-lab/study/eventtest23.cjs
 node device-lab/study/tests.cjs
 node device-lab/study/shape_test.cjs
+node device-lab/study/particle-test.cjs
 ```
 
-The rotor test checks the 18 signed profiles against stored results and checks inverse densities, area scaling, both source ceilings and ranking. The first-event test exercises immediate and delayed release, the thermal integral, domain guards, and the zero-field limit. The third suite covers the collective calculation. The fourth checks the blade overlap, flat and curved agreement, cone projection, stack order and field limits. The candidate tests check numerical consistency. They do not test whether the assumed particles exist.
+The rotor test checks the 18 signed profiles against stored results and checks inverse densities, area scaling, both source ceilings and ranking. The first-event test exercises immediate and delayed release, the thermal integral, domain guards, and the zero-field limit. The third suite covers the collective calculation. The fourth checks the blade overlap, flat and curved agreement, cone projection, stack order and field limits. The fifth tests first-conversion thrust, shared depletion, mixture sums, unequal drive, signed charge and stored energy. The candidate tests check numerical consistency. They do not test whether the assumed particles exist.
 
-## Compare spacing across 1–48 layers
+## Advanced study of spacing across 1–48 layers
 
 **[Study, equations and all test results](study/README.md)** · [Summary CSV](study/summary.csv)
 
-Open **Sweep** to vary within-pair and inter-pair spacing independently or alternate gap sizes on shared plates. Set the grid, voltage, bend, overlap range and charge weighting. **Run 1–48** evaluates the whole grid, keeping the selected particle mix fixed. Switch the ranking between absolute collective response and pressure, inspect signed values and choose **Use** to load a result. The sweep can export every trial including rejected rows.
+Open **Sweep → Advanced plate sweep** to vary within-pair and inter-pair spacing independently or alternate gap sizes on shared plates. Set the grid, voltage, bend, overlap range and charge weighting. **Run 1–48** evaluates the whole grid, keeping the selected particle mix fixed. Switch the ranking between absolute collective response and pressure, inspect signed values and choose **Use** to load a result. The sweep can export every trial including rejected rows.
 
 The collective score C uses the squared bound charge densities and physical positions on the faces of each gap. The optional driven-bath scale and the original flight pressure are separate, uncalibrated trials. Never add them. The pressure optimizer and inverse tool retain the flight calculation.
 
-## Plate study workspace
+## Advanced plate workspace
 
-1. In **Plate study**, enter 1–48 layers. N layers with shared plates use N + 1 plates. **Separate pairs** uses 2N plates with a spacer between consecutive pairs.
+1. In **Plate study → Advanced plate study**, enter 1–48 layers. N layers with shared plates use N + 1 plates. **Separate pairs** uses 2N plates with a spacer between consecutive pairs.
 2. Set the length, inner arc width, plate thickness and bend. Choose **Equal gaps** or **Set each gap** to edit the clear dielectric distance for each layer. In **Separate pairs**, use **Set each link** to vary the distances between adjacent pairs.
 3. Drag to rotate the 3D view. Tap a gap or the ruler to highlight its exact face positions. Use the arrow buttons to step through every gap, **Detail** to magnify the ruler and edit spacing in the stack controls. Use the front, side or top view for alignment. **Spread** exaggerates thin layers for visibility. Numerical dimensions always use the actual geometry.
 4. Open **Exact dimensions** to see and export plate positions, radii, arc lengths, chord widths, clearances and pitches. The CSV preserves the calculated values at browser floating-point precision. These dimensions have no manufacturing tolerances.
 5. Select **Edit mix**, choose a family and variant, and add more populations if desired. Relative parts of 3 and 1 represent 75% and 25% of a single total density.
 6. Select **Limits** to set the minimum gap, minimum plate thickness and maximum terminal voltage. **Optimize pressure** applies the calculated pressure maximum. **Undo** restores the previous design.
 
-Use **Pin** to compare against a reference design. **Reverse design** samples a common spacing for all gaps and links, angles and layer counts to find compact matches to a target force. Unlike the fixed-count optimizer, this is a sampled search. One force alone cannot determine a unique design, population or location. **Readings** uses synthetic data. Scenario export, import and calculations run locally.
+Use **Pin** to compare against a reference design. **Reverse design** samples a common spacing for all gaps and links, angles and layer counts to find compact matches to a target force. Unlike the fixed-count optimizer, this is a sampled search. One force alone cannot determine a unique design, population or location. **Readings → Synthetic examples** opens the independent example data. Scenario export, import and calculations run locally.
 
 ## Where are the opposite charges?
 

@@ -1,10 +1,12 @@
-# Paddle
+# Paddle · Device lab
 
-**[Open Paddle](https://keyare.github.io/Buhler-PT/?v=3.0)** · [Equations and downloads](https://keyare.github.io/Buhler-PT/?v=3.0#equations) · [Guide](device-lab/README.md) · [Standalone HTML](device-lab/index.html)
+**[Open Paddle](https://keyare.github.io/Buhler-PT/?v=3.1)** · [Equations and downloads](https://keyare.github.io/Buhler-PT/?v=3.1#equations) · [Guide](device-lab/README.md) · [Standalone HTML](device-lab/index.html)
 
 Paddle opens on a nine-blade assembly. Switch between **T-blade**, **Flat plates**, **Cone** and **Curve**, change the layer count and spacing, and rotate the 3D view. **Optimize gaps** searches for a better layout while keeping the rest of the design fixed. Each equation in the catalog has a plain-language explanation, a LaTeX download and a runnable Python example.
 
-**Stacking** compares a shared particle stream with a fresh supply at every gap. The separate charge-overlap calculation tests whether changing the order of the layers changes the collective response. Its score has no established conversion to extra thrust. **Particles** compares three dark hydroxyl candidates using alternative gap and rotor calculations. **Plate study** preserves the [1–48 layer investigation](device-lab/study/README.md).
+**Designer → Particles** changes the modeled thrust using each featured particle’s conversion and decay parameters. **Designer → Charge** sets electrode polarity, relative permittivity and layer voltages. Add a second layer to try a charge ratio such as 2∶1. **Stacking** compares a shared stream with a fresh supply at each gap. The separate charge-overlap score has no established conversion to extra thrust.
+
+**Plate study**, **Reverse**, **Sweep** and **Readings** start with the current design. **Compare** opens separate tests of the three featured candidates. The [original 1–48 layer study](device-lab/study/README.md) is also available.
 
 Paddle explores the DM-CONVERGE hypothesis. Its calculations are conditional on the assumed populations and interaction. Physical thrust and a sustainable source remain unverified.
 
