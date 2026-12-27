@@ -6,14 +6,35 @@ This browser calculator compares devices using a simplified thermal pressure mod
 
 ## Design a stack
 
-1. In **Design**, enter 1–48 active layers. A layer is a gap bounded by two plates. Adjacent layers share one plate, so N layers use N + 1 plates.
-2. Set the length, inner arc width, plate thickness and bend. Choose **Equal gaps** or **Set each gap** to edit the clear dielectric distance for each layer.
+1. In **Design**, enter 1–48 layers. N layers with shared plates use N + 1 plates. **Separate pairs** uses 2N plates with a spacer between consecutive pairs.
+2. Set the length, inner arc width, plate thickness and bend. Choose **Equal gaps** or **Set each gap** to edit the clear dielectric distance for each layer. In **Separate pairs**, use **Set each link** to vary the distances between adjacent pairs.
 3. Drag to rotate the 3D view. Use the front, side or top view for alignment. **Spread** exaggerates thin layers for visibility. Numerical dimensions always use the actual geometry.
 4. Open **Exact dimensions** to see and export plate positions, radii, arc lengths, chord widths, clearances and pitches. The CSV preserves the calculated values at browser floating-point precision. These dimensions have no manufacturing tolerances.
 5. Select **Edit mix**, choose a family and variant, and add more populations if desired. Relative parts of 3 and 1 represent 75% and 25% of a single total density.
 6. Select **Limits** to set the minimum gap, minimum plate thickness and maximum terminal voltage. **Optimize** applies the calculated maximum. **Undo** restores the previous design.
 
-Use **Pin** to compare against a reference design. **Reverse design** samples uniform gaps, angles and layer counts to find compact matches to a target force. Unlike the fixed-count optimizer, this is a sampled search. One force alone cannot determine a unique design, population or location. **Readings** uses synthetic data. Scenario export, import and calculations run locally.
+Use **Pin** to compare against a reference design. **Reverse design** samples a common spacing for all gaps and links, angles and layer counts to find compact matches to a target force. Unlike the fixed-count optimizer, this is a sampled search. One force alone cannot determine a unique design, population or location. **Readings** uses synthetic data. Scenario export, import and calculations run locally.
+
+## Where are the opposite charges?
+
+Open **Charge** in the 3D view. Red marks a positive electrode face, blue a negative face, and gray an uncharged space. Dashed boundaries mark links between separate layers. Tap a distance under **Charged faces** to edit that interval. **Response** colors the independently assumed direction of momentum transfer.
+
+| Plate layout | Electrical model |
+| --- | --- |
+| Shared plates, parallel | Adjacent plates connect to opposite terminals. Both sides of each interior electrode carry the same sign. The field direction alternates. |
+| Shared plates, series | Each floating plate carries equal and opposite charges on its two faces. The nearest opposing charge may lie across metal. No field is assigned inside that conductor. |
+| Separate pairs, same direction | Each pair sees the full terminal voltage. Opposite potentials face across each spacer. The model includes those additional dielectric intervals in the capacitance, field limit and encounter calculation. |
+| Separate pairs, alternate direction | Adjacent pairs present equal potentials across their spacer. This idealization assigns zero charge and field to those faces. The spacing still affects stack dimensions and distances to later encounters. |
+
+**Face positions, nearest neighbors and charge** reports each gap-facing surface, its position in millimetres along the normal from the first plate’s inner surface, the nearest opposite face in either direction, and the material path. Equal-distance ties are retained. The nearest physical neighbor can differ from the nearest across a dielectric. Fringing and charge on the backs of the two end plates are excluded.
+
+The ideal free charge is Q = C ΔV for each biased interval. Free surface density is the signed charge divided by that face’s actual area. The adjacent bound dielectric surface carries −(1 − 1/εᵣ) times that density. These are calculated interface charges. The model has no measured distribution of injected or trapped charge inside the material.
+
+## Do even counts win?
+
+**Compare even and odd counts** evaluates neighboring layer counts including 23, 24 and 25 for your current settings. On **Reset**, those three give approximately 127.02638 µN each because the shared inlet is almost exhausted. The model has no general parity bonus. Alternating contributions can cancel when their magnitudes match. Unequal fields or survival can break that cancellation. A field reversal alone leaves the trial encounter probability unchanged because it depends on the square of the field.
+
+Mathematical response sites, charged surfaces, conductors and active layers are distinct counts. For example, 24 physical layers use 25 shared plates or 48 separate plates. Pair order does not establish an optimum count.
 
 ## Particle inputs
 
@@ -35,15 +56,15 @@ The model uses a common encounter curve for all populations. For very long lifet
 
 Each layer is a flat slab or concentric sector extruded through length L. The model integrates the normal over the area. Symmetry cancels transverse components, leaving the axial component. It neglects end and edge fields, supports, trapped charge, leads and finite material effects.
 
-With bend θ in radians, first arc width W, gaps gⱼ and plate thickness t, the radial depth is D = Σgⱼ + (N + 1)t. The innermost plate starts at radius Rᵢ = W/θ − t and the outer face ends at Rₒ = Rᵢ + D. The outer span is 2Rₒ sin(θ/2), the height is D + 2Rᵢ sin²(θ/4) and the occupied sector volume is Lθ(Rₒ² − Rᵢ²)/2. At zero curvature the dimensions are W, L and D. All three external dimensions must fit 255 mm.
+With bend θ in radians, first arc width W, gaps gⱼ and plate thickness t, the radial depth is D = Σgⱼ + (M + 1)t. Here M counts all dielectric intervals, including any uncharged spacers. The innermost plate starts at radius Rᵢ = W/θ − t and the outer face ends at Rₒ = Rᵢ + D. The outer span is 2Rₒ sin(θ/2), the height is D + 2Rᵢ sin²(θ/4) and the occupied sector volume is Lθ(Rₒ² − Rᵢ²)/2. At zero curvature the dimensions are W, L and D. All three external dimensions must fit 255 mm.
 
-The thermal calculation weights the incident flux by normal momentum. The pressure scale of a perfectly reflecting face is n₀kT. The field-free survival factor S(d) decreases with distance. Mixtures average S using the selected number fractions. A shared inlet counts each arriving particle once. Independent inlets require a fresh supply for each layer. The **Equations** tab gives the field, survival, geographic and force formulas.
+The thermal calculation weights the incident flux by normal momentum. The pressure scale of a perfectly reflecting face is n₀kT. The field-free survival factor S(d) decreases with distance. Mixtures average S using the selected number fractions. A shared inlet counts each arriving particle once. Independent inlets require a fresh supply for each biased gap, including a biased spacer. The **Equations** tab gives the field, survival, geographic and force formulas.
 
 ## Why Optimize finds the model maximum
 
-The optimizer keeps the layer count, particle identities and fractions, total population, temperature, response law, directional efficiency, feed mode, flight policy and site fixed. Changing the supply would change the physical question. Permittivity affects stored energy and capacitance only. The optimization varies dimensions, gaps, plate thickness, curvature, terminal voltage, wiring and response orientation.
+The optimizer keeps the layer count, particle identities and fractions, total population, temperature, response law, directional efficiency, feed mode, flight policy and site fixed. Changing the supply would change the physical question. Permittivity affects stored energy and capacitance only. The optimization varies dimensions, gaps, plate thickness, curvature, terminal voltage and response orientation. Shared stacks may switch between series and parallel. Separate pairs retain their topology and pair order, so the number of biased intervals stays fixed.
 
-Let B = 255 mm, a be the minimum gap, t₀ the minimum plate thickness, U the voltage ceiling and G the mixture field cap. The optimization ranges are 0.001–1 mm for a, 0.001–20 mm for t₀, and 0–100 kV for U. Manual gap sizes can be larger. If Na + (N + 1)t₀ exceeds B, no stack fits.
+Let B = 255 mm, a be the minimum gap, t₀ the minimum plate thickness, U the voltage ceiling and G the mixture field cap. The optimization ranges are 0.001–1 mm for a, 0.001–20 mm for t₀, and 0–100 kV for U. Manual gap sizes can be larger. If Ma + (M + 1)t₀ exceeds B, no stack fits.
 
 **Solution.** Set W = L = B, θ = 0, every gap to a, every plate to t₀ and the wiring to parallel. Set the field to E₀ = min(G, U/a) and the voltage to aE₀. Align all active responses so the signed projection is positive. Zero supply, zero projected imbalance or zero bias produces zero force. Other layouts may tie.
 
@@ -57,7 +78,7 @@ The last inequality follows by differentiating ln(1+x) − x/√(1+x+x²/12). Th
 
 For r ≥ 250/3 mm, a²/(12r) ≤ 0.001 mm ≤ t₀, so c times the last bound is at most the outer span. For 0.001 ≤ r ≤ 250/3 mm it is at most 2(r + 1 + 1/(12r)) mm with r expressed in mm. Convexity gives a maximum below 169 mm at the interval endpoints. Hence cE² ≤ BE₀² in the allowed domain. This proof uses the stated optimization floors.
 
-**Independent inlets.** The encounter probability q = 1 − exp[−ln(2) E²/E₅₀²] is increasing and concave in E², with q(0) = 0. Consequently cq(E) ≤ Bq(E₀). The flat layout maximizes both length and survival, and attains the bound for every layer.
+**Independent inlets.** The encounter probability q = 1 − exp[−ln(2) E²/E₅₀²] is increasing and concave in E², with q(0) = 0. Consequently cq(E) ≤ Bq(E₀). The flat layout maximizes both length and survival, and attains the bound for every biased interval.
 
 **Shared inlet.** Let c₀ be the first projected width. Every later projected width is at least c₀. The probability of an encounter through the first k gaps is 1 − exp[−ln(2) ΣEⱼ²/E₅₀²] for active gaps. The same concavity bounds this probability times c₀ by B times the flat value for every prefix. Each path is shortest with the minimum gaps and thickness. Weight the prefix bounds by successive differences of the flat survival factors, taking the final next factor as zero. These weights are nonnegative. Adding gives the total first-encounter bound, attained by the aligned flat stack. No reversed or passive layer can increase it.
 
