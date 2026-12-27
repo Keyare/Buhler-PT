@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Buhler-PT · Device lab</title><meta name="description" content="Explore curved plates, layered dielectrics and inverse design under hypothetical particle and site assumptions.">
+<title>DM-CONVERGE Device Lab</title><meta name="description" content="Explore plate geometry and inverse design using the DM-CONVERGE thermal survival and pressure model for the M313256 family.">
 <style>
 :root{--ink:#152e33;--muted:#52696e;--bg:#edf1f0;--rule:#d9e1df;--teal:#006e64;--light:#e4f4ef;--warm:#8b4a19;--paper:#fff;--nav:#102e32;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -69,28 +69,31 @@ input[type=range]{height:27px}
 @media(max-width:415px){.nav button{font-size:13px}.logo{gap:6px;font-size:13px}.logo svg{width:25px!important}.tools button{padding:5px 6px}.wrap,main{width:95%}.tag{font-size:12px}.hero .num{font-size:17px}.hero .unit{font-size:12px}}
 @media(max-width:359px){.nav button{font-size:12px}.logo svg{display:none}.tools button{font-size:12px}.hero{grid-template-columns:1fr}.hero>div+div{padding:0;border:0}.stays{grid-template-columns:1fr}}
 @media(max-width:385px){.logo{letter-spacing:0}.tools{gap:3px}.logo svg{display:none}}
+@media(max-width:440px){.logo{font-size:13px;letter-spacing:.04em;gap:5px}.logo svg{width:22px!important}.tools{gap:4px}}
+@media(max-width:385px){.logo{font-size:12px;letter-spacing:0}.tools{gap:3px}}
+@media(max-width:335px){.tools button{font-size:11px;padding:5px}.logo{font-size:11px}}
 </style></head>
 <body>
 <div id="boot" style="max-width:620px;margin:12vh auto;padding:28px;font:16px/1.6 system-ui;color:#193b3b;background:#fff;border-radius:12px">
- <h1>Buhler-PT Device Lab</h1>
+ <h1>DM-CONVERGE Device Lab</h1>
  <p style="margin:15px 0" id="loadmsg">Device Lab needs JavaScript. Open the live calculator in a browser, or download index.html from GitHub and open it locally.</p>
  <a id="entry" href="https://github.com/Keyare/Buhler-PT/tree/main/device-lab" style="display:inline-block;background:#006e64;color:#fff;text-decoration:none;padding:10px 16px;border-radius:6px;font-weight:600">View on GitHub</a>
 </div><div id="running" hidden>
 <header><div class="wrap">
-<div class="top"><div class="flex logo"><svg style="width:32px" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10Q16 0 30 10M2 17Q16 7 30 17M2 24Q16 14 30 24" stroke="#7bdfc8" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>BUHLER-PT<span>Device lab</span></div>
+<div class="top"><div class="flex logo"><svg style="width:32px" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10Q16 0 30 10M2 17Q16 7 30 17M2 24Q16 14 30 24" stroke="#7bdfc8" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>DM-CONVERGE<span>Device Lab</span></div>
 <div class="tools"><button id="pin">Pin</button><button id="save">Export</button><button id="load">Load</button><button id="reset">Reset</button><input type="file" id="file" accept=".json" hidden></div></div>
 <nav class="nav" id="nav" aria-label="Model views"><button data-page="model">Explore</button><button data-page="inverse">Reverse design</button><button data-page="records">Readings</button><button data-page="math">Equations</button></nav><div id="quick" style="display:none"></div>
 </div></header>
 <main>
-<div class="context"><span class="tag">Exploratory model</span><span id="purpose">Thrust and site effects depend on unverified assumptions.</span></div>
+<div class="context"><span class="tag">Thermal pressure model</span><span id="purpose">Thrust and site effects depend on unverified assumptions.</span></div>
 <div id="mobileview" class="segment mb" aria-label="Workspace view"><button data-mobile data-pane="inputs">Inputs</button><button data-mobile data-pane="results">Results</button></div>
 <div id="notice" role="alert"></div><div id="pinbar"></div>
 <div class="grid" id="grid"><aside class="card inputs" id="control"></aside><section id="output" class="spaced"></section></div>
-<div class="foot">Buhler-PT &nbsp; / &nbsp; Device lab 1.1 &nbsp; · &nbsp; 26 Dec 2026 &nbsp; · &nbsp; Local calculations only. No hardware control. <span id="rev"></span></div>
+<div class="foot">DM-CONVERGE &nbsp; / &nbsp; Device Lab 1.1.1 &nbsp; · &nbsp; 26 Dec 2026 &nbsp; · &nbsp; Local calculations only. No hardware control. <span id="rev"></span></div>
 </main></div>
 <script>
 
-const REV='public-1.1';
+const REV='public-1.1.1', FORMAT='DM-CONVERGE-device-1';
 const familyRaw=[["M15346",0.00521527488718,0.000377374283477],["M45137",0.00814377171895,0.000241670652322],["M74928",0.0127166868948,0.00015476598897],["M104719",0.0198573991463,0.0000991122054397],["M134510",0.0310077856062,0.0000634714986964],["M164301",0.0484193705893,0.0000406471748751],["M194092",0.0756079611112,0.0000260304681512],["M223883",0.118063570712,0.0000166699229222],["M253674",0.184358981837,0.0000106754257594],["M283465",0.287880791502,0.00000683654721601],["M313256",0.449532478915,0.00000437812775716],["M343047",0.701955307771,0.00000280375488567],["M372838",1.09611936227,0.00000179552582632],["M402629",1.7116156015,0.00000114985550608],["M432420",2.67272713918,7.3636795722e-7],["M462211",4.17352491659,4.71570354321e-7],["M492002",6.51705517337,3.01993856324e-7],["M521793",10.1765315846,1.93396994578e-7],["M551584",15.8908881906,1.23851517931e-7],["M581375",24.8139874955,7.93145649825e-8],["M611166",38.7476123448,5.07930812916e-8],["M640957",60.5052881039,3.25279109539e-8],["M670748",94.480399359,2.08308880682e-8],["M700539",147.533317215,1.33401096161e-8],["M730330",230.376668983,8.543011896e-9],["M760121",359.738468663,5.47094846709e-9],["M789912",561.73989496,3.50359773507e-9],["M819703",877.169769369,2.243705486e-9],["M849494",1369.72077504,1.43686995156e-9],["M879285",2138.85050202,9.20172130697e-10],["M909076",3339.8642653,5.89278625522e-10]];
 const examples=[["Rise-01",1000,10],["Rise-02",2000,30],["Rise-03",3000,65],["Rise-04",4000,120],["Rise-05",5000,200],["Rise-06",6000,310],["Plateau-01",1000,25],["Plateau-02",2000,65],["Plateau-03",3000,120],["Plateau-04",4000,160],["Plateau-05",5000,160],["Plateau-06",6000,180],["Turn-01",1000,20],["Turn-02",2000,80],["Turn-03",3000,150],["Turn-04",4000,190],["Turn-05",5000,125],["Turn-06",6000,50]];
 'use strict';
@@ -445,7 +448,7 @@ function limits(r){
  const {mix,loc}=r.ctx;
  const rows=mix.map(x=>[x.name,fmt(x.ev,5),fmt(x.tau*1e6,4),fmt(x.guard,4),fmt(x.ell*z50,4),fmt(100*survive((p.flight==='gap'?p.g:p.d)/x.ell),2)+'%']);
  const gmin=minGap(p,r.ctx),maxFlight=halfPath(r.ctx);
- return '<div class="card pad"><div class="spread mb"><h2>Particle constraints</h2>'+btn('solve','Reverse design','primary')+'</div>'+
+ return '<div class="card pad"><div class="spread mb"><h2>DM-CONVERGE particle constraints</h2>'+btn('solve','Reverse design','primary')+'</div>'+
  '<div class="pair stays"><div class="minicard"><div class="label">Minimum gap</div><div class="num">'+(gmin>1e8?'&gt;10⁸':fmt(gmin,4))+' mm</div><small>Under the field guard</small></div><div class="minicard"><div class="label">Half-pressure path</div><div class="num">'+fmt(maxFlight,4)+' mm</div><small>Field-free thermal flight</small></div></div>'
  +hint((gmin>maxFlight?'No shared distance meets both limits.':'If one distance sets both, the conditional window is '+fmt(gmin,4)+' to '+fmt(maxFlight,4)+' mm.')+' '+(p.flight==='gap'?'The linked path applies this comparison to the first gap.':'Flight path and gap currently vary independently.')+' An energized gap requires a coupled transport calculation.',gmin>maxFlight?'warn':'note')
  +'<div class="mt">'+table(['Model','Gap energy · eV','2P life · µs','Guard · MV/m','Half path · mm','Entry survival'],rows)+'</div><div class="pair mt"><div>'+row('Terminal capacitance',fmt(r.C*1e12,3)+' pF')+row('Stored field energy',fmt(r.Ue*1000,3)+' mJ')+'</div><div>'+row('Site density factor',fmt(loc.factor,5))+row('Direction factor',fmt(loc.dir,5))+'</div></div></div>';
@@ -494,7 +497,7 @@ function recordPanel(){
 }
 
 function methods(){
- return '<div class="card pad bodycopy"><h1 class="mb">What the model can answer</h1><p>Compare flat and curved plates or ask which dimensions reach a target under the same assumptions. The calculator uses a simplified pressure model. It does not implement the full PT3.51 theory or establish that the proposed particles exist. The particle density, efficiency, field response and geographical effects are assumptions. The Readings tab uses synthetic data, independent of the model.</p>'
+ return '<div class="card pad bodycopy"><h1 class="mb">How Device Lab uses DM-CONVERGE</h1><p>DM-CONVERGE studies how scattering, quenching and decay could transfer momentum between particles and a device. This calculator uses the M313256 family’s particle masses and excited-state lifetimes to estimate how much incident pressure survives a field-free flight. It also checks the peak field against each model’s weak-field limit.</p><p><strong>What the calculator assumes.</strong> You specify the particle supply and directional efficiency. A trial response curve assigns an encounter probability to each gap. The model does not calculate the full scattering, quenching, decay and replenishment cycle. A fitted length or force depends on those assumptions. The Readings tab contains synthetic examples.</p>'
  +hint('A closed, stationary electrostatic stack has no sustained thrust from its internal forces. With an isotropic equilibrium population and no maintained imbalance, choose η = 0. A nonzero result requires an external momentum partner and continued supply. Mechanical support, preparation recoil, power balance and all reaction forces remain unresolved.','warn')+'</div>'
  +'<div class="eqgrid"><div class="card pad bodycopy"><h2>Particle scale</h2><div class="formula">σ = √(kT / m)     ℓ = σ τ₂ₚ\nS(d) = √(2/π) ∫₀∞ x² exp(−x²/2 − d/(ℓ x)) dx\nEguard = B / (1280 |q| a)</div>'
  +'<p>A bright 2P particle moving at normal speed σx survives field-free flight by a factor exp(−d/ℓx). Incident flux times reflection impulse weights the thermal distribution by x². Half of the initial normal pressure survives at d ≈ 0.9802 ℓ. This is a flight scale, independent of the optical wavelength.</p><p>For the fixed-coupling M family, mass scales with the 2→1 energy and the guard scales with its square. B is binding energy, q the effective constituent charge and a the Bohr radius. The guard is a chosen weak-field screen. Use the smaller guard for a mixture. The fixed-path option treats preparation distance separately. Linking the gap to field-free flight is a sensitivity test.</p></div>'
@@ -503,8 +506,8 @@ function methods(){
  +'<div class="card pad bodycopy"><h2>External pressure scenario</h2><div class="formula">qⱼ = 1 − 2^(−(Emax,ⱼ / E₅₀)²)\nBⱼ = product of (1 − qᵢ) for i &lt; j\nS̄(d) = Σₖ fₖ Sₖ(d)\nF = n₀ kT G η μ Σⱼ sⱼ A qⱼ Bⱼ S̄(dⱼ)</div><p>n₀ counts bright particles. k is Boltzmann’s constant, T the assumed population temperature. A one-sided passive reflector transferring up to 2mv per incidence sets the thermal pressure scale n₀kT. The assumed directional efficiency η is between zero and one. G and μ are site factors. The sign s is the response orientation, independent of wiring. A passive gap has s = q = 0.</p><p>The saturating encounter probability and E₅₀ are exploratory assumptions. In shared mode a common projected inlet A₀ feeds one sequence of encounters. Bⱼ is the fraction not intercepted earlier and dⱼ = d + j(g + t). We assume ballistic transmission through intervening material, with no extra scattering. In fresh mode use Aⱼ, Bⱼ = 1 and dⱼ = d for each separate supply. With one inlet, changing layer count redistributes a fixed supply. The pressure ceiling uses the initial S̄(d) and counts the supplied inlet area once. It bounds this passive model only.</p></div>'
  +'<div class="card pad bodycopy"><h2>Site assumptions</h2><div class="formula">G = Rₑ/(Rₑ + h) exp(−h/λ)\nH = 15°(GST − RA) + longitude\nμ = axis · source</div><p>Uniform mode sets G = μ = 1. The alternative spherical diffusion scenario assumes Earth radius 6,371 km, altitude h and an unknown decay length λ = √(Dτ). The directional scenario projects a proposed sky vector onto the central device axis. In local east, north, up coordinates it is</p><div class="formula">east  = −cos δ sin H\nnorth = sin δ cos φ − cos δ sin φ cos H\nup    = sin δ sin φ + cos δ cos φ cos H</div><p>φ is latitude and δ declination. The signed projection is a trial first harmonic applied to the whole stack. Neither this nor altitude dependence is measured. One force may produce two longitudes, or no useful coordinate. The altitude search is restricted to 0–100 km. Do not infer a device location without matched site data.</p></div></div>'
  +'<div class="card pad bodycopy"><h2>Inverse calculations and boundaries</h2><div class="formula">Lrequired = L × Ftarget / F\nFlat parallel minimum g = V / Eguard\nCurved parallel minimum g = r₀ expm1[V/(r₀ Eguard)]</div><p>Length, density and efficiency each enter linearly when every other input stays fixed. The inverse search uses 21 gap values including the endpoints, the current gap when in range and the field boundary when possible. It tests 0°, 30°, 60°, 90°, 120°, 150° and the current angle for every requested layer count. It minimizes the enclosing box volume among those samples, holding the layer pattern and wiring fixed. No cost, structural strength, thermal limit, support hardware or insulation margin is included.</p><p>Use Pin before changes. Export saves a JSON scenario for later loading. A design CSV records the ranked combinations for the current assumptions. The application runs locally. The pinned reference uses Fscaled = Fmeasured × Fcurrent / Fpin with a common nonzero unit supply and efficiency for the ratio. This cancels a common unknown normalization while retaining assumptions about field dependence, geometry and survival. A null, negative or missing result should be retained.</p></div>'
- +'<div class="card pad bodycopy"><h2 class="mb">Model inputs and further reading</h2><p>The 31 M models sample one hypothetical family. They are separate from the 11 configurations discussed in the Stark supplement. The embedded table lists transition energies in eV and lifetimes in seconds. M313256 sets the reference mass (1.80355 × 10⁻²⁷ kg) and weak-field limit (7.54884 MV/m). The limit does not specify safe operating conditions.</p><ul>'+
- [['docs/theory.md','PT3.51 theory'],['docs/geometry-exploration.md','Geometry exploration'],['docs/validation.md','Validation tests'],['supplements/stark/README.md','Stark supplement'],['device-lab/index.html','Calculator source and model table']].map(([a,b])=>'<li>'+link(a,b)+'</li>').join('')+'</ul></div>';
+ +'<div class="card pad bodycopy"><h2 class="mb">DM-CONVERGE model inputs</h2><p>The 31 entries are hypothetical variants of one particle family. The embedded table gives transition energies in eV and 2P lifetimes in seconds. M313256 sets the reference mass (1.80355 × 10⁻²⁷ kg) and weak-field limit (7.54884 MV/m). This limit describes where the approximation applies. It does not establish safe operating conditions.</p><ul>'+
+ [['device-lab/README.md','Model assumptions and a worked example'],['device-lab/index.html','Calculator source and particle table']].map(([a,b])=>'<li>'+link(a,b)+'</li>').join('')+'</ul></div>';
 }
 function benchControls(){
  return title('Choose an example')+fields(input('run','Synthetic curve','',true)+input('trial','Look up force at','V',true)+input('meas','Look up voltage for','µN',true))+hint('The two lookups are independent. Selecting a curve resets both inputs to an example point.');
@@ -539,7 +542,7 @@ function render(){
  $('grid').style.display=page==='math'?'block':'grid';
  $('control').hidden=page==='math';
  $('pin').disabled=!['model','inverse'].includes(page);
- $('purpose').textContent=page==='records'?'Synthetic examples only. These values are independent of the particle and device models.':'Thrust and site effects depend on unverified assumptions. No experimental calibration.';
+ $('purpose').textContent=page==='records'?'Synthetic examples only. These values are independent of the particle and device models.':'M313256 family · Field response, efficiency and site effects are assumptions. Force estimates are uncalibrated.';
  for(let b of document.querySelectorAll('[data-page]')){b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-pressed',b.dataset.page===page)}
  if(page==='records')$('control').innerHTML=benchControls();else if(page!=='math')controls();
  show();
@@ -610,13 +613,13 @@ document.addEventListener('click',e=>{
  const act=d.action||el.id;
  if(act==='save'){
  const r=solve(p);
- exportText('Buhler-PT-scenario.json',JSON.stringify({format:'Buhler-PT-device-1',revision:REV,inputs:p,pin:pinned,conditional_uN:r.F,ceiling_uN:r.capF,field_MVm:r.peak,context:'Illustrative assumptions. No verified force or site response.'},null,2),'application/json');return}
+ exportText('DM-CONVERGE-scenario.json',JSON.stringify({format:FORMAT,revision:REV,inputs:p,pin:pinned,conditional_uN:r.F,ceiling_uN:r.capF,field_MVm:r.peak,context:'DM-CONVERGE thermal pressure model. Field response, efficiency and site effects are assumptions.'},null,2),'application/json');return}
  if(act==='load'){$('file').click();return}
  if(act==='reset'){p={...defaults};pinned=null;axis='g';sub='device';move('model');return}
  if(act==='jump'){switchPane(pane==='inputs'?'results':'inputs');return}
  if(act==='csv'){
  const rows=[['rank','gaps','bend_deg','gap_mm','length_mm','outer_span_mm','total_height_mm','box_cm3','peak_MV_m','retention','target_uN','arc_width_mm','electrode_mm','voltage_kV','supply','wiring','pattern','mask_codes','model_A','model_B','B_percent','n0_m3','temperature_K','eta_percent','E50_MV_m','flight_policy','flight_mm','site_model','alt_m','scale_m','lat_deg','lon_deg','az_deg','elev_deg','GST_h','RA_h','dec_deg'],...choices.map((o,i)=>[i+1,o.N,o.bend,o.g,o.L,o.width,o.height,o.volume,o.peak,o.entry,p.target,p.w,p.t,p.V,p.feed,p.wiring,p.pattern,'mask_'+p.mask,fam[p.first].name,fam[p.second].name,p.share,p.density,p.T,p.eta,p.half,p.flight,p.flight==='gap'?o.g:p.d,p.geo,p.alt,p.scale,p.lat,p.lon,p.az,p.el,p.gst,p.ra,p.dec])];
- exportText('Buhler-PT-conditional-designs.csv',rows.map(x=>x.join(',')).join('\n'),'text/csv');return}
+ exportText('DM-CONVERGE-conditional-designs.csv',rows.map(x=>x.join(',')).join('\n'),'text/csv');return}
  const r=solve(p),z=single(p,r,p.target);
  if(act.startsWith('pick')){p.first=+act.slice(4);p.share=0;sub='particles';move('model');return}
  if(act.startsWith('apply')){const {L,N,g,bend}=choices[+act.slice(5)];Object.assign(p,{L,N,g,bend});sub='device';move('model','results');return}
@@ -649,12 +652,15 @@ document.addEventListener('click',e=>{
 });
 $('file').onchange=async e=>{
  try{const file=e.target.files[0];if(!file)return;if(file.size>1e5)throw Error('large');
- const raw=await new Promise((resolve,reject)=>{let fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsText(file)});const v=JSON.parse(raw);if(v.format!=='Buhler-PT-device-1'||v.revision!==REV)throw Error('version');
+ const raw=await new Promise((resolve,reject)=>{let fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsText(file)});const v=JSON.parse(raw);
+ // Scenarios exported before the attribution correction use the same input schema.
+ const legacy=v.format==='Buhler-PT-device-1'&&v.revision==='public-1.1';
+ if(!legacy&&(v.format!==FORMAT||v.revision!==REV))throw Error('version');
  const next=safeState(v.inputs),pin=v.pin?safeState(v.pin):null;p=next;pinned=pin;sub='device';move('model');
- }catch(e){notice('This file is not a compatible Buhler-PT device scenario. Current inputs were preserved.')}
+ }catch(e){notice('This file is not a compatible DM-CONVERGE scenario. Current inputs were preserved.')}
  finally{$('file').value=''}
 };
-$('rev').innerHTML='<a href="https://github.com/Keyare/Buhler-PT" rel="noopener noreferrer" target="_blank">GitHub</a>';
+$('rev').innerHTML='<a href="https://github.com/Keyare/Buhler-PT/tree/main/device-lab" rel="noopener noreferrer" target="_blank">DM-CONVERGE on GitHub</a>';
 render();
 
 $('boot').hidden=true;
