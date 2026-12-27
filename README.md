@@ -1,3 +1,13 @@
+# DM-CONVERGE Device Lab
+
+**[Open the interactive calculator](https://keyare.github.io/Buhler-PT/)** · [Model assumptions and worked example](device-lab/README.md) · [Standalone HTML](device-lab/index.html)
+
+Compare curved and flat plates, change the layer layout, or search for dimensions that meet a target force under your assumptions. The calculator uses **DM-CONVERGE** thermal survival and pressure calculations for 31 hypothetical variants of the M313256 family. Force estimates are uncalibrated and the example readings are synthetic.
+
+The calculator is independent of the papers and candidate list below.
+
+---
+
 # Buhler-PT 3.52.0
 
 **A conditional theory of spatial charge order and driven-medium momentum exchange**
@@ -11,14 +21,6 @@ PT3.51 bound-charge model · [Repository revision 3.52.0](CHANGELOG.md) · Unsub
 PT3.51 asks whether the **arrangement of electrical charge inside a material** could control the direction or strength of a force produced by interaction with a still-unidentified physical field or environment. Two electrically prepared bodies can have similar external electrical readings yet very different internal charge distributions. If the proposed coupling exists, reversing that internal order could reverse the modeled force.
 
 The proposal is a mathematical model for the *response*, not a discovery of the interaction that produces it. The equations demonstrate conditional relationships; a real material coupling, the external interaction, its dynamics and absolute force still need to be identified experimentally. The model does not establish that a device can propel itself.
-
-## Interactive Device Lab
-
-**[Open Device Lab in your browser](https://keyare.github.io/Buhler-PT/)** · [View or download the standalone HTML](device-lab/index.html)
-
-Compare flat and curved plates, change layer layouts, or enter a target force and search for dimensions that meet it under your assumptions. Use **Pin** to compare a second design with the first. Calculations run in your browser.
-
-The calculator uses a simplified pressure model with 31 hypothetical variants of one particle family. These are separate from the 11 configurations discussed below. The Readings tab uses synthetic examples. The force estimates and geographic effects have no experimental calibration.
 
 ## Stark quenching and a proposed dark particle
 
