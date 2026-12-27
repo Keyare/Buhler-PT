@@ -2,9 +2,9 @@
 
 **[Open the 3D designer](https://keyare.github.io/Buhler-PT/)** · [Model and optimization proof](device-lab/README.md) · [Standalone HTML](device-lab/index.html)
 
-Choose shared plates or separate pairs, edit spacings within and between layers, and inspect the nearest positive and negative faces in 3D. Compare odd and even layer counts under the same settings. **Optimize** finds the highest modeled axial force inside a 255 mm cube at fixed layer count, particle mix, external supply and response assumptions. The calculator includes 132 hypothetical dark-hydrogen variants and six separate analog profiles. Forces are uncalibrated and the example readings are synthetic.
+Choose shared plates or separate pairs, edit spacings within and between layers, and inspect the nearest positive and negative faces in 3D. The [1–48 layer study](device-lab/study/README.md) tests how spacing and curvature affect the collective charge model. Use **Sweep** to compare both outputs. **Optimize pressure** finds the highest modeled axial force inside a 255 mm cube at fixed layer count, particle mix, external supply and response assumptions. The calculator includes 132 hypothetical dark-hydrogen variants and six separate analog profiles. Forces are uncalibrated and the example readings are synthetic.
 
-The calculator is independent of the papers and candidate list below.
+The DM-CONVERGE pressure model and particle table have their own assumptions. The collective comparison adapts the aligned overlap equations below to the calculated face positions. Its score has no calibrated conversion to thrust.
 
 ---
 

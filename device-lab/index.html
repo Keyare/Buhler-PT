@@ -139,7 +139,33 @@ input[type=range]{height:27px}
 @container (max-width:560px){.v3d.vsmall .vstrip{display:none}.v3d .vstrip{margin-bottom:7px}.v3d .vstrip .vtools button{padding:5px 10px}.v3d .vstrip small{font-size:11px}}
 @container (max-width:330px){.v3d .vstrip .vtools button{padding:5px 7px;font-size:11px}}
 
-
+.v3d .vmeasure{background:#102f35;padding:8px 12px 7px;color:#d4f3ee;border-radius:0 0 10px 10px}
+.v3d .vstage{border-radius:10px 10px 0 0}
+.v3d .vmbar,.v3d .vmtext,.v3d .vmkeys,.v3d .vmends{display:flex;align-items:center;gap:6px}
+.v3d .vmbar,.v3d .vmends{justify-content:space-between;flex-wrap:wrap}
+.v3d .vmtext{min-width:0;flex-wrap:wrap;line-height:1.2;font-size:13px;color:#ffe18d}
+.v3d .vmtext span{font:600 13px/1.3 var(--mono);color:#effffc;overflow-wrap:anywhere}
+.v3d .vmtext strong{font:bold 16px/1 var(--mono)}
+.v3d .vmkeys{gap:4px}
+.v3d .vmkeys button{min-width:33px;min-height:32px;background:#163e46;border:1px solid #507079;color:#edffff;padding:1px 7px;font-size:21px}
+.v3d .vmkeys button[data-cam=detail]{font-size:12px}
+.v3d .vmkeys button[aria-pressed=true],.v3d .vmkeys button:hover:not(:disabled){color:#132f35;background:#ffe18d}
+.v3d .vmtrack{position:relative;background:#a7c6cc;height:27px;border-radius:4px;margin:8px 0 5px;cursor:pointer;overflow:hidden;box-shadow:0 0 0 1px #315861}
+.v3d .vmsegment{display:block;position:absolute;top:0;bottom:0;text-align:center;font:500 12px/27px var(--mono);color:#d9edf2}
+.v3d .vmsegment:hover{filter:brightness(1.3)}
+.v3d .vmsegment.vmon{color:#ffe18d;box-shadow:inset 0 0 0 2px #ffe18d,inset 0 0 40px #ffc66035}
+.v3d .vmtrack b{position:absolute;width:0;height:0;bottom:0;border:5px solid transparent;border-bottom:6px solid #ffe18d;transform:translateX(-50%);filter:drop-shadow(0 0 1px #04161a);pointer-events:none}
+.v3d .vmends{font-size:11px;color:#bedbdc;line-height:1.35;gap:3px}
+.v3d .vmends span+span{font-family:var(--mono);overflow-wrap:anywhere}
+@container(max-width:560px){
+.v3d.vsmall .vmeasure{display:none}
+.v3d .vmeasure{padding:6px 8px}
+.v3d .vmtext,.v3d .vmtext span{font-size:12px}
+.v3d .vmtrack{margin-top:6px}
+.v3d .vmends{font-size:10px}
+.v3d .vmkeys button{padding:1px 6px;min-width:30px}
+}
+@media print{.v3d .vmkeys{display:none}.v3d .vmeasure{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .chargePanel{border-top:1px solid var(--rule);padding-top:13px;margin-top:12px}
 .chargePanel h2{font-size:17px}.distStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
 .distStats>div{padding:9px 11px;background:#f1f6f5;border-radius:8px}
@@ -191,6 +217,28 @@ input[type=range]{height:27px}
 #quick.mini>span{display:none}
 #quick b{overflow-wrap:anywhere;font-size:14px}
 @media(max-width:359px){#thumb{width:66px;height:43px}#quick button,#quick b,#quick span{font-size:12px}}
+.oneEdit,.coStats,.swContext,.swLead{background:#edf6f3;border-radius:10px;padding:11px 14px;font-variant-numeric:tabular-nums;font-size:14px}
+.oneEdit{display:grid;grid-template-columns:1fr minmax(110px,38%);gap:10px;align-items:center;margin:10px 0 0}
+.oneEdit small,.coStats small{display:block;color:#3d6664;margin-bottom:4px}.oneEdit input{width:100%;min-width:0}
+#oneWarn{color:var(--warm)}.distanceBtn[aria-pressed=true]{border-color:var(--teal);background:#eefaf7;box-shadow:inset 0 0 0 1px var(--teal)}
+.coPanel{padding-top:14px}.coPanel h2{font-size:17px}.coPanel summary{font-size:14px}.coStats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.coStats>div{min-width:0;overflow-wrap:anywhere}.coStats b{font-size:clamp(13px,3.4vw,17px)}.coStats>div+div{border-left:1px solid #ccdedb;padding-left:13px}
+.sweep{min-width:0}.sweep fieldset{border:0;padding:0;margin:16px 0;min-width:0}.sweep label{min-width:0}.sweep .field>input,.sweep select{width:100%;min-width:0;padding:10px;background:white;color:var(--ink);border:1px solid #afc6c5;border-radius:8px}
+.swPair,.swRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.swRow{grid-template-columns:1fr 1fr 1fr 1.5fr}
+.swContext{color:#124843;line-height:1.55;overflow-wrap:anywhere}
+.swLead{background:#16383c;color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;margin:15px 0}.swLead button{color:#00675d;background:#e0f9eb}
+.swBars{display:flex;align-items:stretch;height:142px;gap:2px;margin:18px 0 6px;border-bottom:1px solid #a2b7b3}
+.swBars button{display:flex;align-items:end;justify-content:stretch;flex:1 1 0;min-width:0;padding:0;background:#f4f8f7;border-radius:3px;border:0}
+.swBars button:disabled{background:#c6d1d1}.swBars button:hover{outline:1px solid var(--teal)}
+.swBars i{display:block;flex:1;background:#b4662d;border-radius:3px 3px 0 0}.swBars button:nth-child(even) i{background:var(--teal)}
+.swEven{color:var(--teal)}.swOdd{color:#9c4a17}.sweep progress{width:100%;accent-color:var(--teal)}
+#swResults:empty{display:none}
+@media(max-width:770px){.swPair{grid-template-columns:minmax(0,1fr)}.swRow{grid-template-columns:repeat(2,minmax(0,1fr))}.swBars{gap:1px}.swRow input,.swRow select,.swPair input,.swPair select{font-size:16px}.sweep h1{font-size:20px}.sweep h2{font-size:16px}.coStats{padding:10px}.oneEdit{padding:9px 11px}.oneEdit input{font-size:16px}#nav{gap:0;justify-content:space-between}#nav button{font-size:clamp(11px,3.3vw,13px)}.navLong{display:none}}
+@media(max-width:365px){.coPanel h2{font-size:15px}.coPanel .sm{font-size:11px;padding:5px}.coStats b{font-size:12px}}
+.sweep [data-action=swStop]{display:none}
+.oneEdit .entry{display:flex;align-items:center;border-radius:8px;border:1px solid #aec6c0;background:white;overflow:hidden;padding:0 9px}.oneEdit .entry:focus-within{outline:2px solid var(--teal)}.oneEdit .entry input{flex:1;color:#143736;padding:9px 2px;border:0;outline:0;font-size:16px;background:white}.oneEdit .entry b{color:#365e5b;font-size:12px}.oneEdit strong{display:block}.oneEdit .entry input.bad{color:#983613}
+
 </style></head>
 <body>
 <div id="boot" style="max-width:620px;margin:12vh auto;padding:28px;font:16px/1.6 system-ui;color:#193b3b;background:#fff;border-radius:12px">
@@ -201,23 +249,23 @@ input[type=range]{height:27px}
 <header><div class="wrap">
 <div class="top"><div class="flex logo"><svg style="width:32px" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10Q16 0 30 10M2 17Q16 7 30 17M2 24Q16 14 30 24" stroke="#7bdfc8" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>DM-CONVERGE<span>Device Lab</span></div>
 <div class="tools"><button id="pin">Pin</button><button id="save">Export</button><button id="load">Load</button><button id="reset">Reset</button><input type="file" id="file" accept=".json" hidden></div></div>
-<nav class="nav" id="nav" aria-label="Model views"><button data-page="model">Design</button><button data-page="inverse">Reverse design</button><button data-page="records">Readings</button><button data-page="math">Equations</button></nav><div id="quick" style="display:none"></div>
+<nav class="nav" id="nav" aria-label="Model views"><button data-page="model">Design</button><button data-page="inverse">Reverse<span class="navLong"> design</span></button><button data-page="sweep">Sweep<span class="navLong"> 1–48</span></button><button data-page="records">Readings</button><button data-page="math">Equations</button></nav><div id="quick" style="display:none"></div>
 </div></header>
 <main>
 <div class="context"><span class="tag" id="tag">Thermal pressure model</span><span id="purpose">Thrust and site effects depend on unverified assumptions.</span></div>
 <div id="notice" role="alert"></div><div id="pinbar"></div>
 <div id="bar" class="card designBar">
-<div><div class="label">Model thrust</div><b id="shortForce"></b><strong id="boxok"></strong></div>
+<div><div class="label">Pressure thrust</div><b id="shortForce"></b><strong id="boxok"></strong></div>
 <div class="mixTitle"><button class="txtlink" data-action="mix">Edit mix</button><div id="mixName"></div></div>
-<div class="optTools"><div class="btnrow"><button data-action="setup" class="sm">Limits</button><button class="primary" id="optimize" data-action="optimize">Optimize</button></div><small id="locked"></small></div></div>
+<div class="optTools"><div class="btnrow"><button data-action="setup" class="sm">Limits</button><button class="primary" id="optimize" data-action="optimize" title="Maximize pressure thrust at the current layer count">Optimize<span class="navLong"> pressure</span></button></div><small id="locked"></small></div></div>
 <div id="optResult" aria-live="polite"></div>
 <div class="grid" id="grid"><div id="stage" class="card pad"></div><div id="mobileview" class="segment mb" aria-label="Workspace view"><button data-mobile data-pane="inputs">Inputs</button><button data-mobile data-pane="results">Results</button></div>
 <aside class="card inputs" id="control"></aside><section id="output" class="spaced"></section></div>
-<div class="foot">DM-CONVERGE &nbsp; / &nbsp; Device Lab 2.1 &nbsp; · &nbsp; 26 Dec 2026 &nbsp; · &nbsp; Local calculations only. No hardware control. <span id="rev"></span></div>
+<div class="foot">DM-CONVERGE &nbsp; / &nbsp; Device Lab 2.2 &nbsp; · &nbsp; 26 Dec 2026 &nbsp; · &nbsp; Local calculations only. No hardware control. <span id="rev"></span></div>
 </main></div>
 <script>
 
-const REV='public-2.1', FORMAT='DM-CONVERGE-device-2';
+const REV='public-2.2', FORMAT='DM-CONVERGE-device-2';
 const groups=[{"key":"M313256","label":"Dark hydrogen · M313256","reference":"M313256","models":[{"name":"M15346","ev":0.00521527488718,"tau":0.000377374283477,"m":2.0924009020632888e-29,"guard":0.001016044097588982},{"name":"M45137","ev":0.00814377171895,"tau":0.000241670652322,"m":3.2673321463487336e-29,"guard":0.0024774752893790323},{"name":"M74928","ev":0.0127166868948,"tau":0.00015476598897,"m":5.102014314785927e-29,"guard":0.0060409620252583115},{"name":"M104719","ev":0.0198573991463,"tau":9.91122054397e-05,"m":7.966912729467956e-29,"guard":0.014730004511722712},{"name":"M134510","ev":0.0310077856062,"tau":6.34714986964e-05,"m":1.2440517513829496e-28,"guard":0.03591696686848725},{"name":"M164301","ev":0.0484193705893,"tau":4.06471748751e-05,"m":1.9426154304432024e-28,"guard":0.08757828336147862},{"name":"M194092","ev":0.0756079611112,"tau":2.60304681512e-05,"m":3.03343868644638e-28,"guard":0.213546866153495},{"name":"M223883","ev":0.118063570712,"tau":1.66699229222e-05,"m":4.736784296180771e-28,"guard":0.5207028762584593},{"name":"M253674","ev":0.184358981837,"tau":1.06754257594e-05,"m":7.396597652933924e-28,"guard":1.2696579923002986},{"name":"M283465","ev":0.287880791502,"tau":6.83654721601e-06,"m":1.1549957401213558e-27,"guard":3.0958757689401915},{"name":"M313256","ev":0.449532478915,"tau":4.37812775716e-06,"m":1.8035524200280343e-27,"guard":7.548841368892708},{"name":"M343047","ev":0.701955307771,"tau":2.80375488567e-06,"m":2.8162885964048336e-27,"guard":18.406748289062456},{"name":"M372838","ev":1.09611936227,"tau":1.79552582632e-06,"m":4.39769943482871e-27,"guard":44.882170126554804},{"name":"M402629","ev":1.7116156015,"tau":1.14985550608e-06,"m":6.867108840931533e-27,"guard":109.43862346636317},{"name":"M432420","ev":2.67272713918,"tau":7.3636795722e-07,"m":1.0723148439857584e-26,"guard":266.8501160397774},{"name":"M462211","ev":4.17352491659,"tau":4.71570354321e-07,"m":1.6744442985590086e-26,"guard":650.6750740686475},{"name":"M492002","ev":6.51705517337,"tau":3.01993856324e-07,"m":2.6146832944656187e-26,"guard":1586.5762334958863},{"name":"M521793","ev":10.1765315846,"tau":1.93396994578e-07,"m":4.0828881177165197e-26,"guard":3868.634661166839},{"name":"M551584","ev":15.8908881906,"tau":1.23851517931e-07,"m":6.375523726722922e-26,"guard":9433.10118070925},{"name":"M581375","ev":24.8139874955,"tau":7.93145649825e-08,"m":9.955526974618581e-26,"guard":23001.2409235458},{"name":"M611166","ev":38.7476123448,"tau":5.07930812916e-08,"m":1.5545784407712638e-25,"guard":56085.17007110422},{"name":"M640957","ev":60.5052881039,"tau":3.25279109539e-08,"m":2.427509999892936e-25,"guard":136755.50429455598},{"name":"M670748","ev":94.480399359,"tau":2.08308880682e-08,"m":3.7906127121319704e-25,"guard":333458.344357959},{"name":"M700539","ev":147.533317215,"tau":1.33401096161e-08,"m":5.919128956824264e-25,"guard":813089.520565039},{"name":"M730330","ev":230.376668983,"tau":8.543011896e-09,"m":9.242856041573167e-25,"guard":1982600.1647327847},{"name":"M760121","ev":359.738468663,"tau":5.47094846709e-09,"m":1.4432932350078598e-24,"guard":4834281.236912284},{"name":"M789912","ev":561.73989496,"tau":3.50359773507e-09,"m":2.2537355908669936e-24,"guard":11787689.466181327},{"name":"M819703","ev":877.169769369,"tau":2.243705486e-09,"m":3.519259974583572e-24,"guard":28742560.919026613},{"name":"M849494","ev":1369.72077504,"tau":1.43686995156e-09,"m":5.495405414417623e-24,"guard":70084541.21187067},{"name":"M879285","ev":2138.85050202,"tau":9.20172130697e-10,"m":8.581201981905627e-24,"guard":170890928.28896925},{"name":"M909076","ev":3339.8642653,"tau":5.89278625522e-10,"m":1.3399744313882927e-23,"guard":416692595.35038686}]},{"key":"G407521","label":"Dark hydrogen · G407521","reference":"G407521","models":[{"name":"G14305","ev":0.0017352017502568083,"tau":0.004230864133082508,"m":1.6744442987022134e-29,"guard":0.0001744353977309951},{"name":"G47073","ev":0.0027095574530783353,"tau":0.002709447197911575,"m":2.6146832946898745e-29,"guard":0.0004253352669405249},{"name":"G79841","ev":0.004231036299061934,"tau":0.001735131142800923,"m":4.082888118063416e-29,"guard":0.0010371179912826956},{"name":"G112609","ev":0.006606860520208405,"tau":0.0011111787249584537,"m":6.375523727282096e-29,"guard":0.002528860904432493},{"name":"G145377","ev":0.01031676469974184,"tau":0.0007115993300697483,"m":9.955526975453034e-29,"guard":0.006166258350274789},{"name":"G178145","ev":0.016109865426140693,"tau":0.0004557085149147793,"m":1.554578440902846e-28,"guard":0.015035521319376922},{"name":"G210913","ev":0.025155925486490684,"tau":0.0002918359275935217,"m":2.427510000102177e-28,"guard":0.036661925028711025},{"name":"G243681","ev":0.03928155638438947,"tau":0.00018689185267977323,"m":3.79061271245582e-28,"guard":0.08939475514418212},{"name":"G276449","ev":0.06133905400572985,"tau":0.0001196856222813241,"m":5.91912895733771e-28,"guard":0.21797606756955487},{"name":"G309217","ev":0.09578234399625413,"tau":7.664672362905038e-05,"m":9.24285604236657e-28,"guard":0.5315028376827474},{"name":"G341985","ev":0.14956633371880443,"tau":4.90845945493716e-05,"m":1.4432932351306105e-27,"guard":1.2959921225052395},{"name":"G374753","ev":0.23355127102506093,"tau":3.143379531441626e-05,"m":2.2537355910613327e-27,"guard":3.1600877032347663},{"name":"G407521","ev":0.3646956827862898,"tau":2.013021594534628e-05,"m":3.519259974884398e-27,"guard":7.705412802071415},{"name":"G440289","ev":0.5694806988598513,"tau":1.289139888941212e-05,"m":5.495405414878722e-27,"guard":18.78852488478396},{"name":"G473057","ev":0.8892572127428984,"tau":8.255657354950312e-06,"m":8.581201982632826e-27,"guard":45.81307665323878},{"name":"G505825","ev":1.388595595949915,"tau":5.2869264962643e-06,"m":1.3399744315018243e-26,"guard":111.70850321172888},{"name":"G538593","ev":2.1683239691067624,"tau":3.385749986358266e-06,"m":2.0924009022425355e-26,"guard":272.3848866177956},{"name":"G571361","ev":3.3858877622225196,"tau":2.168235737384448e-06,"m":3.2673321466279147e-26,"guard":664.1708045909916},{"name":"G604129","ev":5.287141636446009,"tau":1.388539092317257e-06,"m":5.102014315204482e-26,"guard":1619.4836033249514},{"name":"G636897","ev":8.255993301293556,"tau":8.892210277924114e-07,"m":7.966912730135667e-26,"guard":3948.8744812465625},{"name":"G669665","ev":12.89192347735589,"tau":5.694575260021035e-07,"m":1.2440517514905083e-25,"guard":9628.754274896763},{"name":"G702433","ev":20.13103510148914,"tau":3.646808428782909e-07,"m":1.942615430607641e-25,"guard":23478.312447418},{"name":"G735201","ev":31.435074445578827,"tau":2.335417675416401e-07,"m":3.033438686705392e-25,"guard":57248.439376597686},{"name":"G767969","ev":49.08659194210965,"tau":1.4956024768396263e-07,"m":4.736784296582403e-25,"guard":139591.96677342145},{"name":"G800737","ev":76.64984260376279,"tau":9.5778446496942e-08,"m":7.396597653575301e-25,"guard":340374.64426737797},{"name":"G833505","ev":119.69049263209286,"tau":6.133655804550559e-08,"m":1.1549957402187146e-24,"guard":829953.9087961585},{"name":"G866273","ev":186.8994578445459,"tau":3.927995797039577e-08,"m":1.8035524201840956e-24,"guard":2023721.5148873453},{"name":"G899041","ev":291.8478032332784,"tau":2.515490186148644e-08,"m":2.8162885966453398e-24,"guard":4934549.649580357},{"name":"G931809","ev":455.72705899947033,"tau":1.6109209896250755e-08,"m":4.3976994351985505e-24,"guard":12032179.361165263},{"name":"G964577","ev":711.6282870846185,"tau":1.031634489812034e-08,"m":6.867108841537927e-24,"guard":29338713.856402904},{"name":"G997345","ev":1111.22394200336,"tau":6.606591679070686e-09,"m":1.0723148440770912e-23,"guard":71538173.16969675},{"name":"G1030113","ev":1735.201750256808,"tau":4.23086413308251e-09,"m":1.6744442987022132e-23,"guard":174435397.7309951}]},{"key":"G313313","label":"Dark hydrogen · G313313","reference":"G313313","models":[{"name":"G18401","ev":0.0186899457844546,"tau":1.1111787249584526e-05,"m":1.6744442976947275e-29,"guard":0.0034037464426737917},{"name":"G51169","ev":0.02918478032332786,"tau":7.11599330069748e-06,"m":2.614683293116662e-29,"guard":0.008299539087961586},{"name":"G83937","ev":0.04557270589994709,"tau":4.557085149147789e-06,"m":4.082888115606809e-29,"guard":0.020237215148873465},{"name":"G116705","ev":0.07116282870846194,"tau":2.9183592759352125e-06,"m":6.375523723446048e-29,"guard":0.049345496495803595},{"name":"G149473","ev":0.11112239420033598,"tau":1.8689185267977317e-06,"m":9.955526969462955e-29,"guard":0.12032179361165286},{"name":"G182241","ev":0.17352017502568085,"tau":1.1968562228132397e-06,"m":1.5545784399674815e-28,"guard":0.2933871385640299},{"name":"G215009","ev":0.27095574530783345,"tau":7.664672362905034e-07,"m":2.427509998641584e-28,"guard":0.7153817316969665},{"name":"G247777","ev":0.4231036299061933,"tau":4.908459454937156e-07,"m":3.7906127101750702e-28,"guard":1.7443539773099506},{"name":"G280545","ev":0.6606860520208407,"tau":3.143379531441622e-07,"m":5.919128953776266e-28,"guard":4.253352669405249},{"name":"G313313","ev":1.0316764699741843,"tau":2.0130215945346254e-07,"m":9.242856036805294e-28,"guard":10.371179912826955},{"name":"G346081","ev":1.61098654261407,"tau":1.28913988894121e-07,"m":1.4432932342622046e-27,"guard":25.28860904432496},{"name":"G378849","ev":2.5155925486490696,"tau":8.2556573549503e-08,"m":2.2537355897052966e-27,"guard":61.662583502747886},{"name":"G411617","ev":3.9281556384389456,"tau":5.2869264962642965e-08,"m":3.519259972766916e-27,"guard":150.3552131937691},{"name":"G444385","ev":6.133905400572988,"tau":3.3857499863582615e-08,"m":5.4954054115722256e-27,"guard":366.6192502871106},{"name":"G477153","ev":9.57823439962541,"tau":2.1682357373844453e-08,"m":8.581201977469656e-27,"guard":893.9475514418208},{"name":"G509921","ev":14.956633371880445,"tau":1.388539092317256e-08,"m":1.3399744306955835e-26,"guard":2179.76067569555},{"name":"G542689","ev":23.355127102506096,"tau":8.892210277924113e-09,"m":2.092400900983572e-26,"guard":5315.028376827474},{"name":"G575457","ev":36.469568278628984,"tau":5.694575260021039e-09,"m":3.267332144662014e-26,"guard":12959.92122505238},{"name":"G608225","ev":56.94806988598515,"tau":3.646808428782905e-09,"m":5.102014312134683e-26,"guard":31600.877032347686},{"name":"G640993","ev":88.92572127428988,"tau":2.3354176754163997e-09,"m":7.966912725342106e-26,"guard":77054.12802071423},{"name":"G673761","ev":138.8595595949916,"tau":1.4956024768396228e-09,"m":1.2440517507419826e-25,"guard":187885.24884783974},{"name":"G706529","ev":216.83239691067632,"tau":9.577844649694176e-10,"m":1.942615429438801e-25,"guard":458130.7665323882},{"name":"G739297","ev":338.5887762222521,"tau":6.133655804550556e-10,"m":3.0334386848802217e-25,"guard":1117085.0321172879},{"name":"G772065","ev":528.7141636446005,"tau":3.9279957970395787e-10,"m":4.736784293732357e-25,"guard":2723848.866177954},{"name":"G804833","ev":825.599330129355,"tau":2.5154901861486425e-10,"m":7.396597649124889e-25,"guard":6641708.045909909},{"name":"G837601","ev":1289.192347735589,"tau":1.6109209896250725e-10,"m":1.1549957395237724e-24,"guard":16194836.03324953},{"name":"G870369","ev":2013.1035101489147,"tau":1.0316344898120312e-10,"m":1.8035524190989277e-24,"guard":39488744.81246565},{"name":"G903137","ev":3143.507444557884,"tau":6.606591679070685e-11,"m":2.816288594950825e-24,"guard":96287542.74896751},{"name":"G935905","ev":4908.659194210966,"tau":4.230864133082508e-11,"m":4.397699432552526e-24,"guard":234783124.47417974},{"name":"G968673","ev":7664.984260376283,"tau":2.7094471979115758e-11,"m":6.867108837406098e-24,"guard":572484393.7659762},{"name":"G1001441","ev":11969.04926320929,"tau":1.7351311428009206e-11,"m":1.0723148434318967e-23,"guard":1395919667.7342184},{"name":"G1034209","ev":18689.945784454598,"tau":1.1111787249584525e-11,"m":1.6744442976947276e-23,"guard":3403746442.673791}]},{"key":"G754657","label":"Dark hydrogen · G754657 (10:1)","reference":"G754657_r10","models":[{"name":"V26_r10","ev":7.6649842603763e-07,"tau":1031634.4898120299,"m":1.1022354293773453e-31,"guard":1.1170850321172905e-08},{"name":"G33761_r10","ev":1.1969049263209296e-06,"tau":660659.1679070666,"m":1.721165981001561e-31,"guard":2.723848866177961e-08},{"name":"G66529_r10","ev":1.868994578445462e-06,"tau":423086.4133082492,"m":2.687640276479352e-31,"guard":6.641708045909934e-08},{"name":"G99297_r10","ev":2.9184780323327883e-06,"tau":270944.7197911568,"m":4.196812123576043e-31,"guard":1.6194836033249526e-07},{"name":"G132065_r10","ev":4.557270589994712e-06,"tau":173513.11428009192,"m":6.553418682825794e-31,"guard":3.94887448124657e-07},{"name":"G164833_r10","ev":7.116282870846203e-06,"tau":111117.87249584502,"m":1.0233314041185954e-30,"guard":9.62875427489677e-07},{"name":"V176_r10","ev":7.6649842603763e-06,"tau":103163.44898120296,"m":1.1022354293773453e-30,"guard":1.1170850321172905e-06},{"name":"G197601_r10","ev":1.1112239420033605e-05,"tau":71159.93300697466,"m":1.5979555302939775e-30,"guard":2.3478312447418014e-06},{"name":"G230369_r10","ev":1.73520175025681e-05,"tau":45570.85149147776,"m":2.4952443231197715e-30,"guard":5.7248439376597805e-06},{"name":"G263137_r10","ev":2.709557453078337e-05,"tau":29183.592759352076,"m":3.8963814161436605e-30,"guard":1.3959196677342182e-05},{"name":"G295905_r10","ev":4.231036299061937e-05,"tau":18689.185267977275,"m":6.084289221461124e-30,"guard":3.403746442673793e-05},{"name":"G328673_r10","ev":6.606860520208414e-05,"tau":11968.562228132367,"m":9.5007575944724e-30,"guard":8.299539087961593e-05},{"name":"V326_r10","ev":7.664984260376298e-05,"tau":10316.344898120304,"m":1.1022354293773453e-29,"guard":0.00011170850321172902},{"name":"G361441_r10","ev":0.0001031676469974185,"tau":7664.672362905011,"m":1.483565155820259e-29,"guard":0.0002023721514887347},{"name":"G394209_r10","ev":0.00016109865426140702,"tau":4908.459454937148,"m":2.3166211217140457e-29,"guard":0.0004934549649580362},{"name":"G426977_r10","ev":0.0002515592548649073,"tau":3143.379531441616,"m":3.617457177743162e-29,"guard":0.0012032179361165301},{"name":"G459745_r10","ev":0.00039281556384389494,"tau":2013.0215945346222,"m":5.648742606267574e-29,"guard":0.0029338713856402994},{"name":"G492513_r10","ev":0.0006133905400572993,"tau":1289.1398889412073,"m":8.820641534662029e-29,"guard":0.007153817316969678},{"name":"V476_r10","ev":0.0007664984260376299,"tau":1031.634489812029,"m":1.1022354293773452e-28,"guard":0.0111708503211729},{"name":"G525281_r10","ev":0.0009578234399625421,"tau":825.5657354950284,"m":1.3773634684058287e-28,"guard":0.01744353977309952},{"name":"G558049_r10","ev":0.001495663337188045,"tau":528.6926496264285,"m":2.1507847435403393e-28,"guard":0.04253352669405249},{"name":"G590817_r10","ev":0.0023355127102506123,"tau":338.57499863582524,"m":3.3584998579931213e-28,"guard":0.10371179912826964},{"name":"G623585_r10","ev":0.0036469568278629035,"tau":216.823573738444,"m":5.244374793905659e-28,"guard":0.25288609044324967},{"name":"G656353_r10","ev":0.005694806988598522,"tau":138.85390923172534,"m":8.189211892772808e-28,"guard":0.6166258350274803},{"name":"V626_r10","ev":0.007664984260376299,"tau":103.16344898120296,"m":1.1022354293773453e-27,"guard":1.11708503211729},{"name":"G689121_r10","ev":0.008892572127429,"tau":88.92210277924082,"m":1.2787642771577611e-27,"guard":1.5035521319376932},{"name":"G721889_r10","ev":0.013885955959499157,"tau":56.945752600210234,"m":1.996819838033439e-27,"guard":3.666192502871105},{"name":"G754657_r10","ev":0.021683239691067637,"tau":36.46808428782901,"m":3.1180801159274004e-27,"guard":8.939475514418211},{"name":"G787425_r10","ev":0.033858877622225204,"tau":23.35417675416396,"m":4.868953835573331e-27,"guard":21.797606756955467},{"name":"G820193_r10","ev":0.052871416364460154,"tau":14.956024768396196,"m":7.602983429402129e-27,"guard":53.15028376827485},{"name":"V776_r10","ev":0.076649842603763,"tau":10.316344898120295,"m":1.1022354293773452e-26,"guard":111.70850321172901},{"name":"G852961_r10","ev":0.08255993301293567,"tau":9.577844649694157,"m":1.1872233539251977e-26,"guard":129.59921225052403},{"name":"G885729_r10","ev":0.1289192347735589,"tau":6.133655804550548,"m":1.853876580415266e-26,"guard":316.00877032347677},{"name":"G918497_r10","ev":0.20131035101489148,"tau":3.927995797039568,"m":2.8948709306039676e-26,"guard":770.5412802071421},{"name":"G951265_r10","ev":0.3143507444557884,"tau":2.515490186148638,"m":4.5204075575401614e-26,"guard":1878.8524884783933},{"name":"G984033_r10","ev":0.4908659194210977,"tau":1.6109209896250687,"m":7.05872039759749e-26,"guard":4581.307665323892},{"name":"V926_r10","ev":0.76649842603763,"tau":1.0316344898120293,"m":1.1022354293773454e-25,"guard":11170.8503211729}]},{"key":"H","label":"Dark hydrogen","reference":"H","kind":"analogue","state":"metastable 2S","models":[{"name":"H","ev":10.198715448102316,"tau":0.12152144853566656,"m":1.673532840653473e-27,"guard":62.0612078662581,"kind":"analogue","state":"metastable 2S"}]},{"key":"He","label":"Dark helium","reference":"He","kind":"analogue","state":"singlet 2S","models":[{"name":"He","ev":20.61577515311981,"tau":0.01960015680125441,"m":6.646479080653323e-27,"guard":62.0612078662581,"kind":"analogue","state":"singlet 2S"}]},{"key":"H2O","label":"Dark water","reference":"H2O","kind":"analogue","state":"para-H₂O · 1₁₁","models":[{"name":"H2O","ev":0.0046044166806963,"tau":54.29923654275475,"m":2.9907238533127796e-26,"guard":62.0612078662581,"kind":"analogue","state":"para-H₂O · 1₁₁"}]},{"key":"NH3","label":"Dark ammonia","reference":"NH3","kind":"analogue","state":"NH₃ · upper inversion","models":[{"name":"NH3","ev":9.799255963425772e-05,"tau":5993838.33419245,"m":2.8273251483919825e-26,"guard":62.0612078662581,"kind":"analogue","state":"NH₃ · upper inversion"}]},{"key":"OH","label":"Dark hydroxyl","reference":"OH","kind":"analogue","state":"OH · upper parity","models":[{"name":"OH","ev":6.895642755475268e-06,"tau":11118313217.082878,"m":2.823371404868884e-26,"guard":62.0612078662581,"kind":"analogue","state":"OH · upper parity"}]},{"key":"CH","label":"Dark methylidyne","reference":"CH","kind":"analogue","state":"CH · upper parity","models":[{"name":"CH","ev":1.3794432754067895e-05,"tau":3300215640.3702955,"m":2.16000016141743e-26,"guard":62.0612078662581,"kind":"analogue","state":"CH · upper parity"}]}];
 const examples=[["Rise-01",1000,10],["Rise-02",2000,30],["Rise-03",3000,65],["Rise-04",4000,120],["Rise-05",5000,200],["Rise-06",6000,310],["Plateau-01",1000,25],["Plateau-02",2000,65],["Plateau-03",3000,120],["Plateau-04",4000,160],["Plateau-05",5000,160],["Plateau-06",6000,180],["Turn-01",1000,20],["Turn-02",2000,80],["Turn-03",3000,150],["Turn-04",4000,190],["Turn-05",5000,125],["Turn-06",6000,50]];
 'use strict';
@@ -227,7 +275,7 @@ groups.forEach((group,gi)=>{group.ids=[];for(const m of group.models){
  const i=fam.length;fam.push({...m,i,gi,label:group.label,proxy:group.kind==='analogue'});group.ids.push(i);
  if(m.name===group.reference)group.start=i;
 }});
-const defaults={w:70,L:100,g:4,t:0.5,N:3,bend:60,V:25,er:3.5,wiring:'parallel',feed:'shared',pattern:'aligned',mask:'+-+',mix:[{id:10,weight:1}],gaps:[],links:[],between:5,startFace:'pos',pairOrder:'repeat',floorGap:.001,floorMetal:.001,biasLimit:100,T:77,density:1e20,eta:25,half:4,flight:'fixed',d:1,geo:'flat',alt:0,scale:1000,lat:50,lon:-110,gst:8,ra:2,dec:35,az:0,el:90,target:150,maxL:255,maxN:12,minGap:1,maxGap:8,keep:50,obs:0,trial:4000,meas:120,run:'Rise'};
+const defaults={collRange:1,collBudget:'fixed',w:70,L:100,g:4,t:0.5,N:3,bend:60,V:25,er:3.5,wiring:'parallel',feed:'shared',pattern:'aligned',mask:'+-+',mix:[{id:10,weight:1}],gaps:[],links:[],between:5,startFace:'pos',pairOrder:'repeat',floorGap:.001,floorMetal:.001,biasLimit:100,T:77,density:1e20,eta:25,half:4,flight:'fixed',d:1,geo:'flat',alt:0,scale:1000,lat:50,lon:-110,gst:8,ra:2,dec:35,az:0,el:90,target:150,maxL:255,maxN:12,minGap:1,maxGap:8,keep:50,obs:0,trial:4000,meas:120,run:'Rise'};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const sinc=x=>Math.abs(x)<1e-8?1:Math.sin(x)/x;
 const fweight=(a,b,t)=>a+(b-a)*t;
@@ -503,6 +551,186 @@ function loo(a){
  return d.length?Math.sqrt(d.reduce((s,x)=>s+x*x,0)/d.length):null;
 }
 
+// Aligned collective overlap. The response is a signed number, never a force.
+// Static conventions follow scripts/reproduce_geometry{,_extended}.py.
+// The reference midpoint routine preserves the original quadrature for audit.
+// The physical-face routine integrates the same closed line integral by area.
+const {collective,collectiveReference,collectiveKernel}=(()=>{
+ const SQ6=Math.sqrt(6),D=Math.tanh(1), exp=Math.exp;
+ const cubic=(x,y)=>y*(y*y-3*x*x)/(3*SQ6);
+ // Gauss-Legendre nodes and weights mapped to [0,1].
+ const gl=n=>{
+  const x=[],w=[];
+  for(let k=0;k<n;k++){
+   let z=Math.cos(Math.PI*(k+.75)/(n+.5)),s;
+   for(let it=0;it<20;it++){
+    let a=0,b=1;
+    for(let j=1;j<=n;j++){const t=((2*j-1)*z*b-(j-1)*a)/j;a=b;b=t}
+    s=n*(z*b-a)/(z*z-1);
+    const old=z;z-=b/s;if(Math.abs(z-old)<3e-16)break;
+   }
+   x.push((z+1)/2);w.push(1/((1-z*z)*s*s));
+  }
+  return {n,x,w};
+ };
+ const quick=gl(6),fine=gl(12);
+ // Integral of t^4 p_u(t²u,t³w) dt, 0≤t≤1. Exponential saturation
+ // permits cutting at t²u=25. The sigmoid derivative is evaluated stably.
+ function radial(u,w,Q) {
+  const root=Math.sqrt(u),end=root>5?5/root:1;
+  const bins=Math.max(1,Math.ceil(Math.min(root,5)*1.5)),h=end/bins;
+  let sum=0;
+  for(let j=0;j<bins;j++)for(let k=0;k<Q.n;k++){
+   const t=(j+Q.x[k])*h,t2=t*t;
+   const a=exp(-2*t2*u),z=D*(1-a)/(1+a),c=w*t*t2;
+   const b=exp(-Math.abs(c)),d=(1+b)+(c<0?-1:1)*(1-b)*z;
+   sum+=Q.w[k]*t2*t2*(8*D)*a*b/((1+a)*(1+a)*d*d);
+  }
+  return h*sum;
+ }
+ // Left and right endpoint amplitudes (X,Y) and (Z,T). Inside an
+ // interval their radial determinant is constant, 2 exp(-d)(XT-YZ).
+ function strip(d,X,Y,Z,T,Q) {
+  const det=2*exp(-d)*(X*T-Y*Z);
+  if(det===0||d<=0)return 0;
+  const end=Math.min(60,d*.5),bins=Math.max(1,Math.ceil(end/1.25)),h=end/bins;
+  let s=0;
+  for(let j=0;j<bins;j++)for(let k=0;k<Q.n;k++){
+   const z=h*(j+Q.x[k]),left=exp(-z),right=exp(z-d);
+   for(let side=0;side<2;side++){
+    const a=side?right:left,b=side?left:right;
+    const x=X*a+Z*b,y=Y*a+T*b,u=(x*x+y*y)/2;
+    s+=Q.w[k]*x*(x*x-3*y*y)*radial(u,cubic(x,y),Q);
+   }
+  }
+  return s*h*det/SQ6;
+ }
+ // Separations in units of the assumed range. Tags are nonnegative.
+ function kernel(dist,tags,nu=1,quality='normal') {
+  const Q=quality==='fine'?fine:quick,n=tags.length,A=.25*nu;
+  const rx=new Float64Array(n),ry=new Float64Array(n),f=dist.map(v=>exp(-v)),pieces=[];
+  for(let i=n-1;i>=0;i--){
+   const a=i+1<n?f[i]:0;
+   rx[i]=A+(a?a*rx[i+1]:0);ry[i]=A*tags[i]+(a?a*ry[i+1]:0);
+  }
+  let score=0,sumAbs=0,peak=0,bound=Math.abs(cubic(rx[0],ry[0])),x=0,y=0;
+  let mirror=true;
+  const equal=tags.every(v=>v===tags[0]);
+  for(let i=0;i<n;i++){
+   if(tags[i]!==tags[n-1-i]||(i+1<n&&dist[i]!==dist[n-2-i]))mirror=false;
+   x=A+(i?x*f[i-1]:0);y=A*tags[i]+(i?y*f[i-1]:0);
+   const z=rx[i+1]||0,t=ry[i+1]||0,e=f[i]||0;
+   peak=Math.max(peak,((x+z*e)**2+(y+t*e)**2)/2);
+   if(i===n-1){bound+=Math.abs(cubic(x,y));break}
+   // Bound TV(w) by summing variations of the four cubic exponentials.
+   bound+=(Math.abs(cubic(x,y))+Math.abs(cubic(z,t)))*(-Math.expm1(-3*dist[i]))
+    +(Math.abs(t*(y*y-x*x)-2*x*y*z)+Math.abs(y*(t*t-z*z)-2*z*t*x))*e*(-Math.expm1(-dist[i]))/SQ6;
+   const v=equal?0:strip(dist[i],x,y,z,t,Q);
+   pieces.push(v);score+=v;sumAbs+=Math.abs(v);
+  }
+  if(mirror||Math.abs(score)<32*Number.EPSILON*sumAbs)score=0;
+  return {score,peak,bound:bound/2,pieces,sumAbs,mirror,equal};
+ }
+ function physical(p,r,quality='normal'){
+  const range=p.collRange??1,budget=p.collBudget??'fixed';
+  const n=r?.bank?.length||0,sites=2*n;
+  const invalid={valid:false,score:null,sites,range,budget,local:[],metal:[],error:null};
+  if(!(range>0&&Number.isFinite(range))||!r?.valid||!n)return invalid;
+  const dist=[],density=[],theta=p.bend*Math.PI/180;
+  const series=p.wiring==='series',H=series?r.bank.reduce((s,b)=>s+b.shape,0):1;
+  for(const b of r.bank){
+   const U=b.U??(b.dir?p.V*(series?b.shape/H:1):0);
+   // |σ_bound|=(1−1/εr) C |ΔV|/A, SI with kV and mm inputs.
+   const charge=(1-1/p.er)*b.cap*Math.abs(U)*1e9/p.L;
+   density.push(charge/b.wid,charge/(b.wid+theta*b.gap));
+   if(dist.length)dist.push(p.t/range);
+   dist.push(b.gap/range);
+  }
+  const high=Math.max(...density),low=Math.min(...density),ref=8.8541878188e-12*2.5*6.25e6;
+  if(!Number.isFinite(high)||low<0||high>1e20*ref)return invalid;
+  const sq=density.map(a=>high?(a/high)**2:0);
+  const sum=sq.reduce((a,b)=>a+b,0),nu=budget==='unit'?1:2/sites;
+  const tags=budget==='charge'?density.map(a=>.2*(a/ref)**2):
+      high?sq.map(a=>.2*sites*a/sum):density.map(()=>0);
+  if(high-low<=1e-13*high)tags.fill(tags[0]);
+  const result=kernel(dist,tags,nu,quality),local=[],metal=[];
+  let error=null,maxLocalError=null;
+  if(quality==='fine'){
+   const base=kernel(dist,tags,nu);
+   error=Math.abs(result.score-base.score);
+   maxLocalError=Math.max(...result.pieces.map((v,i)=>Math.abs(v-base.pieces[i])));
+  }
+  for(let j=0;j<result.pieces.length;j++)(j%2?metal:local).push(result.pieces[j]);
+  return {...result,sites,range,budget,valid:true,nu,tags,density,local,metal,error,maxLocalError,highTag:Math.max(...tags)>.4+1e-10,peakTag:Math.max(...tags)};
+ }
+ // Reproduce the original alternating abstract-site geometry independently
+ // of the physical face assignment. step=0.025 and tails=16 are archival.
+ function reference(n,within=.3,between=.05,ratio=8,policy='pair',step=.025,gate=1){
+  if(!Number.isInteger(n)||n<1||n>256||!(within>0&&within<=64&&between>=0&&between<=64&&ratio>0&&Number.isFinite(ratio)&&step>=.001&&step<=1))throw Error('Reference grid outside limits');
+  const x=Array.from({length:n},(_,i)=>Math.floor(i/2)*(within+between)+(i%2)*within);
+  const a=.4/(policy==='total'?Math.ceil(n/2)+Math.floor(n/2)*ratio*ratio:1+ratio*ratio);
+  const tags=x.map((_,i)=>i%2?a*ratio*ratio:a);
+  const edges=[-16,...x,x.at(-1)+16];
+  let score=0,bound=0,peak=0;
+  for(let j=1;j<edges.length;j++){
+   const lo=edges[j-1],hi=edges[j],m=Math.max(1,Math.ceil((hi-lo)/step)),h=(hi-lo)/m;
+   for(let k=0;k<m;k++){
+    const z=lo+(k+.5)*h;
+    let X=0,Y=0,Xs=0,Ys=0;
+    for(let i=0;i<n;i++){
+     const b=.25*exp(-Math.abs(z-x[i])),bs=z<x[i]?b:-b;
+     X+=b;Xs+=bs;Y+=tags[i]*b;Ys+=tags[i]*bs;
+    }
+    const u=(X*X+Y*Y)/2,w=cubic(X,Y),dw=((Y*Y-X*X)*Ys-2*Y*X*Xs)/SQ6;
+    const b=2*Math.atanh(Math.tanh(u)*Math.tanh(gate));
+    score-=.5*Math.tanh((w+b)/2)*dw*h;bound+=Math.abs(dw)*h*.5;peak=Math.max(peak,u);
+   }
+  }
+  return {score,bound,peak};
+ }
+ return {collective:physical,collectiveReference:reference,collectiveKernel:kernel};
+})();
+
+// Same geometry, external supply and field check as the pressure model.
+// The alternate scale assumes a maintained uniform bath, independent of flight attenuation.
+const TEST_SPACINGS=[.75,1,1.5,2,2.5,3,3.5,4,4.5,5,6.35];
+function commonOrder(p,r,quality){
+ if(!r.valid||!r.fit)return null;
+ const d=collective(p,r,quality);
+ if(!d||!d.valid||!Number.isFinite(d.score))return null;
+ const isotropic=(p.geo==='flat'||p.geo==='height')&&p.feed==='shared';
+ const scale=1e6*r.ctx.p0*r.ctx.loc.factor*r.baseA;
+ return {...d,uniform:isotropic?scale*d.score:null};
+}
+function testStack(q,layout,n,a,b){
+ const paired=layout==='paired'||layout==='flip',alternate=layout==='alternate';
+ return {...q,N:n,g:a,wiring:paired?'paired':layout==='series'?'series':'parallel',
+  pairOrder:layout==='flip'?'flip':'repeat',links:[],between:b??a,
+  gaps:alternate?Array.from({length:n},(_,i)=>i%2?b:a):[]};
+}
+function scanOne(q,layout,n,a,b,ctx,quality){
+ const setup=testStack(q,layout,n,a,b);
+ const r=solve(setup,ctx,false),z=commonOrder(setup,r,quality);
+ const state=!r.valid?'radius':!r.fitsBox&&!r.fieldOK?'box+field':!r.fitsBox?'box':!r.fieldOK?'field':!z?'numeric':'ok';
+ return {n,a,b,spans:r.bank?.length??0,sites:z?.sites??null,width:r.width,height:r.height,peak:r.peak,
+  state,pressure:r.fit?r.F:null,score:z?.score??null,uniform:z?.uniform??null,peakU:z?.peak??null,peakTag:z?.peakTag??null,error:z?.error??null};
+}
+function scanLayer(q,layout,n,values,ctx,quality){
+ const across=n>1&&['paired','flip','alternate'].includes(layout),rows=[];
+ for(const a of values)for(const b of across?values:[null])rows.push(scanOne(q,layout,n,a,b,ctx,quality));
+ return rows;
+}
+function scanWinner(rows,metric){
+ let best=null;
+ for(const row of rows){
+  if(row.state!=='ok'||!Number.isFinite(row[metric]))continue;
+  if(!best||Math.abs(row[metric])>Math.abs(best[metric]))best=row;
+ }
+ return best;
+}
+const studyFields=['n','a','b','spans','sites','width','height','peak','state','pressure','score','uniform','peakU','peakTag','error'];
+const studyHeader='layers,gap_a_mm,gap_b_mm,intervals,sites,span_mm,height_mm,peak_MVm,status,pressure_uN,order_signed,uniform_trial_uN,peak_u,peak_tag,quadrature_delta';
+
 function pinPanel(){
  if(!pinned||!['model','inverse'].includes(page))return '';
  const q=solve(pinned);
@@ -542,8 +770,9 @@ const section=(s)=>'<div class="section">'+title(s)+'</div>';
 const fields=s=>'<div class="fields">'+s+'</div>';
 const table=(labels,items)=>'<div class="table"><table><thead><tr>'+labels.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+items.map(([a,...r])=>'<tr><td>'+[a,...r].join('</td><td>')+'</td></tr>').join('')+'</tbody></table></div>';
 const link=(path,s)=>'<a href="'+base+path+'" target="_blank" rel="noopener noreferrer">'+s+'</a>';
-const bounds={w:[1,2000],L:[1,255],g:[.001,255],between:[.001,255],t:[.001,20],N:[1,48,1],bend:[0,160],V:[0,100],er:[1,10000],floorGap:[.001,1],floorMetal:[.001,20],biasLimit:[0,100],T:[1,2000],density:[0,1e40],eta:[0,100],half:[1e-6,1e6],d:[0,1e5],alt:[0,1e5],scale:[1,1e9],lat:[-90,90],lon:[-180,180],gst:[0,24],ra:[0,24],dec:[-90,90],az:[0,360],el:[-90,90],target:[-1e10,1e10],maxN:[1,48,1],maxL:[1,255],minGap:[.001,200],maxGap:[.001,200],keep:[0,100],trial:[0,100000],meas:[-1e6,1e6],obs:[-1e10,1e10]};
+const bounds={collRange:[.01,1000],w:[1,2000],L:[1,255],g:[.001,255],between:[.001,255],t:[.001,20],N:[1,48,1],bend:[0,160],V:[0,100],er:[1,10000],floorGap:[.001,1],floorMetal:[.001,20],biasLimit:[0,100],T:[1,2000],density:[0,1e40],eta:[0,100],half:[1e-6,1e6],d:[0,1e5],alt:[0,1e5],scale:[1,1e9],lat:[-90,90],lon:[-180,180],gst:[0,24],ra:[0,24],dec:[-90,90],az:[0,360],el:[-90,90],target:[-1e10,1e10],maxN:[1,48,1],maxL:[1,255],minGap:[.001,200],maxGap:[.001,200],keep:[0,100],trial:[0,100000],meas:[-1e6,1e6],obs:[-1e10,1e10]};
 const configs={
+ collBudget:{fixed:'Matched total',charge:'Fixed reference',unit:'Unit per face'},
  wiring:{parallel:'Shared plates · parallel',series:'Shared plates · series',paired:'Separate pairs · parallel'},startFace:{pos:'+ first',neg:'− first'},pairOrder:{repeat:'Same direction',flip:'Flip alternate pairs'},feed:{shared:'One shared inlet',fresh:'Fresh supply per layer'},
  pattern:{aligned:'Aligned  + + +',alternate:'Alternating  + − +',split:'Half forward, half reversed',opposed:'All reversed  − − −',custom:'Custom sequence'},
  flight:{fixed:'Independent path',gap:'Use gap as path'},
@@ -563,6 +792,8 @@ function controls(){
  let s=makeTabs({device:'Stack',particles:'Particles',site:'Site'},sub,'sub');
  if(sub==='device'){
  s+=stackInputs()
+ +section('Collective overlap')+fields(input('collRange','Range ℓ','mm')+input('collBudget','Weighting'))
+ +hint('Matched total compares spatial order at fixed weight. Fixed reference retains the voltage scale. Unit per face adds weight with every face.')
  +section('Electrical layout')+fields(input('V','Total bias','kV')+input('er','Relative ε')+input('pattern','Response direction · independent of charge','',true)+(p.pattern==='custom'?input('mask','Repeat +, − (hyphen) or 0','',true):'')+input('feed','Particle supply','',true))
  +hint(p.feed==='shared'?'One inlet supplies every layer. A captured particle cannot push again.':'Each biased gap gets new particles. Any gain assumes additional external supply.','hint')
  +'<div class="mt small muted">Prototype dimensions. The model assumes uniform permittivity and ignores edge fields. The field guard is unrelated to electrical safety.</div>';
@@ -592,14 +823,16 @@ function summary(r){
 // Orthographic solid view. Use a shared camera across form edits, but redraw the actual layer geometry each time.
 
 // Orthographic solid view. Use a shared camera across form edits, but redraw the actual layer geometry each time.
-const {view3D,mount3D}=(()=>{
+
+// Orthographic solid view. Use a shared camera across form edits, but redraw the actual layer geometry each time.
+const {view3D,mount3D,highlightGap3D}=(()=>{
  const rad=Math.PI/180, views={iso:[29,20],front:[0,0],side:[90,0],top:[0,90]};
- const cam={a:29,e:20,z:1,preset:'iso',small:false,spread:false,mode:"charge"};
+ const cam={a:29,e:20,z:1,preset:'iso',small:false,spread:false,mode:"charge",detail:false,fit:null};
  const num=(v,d=4)=>Number(v.toFixed(d)).toString();
  const sat=(v,a,b)=>Math.max(a,Math.min(v,b));
  const colors={'1':['Forward','#30cdb0','#1c9e91','#075d60'],'-1':['Reverse','#ffbc64','#e69035','#984f15'],'0':['Passive','#a1abbc','#7a8b9e','#394f64']};
  const tint=q=>q>0?'#ff7765':q<0?'#6ecbff':'#aab9bf';
- const active=k=>k==='spread'?cam.spread:k==='charge'||k==='response'?cam.mode===k:cam.preset===k;
+ const active=k=>k==='detail'?cam.detail:k==='spread'?cam.spread:k==='charge'||k==='response'?cam.mode===k:cam.preset===k;
  function legend(m){
    const swatch=(color,label)=>'<span><i style="background:'+color+'"></i>'+label+'</span>';
    let key=swatch('#c5e3e9','Plate');
@@ -608,27 +841,58 @@ const {view3D,mount3D}=(()=>{
      if(m.pol.includes(0))key+=swatch(tint(0),'No charge');
      if(m.bridge.some(Boolean))key+='<span class="vbridge"><i></i>Between pairs</span>';
    }else key+=Array.from(new Set(m.signs)).map(s=>swatch(colors[s][1],colors[s][0])).join('');
-   return key+(m.thin?'<span class="vtip">'+(cam.spread?'Actual sizes below':'Try Spread')+'</span>':'<span class="vdrag">Drag to rotate</span>');
+   return key+(m.thin?'<span class="vtip">'+(cam.spread?'Actual sizes below':'Try Spread')+'</span>':'<span class="vdrag">Tap gap · Drag to rotate</span>');
  }
- let model,release;
+ let model,release,requestDraw;
+ const precision=x=>Number(x.toPrecision(12)).toString(), txt=x=>Number(x.toPrecision(7)).toString();
+ const sign=s=>s>0?'+':s<0?'−':'0';
+ const slot=(m,i)=>m.bridge[i]?'Link '+(m.cell[i]+1)+'–'+(m.cell[i]+2):'Layer '+(m.cell[i]+1);
+ function highlightGap3D(i){
+   if(!model||!Number.isInteger(i))return;
+   model.index=sat(i,0,model.gaps.length-1);
+   if(requestDraw)requestDraw();
+ }
+ function pick(m,i){
+   if(i<0||i>=m.gaps.length||!Number.isInteger(i))return;
+   highlightGap3D(i);
+   document.dispatchEvent(new CustomEvent('gapselect',{detail:{index:i}}));
+ }
+ // Hit test the visible gap polygons in the same coordinates used to paint them.
+ function projectedHit(m,x,y){
+   for(let j=m.hit.length-1;j>=0;j--){
+    const [id,points]=m.hit[j];let inside=false;
+    for(let i=0,z=points.length-1;i<points.length;z=i++){
+      const [x1,y1]=points[z],[x2,y2]=points[i];
+      if((y1>y)!==(y2>y)&&x<(x2-x1)*(y-y1)/(y2-y1)+x1)inside=!inside;
+    }
+    if(inside)return id;
+   }
+   return -1;
+ }
+ 
  function view3D(p,r){
   if(!r||!r.valid||!Number.isFinite(r.width+r.height))return '';
   const gaps=Array.from({length:r.bank.length},(_,i)=>r.gaps?.[i]??r.bank[i]?.gap??p.g);
   const signs=gaps.map((_,i)=>r.bank[i]?.sign||0);
   const pol=r.bank.map(b=>b.pol||0),bridge=r.bank.map(b=>!!b.bridge);
-  model={pol,bridge,n:p.N,w:p.w,L:p.L,t:p.t,bend:p.bend,width:r.width,height:r.height,gaps,signs};
+  const index=sat(typeof selectedGap==='number'?selectedGap:0,0,gaps.length-1);
+  // Use the exact solver offsets for rendering, measurement and picking.
+  const offsets=r.bank.map(b=>b.offset),cell=r.bank.map(b=>b.cell);
+  model={index,offsets,cell,depth:r.depth,hit:[],pol,bridge,n:p.N,w:p.w,L:p.L,t:p.t,bend:p.bend,width:r.width,height:r.height,gaps,signs};
   const dim=(k,v)=>'<div><small>'+k+' · mm</small><b title="'+v+' mm">'+num(v)+'</b></div>';
   const lo=Math.min(...gaps),hi=Math.max(...gaps),thin=lo/Math.max(r.width,p.L,r.height)<.005;
   model.thin=thin;
-  const tool=(k,name,tip)=>'<button type="button" data-cam="'+k+'" title="'+tip+'" aria-label="'+tip+'"'+(k in views||k==='spread'||k==='charge'||k==='response'?' aria-pressed="'+active(k)+'"':'')+'>'+name+'</button>';
-  const description=p.N+' layer'+(p.N===1?'':'s')+', '+num(r.width)+' mm wide, '+num(p.L)+' mm long and '+num(r.height)+' mm high. Drag to orbit or use arrow keys. Use plus and minus to zoom. Home resets the view.';
+  const tool=(k,name,tip)=>'<button type="button" data-cam="'+k+'" title="'+tip+'" aria-label="'+tip+'"'+(k in views||k==='spread'||k==='detail'||k==='charge'||k==='response'?' aria-pressed="'+active(k)+'"':'')+'>'+name+'</button>';
+  const description=p.N+' layer'+(p.N===1?'':'s')+', '+num(r.width)+' mm wide, '+num(p.L)+' mm long and '+num(r.height)+' mm high. Tap a gap to select it. Drag to orbit or use arrow keys. Use plus and minus to zoom. Home resets the view.';
   return '<div class="v3d'+(cam.small?' vsmall':'')+'"><div class="vbar"><h2>3D layout</h2><div class="vtools">'+
     tool('iso','3D','Reset 3D camera')+tool('front','Front','Front cross section')+tool('side','Side','View from the side')+tool('top','Top','View from above')+
     '</div><button type="button" class="vcollapse" data-cam="hide" aria-expanded="'+!cam.small+'">'+(cam.small?'Show':'Hide')+'</button></div>'+
     '<div class="vstrip"><div class="vtools" role="group" aria-label="Surface coloring">'+tool('charge','Charge','Show electrode charge signs')+tool('response','Response','Show modeled response directions')+'</div>'+
-    '<small>'+gaps.length+' gap'+(gaps.length===1?'':'s')+' · '+(gaps.length+1)+' plates</small></div>'+
+    '<small>'+num(p.bend,2)+'° · '+gaps.length+' gap'+(gaps.length===1?'':'s')+' · '+(gaps.length+1)+' plates</small></div>'+
     '<div class="vstage"><canvas tabindex="0" aria-label="'+description+'"></canvas><div class="vzoom">'+tool('spread','Spread','Exaggerate plate thickness and spacing')+tool('out','−','Zoom out')+tool('in','+','Zoom in')+tool('fit','Fit','Fit to view')+'</div>'+
     '<div class="vlegend" aria-live="polite">'+legend(model)+'</div></div>'+
+    '<div class="vmeasure"><div class="vmbar"><div class="vmtext" aria-live="polite"></div><div class="vmkeys">'+tool('prev','‹','Previous gap')+tool('next','›','Next gap')+tool('detail','Detail','Magnify selected gap in the ruler')+'</div></div>'+
+    '<div class="vmtrack" role="group" aria-label="Stack section from inner to outer plate"></div><div class="vmends"></div></div>'+
     '<div class="vsizes">'+dim('Span',r.width)+dim('Length',p.L)+dim('Height',r.height)+(lo===hi?dim('Gap',lo):'<div><small>Gaps · mm</small><b title="'+gaps.map(x=>num(x)).join(', ')+' mm">'+num(lo)+'<wbr>–'+num(hi)+'</b></div>')+'</div></div>';
  }
  function draw(c,m){
@@ -646,15 +910,22 @@ const {view3D,mount3D}=(()=>{
   const bands=[[-t,0,null]];
   let top=0;
   m.gaps.forEach((gap,i)=>{
-   const next=top+gap+gapPlus;
-   bands.push([top,next,m.signs[i],i],[next,next+t,null]);top=next+t;
+   const lo=cam.spread?top:m.offsets[i],next=lo+gap+gapPlus;
+   bands.push([lo,next,m.signs[i],i],[next,next+t,null]);top=next+t;
   });
   const W=half?2*(R+top)*sin(half):m.w,L=m.L,H=top+t+(half?2*(R-t)*sin(half/2)**2:0);
   const axes=[[ca,sa*se],[-sa,ca*se],[0,-ce]],dims=[W,L,H];
-  const margin=small?29:43,header=small?30:35;
+  const margin=small?29:43,header=small?40:42;
   const extent=j=>axes.reduce((v,axis,i)=>v+abs(axis[j])*dims[i],0);
-  const scale=cam.z*Math.min(Math.max(10,w-2*margin)/extent(0),Math.max(10,h-header-margin*1.5)/extent(1));
+  const fit=Math.min(Math.max(10,w-2*margin)/extent(0),Math.max(10,h-header-margin*1.5)/extent(1));
+  // Keep magnification stable through spacing edits; shrink only to prevent clipping.
+  const signature=[w,h,cam.a,cam.e,cam.spread,m.n,m.bend,m.w,m.L,m.gaps.length].join('/');
+  if(cam.fit?.signature!==signature||cam.fit.scale<fit*.35)cam.fit={signature,scale:fit};
+  cam.fit.scale=Math.min(fit,cam.fit.scale);
+  const scale=cam.z*cam.fit.scale;
   const cx=w*.5,cy=(h+header-margin*.5)*.5;
+  m.hit=[];let mark=null,quality=0;
+  const reserved=[];
   const proj=(x,y,z)=>[cx+scale*(x*ca-z*sa),cy+scale*(se*(x*sa+z*ca)-y*ce)];
   const pt=(u,s,z)=>half?proj((R+u)*sin(half*s),u-top+H/2-2*(R+u)*sin(half*s/2)**2,z):proj(s*W/2,u-top+H/2,z);
   const fz=(vz>=0?1:-1)*L/2;
@@ -716,6 +987,19 @@ const {view3D,mount3D}=(()=>{
     const material=metal?(wall?'#a7c6cd':'#d2e8e7'):base||col[wall?3:2];
     const thick=(hi-lo)*scale;
     path(P,material);path(P,shading);
+    if(!metal){
+     m.hit.push([i,P]);
+     if(i===m.index){
+      const q=wall?abs(vx*cos(half)-side*vy*sin(half)):abs(vz);
+      const at=u=>wall?pt(u,side,-fz*.39):pt(u,-.43,fz);
+      const [lx,ly]=at(lo),[hx,hy]=at(hi);
+      if(q>quality&&lx>5&&lx<w-5&&ly>39&&ly<h-3){
+       quality=q;mark={lx,ly,hx,hy};
+      }
+      path(P,'#ffe2865c',null);
+      ctx.save();ctx.setLineDash([4,3]);path(P,null,'#ffdf75c0',.9);ctx.restore();
+     }
+    }
     if(metal){
      const edge=wall?'#b4d5d9':'#e4f6f7';
      if(thick<1)path(B,null,edge,Math.min(.65,Math.max(.25,thick)));
@@ -753,6 +1037,7 @@ const {view3D,mount3D}=(()=>{
       const u=q>0?lo:hi, s=-q*shift;
       const [x,y]=at(u+q*(hi-lo)*size/d,s);
       const color=tint(q*pol);
+      reserved.push([x,y,size+1,size+1]);
       ctx.beginPath();ctx.arc(x,y,size,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();
       ctx.strokeStyle='#0f303a';ctx.lineWidth=.8;ctx.stroke();
       const a=size*.57;
@@ -786,6 +1071,7 @@ const {view3D,mount3D}=(()=>{
    const [tx,ty]=from(0,txt),tw=ctx.measureText(label).width/2+3;
    const dx=tw*abs(ax)+font*.55*abs(ay),dy=tw*abs(ay)+font*.55*abs(ax);
    if(tx-dx<0||tx+dx>w||ty-dy<0||ty+dy>h||(ty-dy<40&&(tx+dx>w-175||tx-dx<115)))return;
+   reserved.push([tx,ty,dx+3,dy+3]);
    for(const end of [-1,1]){
     path([from(end,2),from(end,offset+4)],null,'#a2c7c7aa',.8);
     const [px,py]=from(end,offset);
@@ -800,19 +1086,94 @@ const {view3D,mount3D}=(()=>{
    if(abs(sa)>.025||abs(se)>.95)dimension(1);
    dimension(2);
   }
+  // Dimension the selected interval along its actual projected normal.
+  const amber='#ffe18d';
+  if(mark){
+    const {lx,ly,hx,hy}=mark,len=Math.hypot(hx-lx,hy-ly);
+    if(len>0){
+     const dx=(hx-lx)/len,dy=(hy-ly)/len;
+     const arm=(x,y,k,r)=>[x+k*dx-r*dy,y+k*dy+r*dx];
+     const line=(p,width)=>{path(p,null,'#15343d',width+2.3);path(p,null,amber,width)};
+     const over=len<14?6:0;
+     line([arm(lx,ly,-over,0),arm(hx,hy,over,0)],1.5);
+     if(len>=4){
+      for(const [x,y,s] of [[lx,ly,1],[hx,hy,-1]]){
+       line([arm(x,y,0,-5),arm(x,y,0,5)],1.4);
+       if(len>=16)path([[x,y],arm(x,y,5,-2.6),arm(x,y,5,2.6)],amber);
+      }
+     }else{
+      ctx.beginPath();ctx.arc((lx+hx)/2,(ly+hy)/2,3.3,0,Math.PI*2);ctx.fillStyle=amber;ctx.fill();ctx.strokeStyle='#123040';ctx.stroke();
+     }
+     const label=txt(m.gaps[m.index])+' mm';
+     ctx.font='bold '+(small?11:13)+'px ui-monospace,monospace';
+     const tw=ctx.measureText(label).width+12;
+     const mx=(lx+hx)/2,my=(ly+hy)/2;
+     // Keep the gap callout clear of charge marks and overall dimensions.
+     const choices=[];
+     for(const offset of [0,-25,25,-53,53])for(const left of [true,false]){
+      const x=left?mx-tw-16:mx+16,y=sat(my-10+offset,43,h-24);
+      if(x<3||x+tw>w-3)continue;
+      const collisions=reserved.filter(([rx,ry,rw,rh])=>abs(x+tw/2-rx)<tw/2+rw&&abs(y+10-ry)<10+rh).length;
+      choices.push([x,y,collisions*500+abs(y+10-my)]);
+     }
+     const [tx,ty]=choices.sort((a,b)=>a[2]-b[2])[0]||[3,43];
+     const anchor=tx<mx?tx+tw:tx;
+     path([[mx,my],[anchor,ty+10]],null,'#0c252fbb',3);
+     path([[mx,my],[anchor,ty+10]],null,amber,1.3);
+     ctx.fillStyle=amber;ctx.beginPath();ctx.roundRect(tx,ty,tw,20,5);ctx.fill();
+     ctx.fillStyle='#182e35';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,tx+tw/2,ty+10.5);
+    }
+  }
   ctx.textAlign='left';ctx.textBaseline='middle';
   ctx.font='600 '+(small?11:12)+'px system-ui,sans-serif';
-  ctx.fillStyle=cam.spread?'#ffcb79':'#beede4';
-  ctx.fillText(cam.spread?'Not to scale':m.n+' layer'+(m.n===1?'':'s')+' · '+num(m.bend,2)+'°',small?10:15,small?21:24);
+  ctx.fillStyle=amber;
+  ctx.fillText(slot(m,m.index),small?9:14,cam.spread?12:21,Math.max(75,w-175));
+  if(cam.spread)ctx.fillText('Not to scale',small?9:14,26);
+ }
+ function ruler(v,m){
+   const track=v.querySelector('.vmtrack'),id=m.index,width=track.clientWidth;
+   if(width<1)return;
+   const gap=m.gaps[id],lo=m.offsets[id]+m.t,hi=lo+gap;
+   const zoom=cam.detail&&gap*2.6<m.depth;
+   const range=zoom?gap*2.6:m.depth, start=zoom?sat((lo+hi-range)/2,0,m.depth-range):0;
+   m.track={start,range};
+   const pct=u=>100*(u-start)/range;
+   const lines=[];
+   for(const [i,d] of m.gaps.entries()){
+    const x=m.offsets[i]+m.t;
+    if(x+d<start||x>start+range)continue;
+    const l=pct(x),r=pct(x+d),w=r-l;
+    const fill=cam.mode==='response'?colors[m.signs[i]][2]:m.pol[i]?(m.bridge[i]?'#365468':'#195862'):'#687580';
+    const marks=cam.mode==='charge'&&width*w/100>3;
+    const stripe=q=>m.bridge[i]?'2px dashed '+tint(q):'2px solid '+tint(q);
+    const edge=marks?';border-left:'+stripe(m.pol[i])+';border-right:'+stripe(-m.pol[i]):'';
+    lines.push('<span class="vmsegment'+(id===i?' vmon':'')+'" title="'+slot(m,i)+' · '+precision(d)+' mm" style="left:'+l+'%;width:'+w+'%;background:'+fill+edge+'">'+(width*w/100>35&&l>=0&&r<=100?(m.bridge[i]?'↔':m.cell[i]+1):'')+'</span>');
+   }
+   const middle=sat(pct((lo+hi)/2),0,100);
+   track.innerHTML=lines.join('')+'<b aria-hidden="true" style="left:'+middle+'%"></b>';
+   const out=v.querySelector('.vmtext');
+   const pol=m.pol[id],charge=cam.mode==='charge';
+   const pbadge=s=>'<strong style="color:'+tint(s)+'">'+sign(s)+'</strong>';
+   out.innerHTML='<b>'+slot(m,id)+'</b> <span>'+(charge?pbadge(pol):'')+' '+precision(gap)+' mm '+(charge?pbadge(-pol):'')+'</span>';
+   out.title='Plate '+(id+1)+' outer face at '+precision(lo)+' mm to plate '+(id+2)+' inner face at '+precision(hi)+' mm';
+   const ends=v.querySelector('.vmends');
+   ends.innerHTML='<span>Inner → outer'+(zoom?' · magnified':'')+'</span><span>P'+(id+1)+' '+precision(lo)+' → P'+(id+2)+' '+precision(hi)+' mm</span>';
+   const sel=n=>v.querySelector('[data-cam="'+n+'"]');
+   sel('prev').disabled=id===0;sel('next').disabled=id===m.gaps.length-1;
+   sel('detail').disabled=!zoom&&gap*2.6>=m.depth&&!cam.detail;
+   sel('detail').textContent=cam.detail?'Stack':'Detail';
+   sel('detail').setAttribute('aria-label',cam.detail?'Show whole stack on the ruler':'Magnify selected gap in the ruler');
+   sel('detail').title=sel('detail').getAttribute('aria-label');
  }
  function mount3D(){
-  if(release)release();release=null;
+  if(release)release();release=null;requestDraw=null;
   const v=document.querySelector('.v3d'),c=v?.querySelector('canvas');
   if(!c||!model)return;
   const m=model;
   let pending=0;
-  const render=()=>{pending=0;if(c.isConnected)draw(c,m)};
+  const render=()=>{pending=0;if(c.isConnected){draw(c,m);ruler(v,m)}};
   const queue=()=>{if(!pending)pending=requestAnimationFrame(render)};
+  requestDraw=queue;
   const refresh=()=>{
    for(const el of v.querySelectorAll('button[aria-pressed]')){
     const name=el.dataset.cam;el.setAttribute('aria-pressed',active(name));
@@ -821,29 +1182,52 @@ const {view3D,mount3D}=(()=>{
   };
   const orbit=(dx,dy)=>{cam.a=(cam.a-dx)%360;cam.e=sat(cam.e+dy,-90,90);cam.preset='';refresh()};
   const zoom=x=>{cam.z=sat(cam.z*x,.35,10);queue()};
-  const preset=k=>{[cam.a,cam.e]=views[k];cam.z=1;cam.preset=k;refresh()};
+  const preset=k=>{[cam.a,cam.e]=views[k];cam.fit=null;cam.z=1;cam.preset=k;refresh()};
   v.addEventListener('click',ev=>{
    const b=ev.target.closest('button[data-cam]');if(!b)return;ev.stopPropagation();
    const k=b.dataset.cam;
    if(k in views)preset(k);
    if(k==='charge'||k==='response'){cam.mode=k;v.querySelector('.vlegend').innerHTML=legend(m);refresh()}
-   if(k==='fit'){cam.z=1;queue()}
+   if(k==='fit'){cam.fit=null;cam.z=1;queue()}
+   if(k==='detail'){cam.detail=!cam.detail;refresh()}
+   if(k==='prev'||k==='next')pick(m,m.index+(k==='prev'?-1:1));
    if(k==='out'||k==='in')zoom(k==='in'?1.22:1/1.22);
    if(k==='spread'){cam.spread=!cam.spread;const hint=v.querySelector('.vtip');if(hint)hint.textContent=cam.spread?'Actual sizes below':'Try Spread';refresh()}
    if(k==='hide'){cam.small=!cam.small;v.classList.toggle('vsmall',cam.small);b.textContent=cam.small?'Show':'Hide';b.setAttribute('aria-expanded',!cam.small);queue()}
   });
-  const fingers=new Map();
+  const track=v.querySelector('.vmtrack');
+  track.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    const f=(ev.clientX-track.getBoundingClientRect().left)/track.clientWidth;
+    if(!m.track)return;
+    const z=m.track.start+f*m.track.range;
+    let best=-1,delta=Infinity;
+    for(let i=0;i<m.gaps.length;i++){
+     const lo=m.offsets[i]+m.t, hi=lo+m.gaps[i],d=Math.max(lo-z,z-hi,0);
+     if(d<delta){delta=d;best=i}
+    }
+    if(z>=0&&z<=m.depth)pick(m,best);
+  });
+  const fingers=new Map();let touch=null;
   const apart=()=>{const [p,q]=[...fingers.values()];return Math.hypot(p[0]-q[0],p[1]-q[1])};
   c.addEventListener('pointerdown',ev=>{
    if(ev.button!==0)return;
-   fingers.set(ev.pointerId,[ev.clientX,ev.clientY]);c.setPointerCapture(ev.pointerId);
+   fingers.set(ev.pointerId,[ev.clientX,ev.clientY]);c.setPointerCapture(ev.pointerId);touch=fingers.size===1?[ev.clientX,ev.clientY]:null;
   });
   c.addEventListener('pointermove',ev=>{
    const last=fingers.get(ev.pointerId);if(!last)return;
+   if(touch&&Math.hypot(ev.clientX-touch[0],ev.clientY-touch[1])<=4)return;
+   touch=null;
    const prev=fingers.size===2?apart():0;
    fingers.set(ev.pointerId,[ev.clientX,ev.clientY]);
    if(fingers.size===1)orbit((ev.clientX-last[0])*.55,(ev.clientY-last[1])*.5);
    else if(prev>5)zoom(apart()/prev);
+  });
+  c.addEventListener('pointerup',ev=>{
+    if(touch&&Math.hypot(ev.clientX-touch[0],ev.clientY-touch[1])<=4){
+     const box=c.getBoundingClientRect();pick(m,projectedHit(m,ev.clientX-box.left,ev.clientY-box.top));
+    }
+    touch=null;
   });
   for(const name of ['lostpointercapture','pointerup','pointercancel'])c.addEventListener(name,ev=>fingers.delete(ev.pointerId));
   c.addEventListener('keydown',ev=>{
@@ -860,9 +1244,209 @@ const {view3D,mount3D}=(()=>{
   release=()=>{if(pending)cancelAnimationFrame(pending);if(observer)observer.disconnect();else window.removeEventListener('resize',queue)};
   queue();
  }
- return {view3D,mount3D};
+ return {view3D,mount3D,highlightGap3D};
 })();
 
+
+
+let selectedGap=0,currentOrder=null;
+const cFmt=x=>Number.isFinite(x)?(x===0?'0':x.toExponential(5)):'—';
+function markGap(i,keep=false){
+ const b=lastResult?.bank?.[i],edit=$('oneGap');
+ if(!b||!edit)return;
+ selectedGap=i;highlightGap3D(i);
+ $('oneName').textContent=intervalName(b)+(b.pol?' · '+(b.pol===1?'+ / −':'− / +'):' · neutral');
+ if(!keep){edit.value=String(b.gap);edit.classList.remove('bad');$('oneWarn').textContent=''}
+ for(const el of document.querySelectorAll('.distanceBtn')){
+  const active=el.dataset.action==='focusGap'+i;
+  el.setAttribute('aria-pressed',active);
+  if(active){
+   const sc=$('chargeScroll'),x=el.getBoundingClientRect().left-sc.getBoundingClientRect().left;
+   if(x<0||x+el.offsetWidth>sc.clientWidth)sc.scrollLeft+=x-(sc.clientWidth-el.offsetWidth)/2;
+  }
+ }
+ const d=$('focusDensity'),z=currentOrder;
+ if(d&&z)d.textContent='Selected faces · |σ bound| '+fmt(1e6*z.density[2*i],6)+' / '+fmt(1e6*z.density[2*i+1],6)+' µC/m²';
+}
+function focusIndex(el){
+ const d=el.dataset;
+ if('link' in d)return 2*Number(d.link)+1;
+ if('gap' in d)return (p.wiring==='paired'?2:1)*Number(d.gap);
+ if(d.key==='between')return lastResult?.bank?.[selectedGap]?.bridge?selectedGap:1;
+ if(d.key==='g')return lastResult?.bank?.[selectedGap]?.bridge?0:selectedGap;
+ return null;
+}
+document.addEventListener('gapselect',e=>markGap(e.detail.index));
+document.addEventListener('focusin',e=>{
+ if(!e.target.dataset)return;
+ const i=focusIndex(e.target);if(i!==null)markGap(i);
+});
+function editOne(el){
+ const b=lastResult?.bank?.[selectedGap],v=Number(el.value);
+ if(!b||!allowed('g',v)){
+  el.classList.add('bad');$('oneWarn').textContent='Use 0.001–255 mm. Last valid gap shown.';return;
+ }
+ el.classList.remove('bad');$('oneWarn').textContent='';
+ if(b.bridge){
+  p.links=linksOf(p);p.links[b.cell]=v;p.between=p.links[0];
+ }else{
+  p.gaps=gapsOf(p);p.gaps[b.cell]=v;p.g=p.gaps[0];
+ }
+ optimum=null;render();
+}
+function drawStack(r,stage,sc){
+ if(!r.valid){currentOrder=null;stage.innerHTML=hint(r.reason+'Force withheld.','warn');return}
+ selectedGap=clamp(selectedGap,0,r.bank.length-1);
+ if(!$('drawing'))stage.innerHTML='<div id="drawing"></div><div class="oneEdit"><label for="oneGap"><small>Edit this gap only</small><strong id="oneName"></strong></label><div class="entry"><input id="oneGap" aria-label="Selected face spacing in millimetres" required min="0.001" max="255" step="any" type="number" inputmode="decimal"><b>mm</b></div></div><div id="oneWarn" class="small" role="alert"></div><div id="underDrawing"></div>';
+ const keep=document.activeElement===$('oneGap');
+ $('drawing').innerHTML=view3D(p,r);
+ currentOrder=commonOrder(p,r,'fine');
+ $('underDrawing').innerHTML=(!r.fit?hint(r.reason+'Force and collective result withheld.','warn'):'')+orderPanel(r)+chargePanel(r)+dimensions(r)+parityPanel(r);
+ $('chargeScroll').scrollLeft=sc;
+ markGap(selectedGap,keep);
+}
+
+function orderPanel(r){
+ const z=currentOrder;
+ const why=!z?'':z.equal?'All faces have equal charge magnitude.':z.mirror?'This stack has mirror symmetry.':z.score===0?'The signed contributions cancel.':'Reversing the ordered profile flips the sign.';
+ return '<section class="coPanel"><div class="spread"><h2>Collective response</h2>'+btn('openSweep','Sweep 1–48')+'</div>'+
+ (z?'<div class="coStats"><div><small>Signed score C</small><b id="cScore">'+cFmt(z.score)+'</b></div><div><small>Driven bath · µN</small><b id="uScore">'+cFmt(z.uniform)+'</b></div></div>'+
+ '<div class="small" id="focusDensity"></div><p class="small muted">'+z.sites+' faces · ℓ = '+dim(z.range)+' mm · '+configs.collBudget[z.budget]+'. '+why+'</p>'+
+ '<details id="basis"><summary>How to read these values</summary><p class="small">C measures ordered overlap of squared bound charge along the stack. Its sign tracks spatial order. A polarity swap alone leaves it unchanged. '+(z.uniform===null?'The separate bath scale requires one shared inlet and no directional site term.':'The separate bath trial assumes a maintained drive of 1 and a scale of n₀ G kT times the projected inlet area. It ignores pressure efficiency, flight and response direction, even at η = 0.')+' Neither output is calibrated. Never add the bath trial to the pressure estimate.</p>'+row('Peak tag',fmt(z.peakTag,8))+row('Peak u',fmt(z.peak,8))+row('Quadrature change',cFmt(z.error))+'</details>'+
+ (z.highTag?hint('Peak tag exceeds the historical 0.4 range. Treat this as extrapolation.','warn'):''):'<p class="small">No eligible result for this geometry.</p>')+
+ '<div class="small muted mt">C is dimensionless. The driven bath is a separate, uncalibrated scenario.</div></section>';
+}
+function orderEquations(){
+ return '<div class="card pad bodycopy"><h2>Collective charge overlap</h2><div class="formula">aᵢ = 0.25 ν exp(−|z−zᵢ|/ℓ)\nX = Σ aᵢ    Y = Σ tᵢ aᵢ\nu = (X²+Y²)/2    w = Y(Y²−3X²)/(3√6)\nb = 2 atanh[tanh(u) tanh(1)]\nP = 1/(1+exp(−w−b))\nC = −∮ (P−½) dw</div><p>Each dielectric gap, including each pair link, contributes two face positions along the normal. Depth includes every conductor. This scalar overlap kernel is hypothetical. It does not transmit electrostatic fields through metal. ℓ is a chosen interaction range independent of the flight length. C is a signed dimensionless integral. Equal tags and mirror symmetry give zero.</p><p>Matched total uses ν = 2 / face count and tᵢ = 0.2 σᵢ² / mean(σ²) for bound charges. Unit per face sets ν = 1. Both cancel a common nonzero voltage factor. Fixed reference uses ν = 2 / face count and tᵢ = 0.2(σᵢ / σref)² with σref = ε₀ × 2.5 × 6.25 MV/m. Uncharged stacks give zero. Values above 0.4 extrapolate the historical range.</p><p>The separate driven-bath trial F = n₀ G kT A₀ C uses a maintained drive of 1 and the projected inlet area as a proxy for the whole stack. Available for one shared inlet without directional site terms. It omits flight, direction pattern, depletion and η. No calibrated law links C to pressure thrust. The optimizer and inverse calculations use pressure alone. Sweep compares these hypotheses separately.</p></div>';
+}
+
+
+const layouts={alternate:'Shared plates · alternating gaps A / B',paired:'Separate pairs · opposite links',flip:'Separate pairs · neutral links',uniform:'Shared plates · one gap size',series:'Series · one gap size'};
+const layoutHint={
+ alternate:'A is the gap in odd layers. B is the gap in even layers. Both are biased in parallel.',
+ paired:'A is the gap inside every pair. B is the gap between opposite faces of adjacent pairs. All 2N − 1 gaps are biased.',
+ flip:'A is the gap inside every pair. B is a neutral spacer between equal potentials. This is a control.',
+ uniform:'Every layer uses A. Adjacent layers share a plate. All gaps are biased in parallel.',
+ series:'Every layer uses A. The terminal bias is divided among gaps in series.'};
+let sweep=null;
+function sweepShell(){
+ sweep=null;
+ const layout=p.wiring==='paired'?(p.pairOrder==='flip'?'flip':'paired'):p.wiring==='series'?'series':'alternate';
+ return '<section class="card pad sweep"><div class="spread"><h1>Layer sweep</h1>'+btn('toDesign','Back to design')+'</div>'+
+ '<p>Compare every count from 1 to 48. Distances run from face to face, excluding the metal. Each layout replaces your current gap list for this test.</p>'+
+ '<div class="swContext">'+mixText(p)+' · '+dim(p.w)+' × '+dim(p.L)+' mm · '+dim(p.t)+' mm plates · εᵣ '+dim(p.er)+' · '+configs.feed[p.feed]+'</div>'+
+ '<fieldset id="swForm"><div class="swPair"><label class="field"><span>Test layout</span><select id="swLayout">'+options(layouts,layout)+'</select></label><label class="field"><span>Gap values in mm · up to 16</span><input id="swGaps" type="text" value="'+TEST_SPACINGS.join(', ')+'" maxlength="240"></label></div>'+
+ '<div class="small muted mt" id="layoutHint">'+layoutHint[layout]+'</div>'+
+ '<div class="swRow mt">'+[['V','Bias · kV'],['bend','Bend · °'],['collRange','Range ℓ · mm']].map(([k,name])=>'<label class="field"><span>'+name+'</span><input id="sw'+k+'" type="number" inputmode="decimal" min="'+bounds[k][0]+'" max="'+bounds[k][1]+'" step="any" value="'+p[k]+'"></label>').join('')+
+ '<label class="field"><span>Charge weighting</span><select id="swBudget">'+options(configs.collBudget,p.collBudget)+'</select></label></div></fieldset>'+
+ '<div class="btnrow mt">'+btn('runSweep','Run 1–48','primary')+btn('swReset','5 kV · flat test')+btn('swStop','Stop')+'</div>'+
+ '<div aria-live="polite" class="small muted mt" id="swStatus">All A and B combinations are tested. Rejected cases stay in the CSV. Only Use changes your design.</div><progress id="swProgress" hidden max="1"></progress>'+
+ '<p class="small muted">C is a dimensionless response. The pressure estimate and driven-bath trial use separate assumptions. Neither is calibrated. The best tested sample depends on the grid and weighting.</p></section>'+
+ '<div id="swResults"></div>';
+}
+function swClear(msg){
+ sweep=null;if(!$('swStatus'))return;
+ $('swStatus').textContent=msg;$('swForm').disabled=false;
+ $('swProgress').hidden=true;$('swResults').innerHTML='';
+ document.querySelector('[data-action=swStop]').style.display='none';document.querySelector('[data-action=runSweep]').disabled=document.querySelector('[data-action=swReset]').disabled=false;
+}
+async function runSweep(){
+ swClear('');
+ const q={...p,collBudget:$('swBudget').value},layout=$('swLayout').value;
+ for(const k of ['V','bend','collRange']){
+  const el=$('sw'+k);if(!el.value||!allowed(k,+el.value)){swClear('Use a value between '+bounds[k].join(' and ')+'.');el.focus();return}
+  q[k]=+el.value;
+ }
+ const vals=[...new Set($('swGaps').value.trim().split(/[\s,]+/).map(Number))].sort((a,b)=>a-b);
+ if(vals.length>16||!vals.every(x=>allowed('g',x))){swClear('Enter 1–16 distances from 0.001 to 255 mm, separated by commas.');return}
+ const s=sweep={q,layout,rows:[],sets:[],metric:'score',vals};
+ const ctx=prepare(q),two=['alternate','paired','flip'].includes(layout);
+ const total=vals.length*(1+47*(two?vals.length:1));
+ document.querySelector('[data-action=swStop]').style.display='inline-block';$('swForm').disabled=true;
+ document.querySelector('[data-action=runSweep]').disabled=document.querySelector('[data-action=swReset]').disabled=true;
+ $('swProgress').hidden=false;$('swProgress').value=0;
+ let start=performance.now();
+ for(let n=1;n<=48;n++){
+  const set=[];s.sets.push(set);
+  for(const a of vals)for(const b of n>1&&two?vals:[null]){
+   if(performance.now()-start>35){
+    $('swProgress').value=s.rows.length/total;
+    $('swStatus').textContent='Layer '+n+' of 48 · '+s.rows.length+' / '+total+' tests';
+    await new Promise(ok=>setTimeout(ok,5));
+    if(s!==sweep||page!=='sweep')return;start=performance.now();
+   }
+   const row=scanOne(q,layout,n,a,b,ctx,'fine');
+   s.rows.push(row);set.push(row);
+  }
+ }
+ const ok=s.rows.filter(x=>x.state==='ok');
+ $('swStatus').textContent=fmt(s.rows.length)+' tested · '+fmt(ok.length)+' eligible · '+fmt(s.rows.length-ok.length)+' excluded · '+s.sets.filter(z=>z.some(x=>x.state==='ok')).length+' of 48 counts eligible';
+ $('swForm').disabled=false;$('swProgress').hidden=true;
+ document.querySelector('[data-action=swStop]').style.display='none';document.querySelector('[data-action=runSweep]').disabled=document.querySelector('[data-action=swReset]').disabled=false;
+ s.done=true;swShow();
+}
+function swShow(){
+ const s=sweep,k=s.metric,isC=k==='score',name=isC?'C':'Pressure · µN';
+ const best=scanWinner(s.rows,k),top=best?Math.abs(best[k]):0;
+ const by=s.winners=s.sets.map(z=>scanWinner(z,k));
+ const d=x=>x===null?'—':String(x),pair=x=>d(x.a)+(x.b!==null?' / '+d(x.b):'')+' mm';
+ const statuses={box:'outside box',field:'over field cap','box+field':'box and field',radius:'invalid radius',numeric:'numerical limit'};
+ const excluded=Object.entries(statuses).map(([code,why])=>[s.rows.filter(x=>x.state===code).length,why]).filter(a=>a[0]).map(([n,t])=>fmt(n)+' '+t).join(' · ');
+ let html='<section class="card pad sweep"><div class="spread"><h2>Best sample per count</h2>'+btn('swCSV','All trials CSV')+'</div>'+
+ '<div class="segment mt">'+['score','pressure'].map((a,i)=>'<button data-action="swMetric'+i+'" class="'+(a===k?'active':'')+'" aria-pressed="'+(a===k)+'">'+(i?'Pressure |F|':'Collective |C|')+'</button>').join('')+'</div>'+
+ (excluded?'<p class="small muted">'+excluded+'</p>':'');
+ if(best){
+  const ties=s.rows.filter(z=>z.state==='ok'&&top-Math.abs(z[k])<=Math.max(top*1e-10,isC?(best.error+z.error):0)).length;
+  const mags=by.filter(x=>x&&x[k]).map(x=>Math.abs(x[k]));
+  const floor=Math.min(...mags,top)/10;
+  const high=x=>!x||!top||!x[k]?0:100*(s.log?Math.log(Math.abs(x[k])/floor)/Math.log(top/floor):Math.abs(x[k])/top);
+  html+='<div class="swLead">'+(top?'<b>'+best.n+' layer'+(best.n===1?'':'s')+' · '+pair(best)+'</b><span>'+name+' &nbsp; '+cFmt(best[k])+'</span>'+btn('swUse'+best.n,'Use best'):'Every eligible sample gives zero. No unique best spacing.')+'</div>'+
+  (top&&ties>1?'<p class="small">'+fmt(ties)+' samples are indistinguishable at the sweep tolerance. The displayed choice is one representative.</p>':'')+
+  '<div class="spread small muted mt"><span>'+(s.log?'Log magnitude · base '+cFmt(floor):'Linear magnitude')+'</span>'+btn('swScale',s.log?'Linear scale':'Log scale')+'</div>'+
+  '<div class="swBars" aria-label="Largest absolute value by count">'+by.map((x,i)=>'<button '+(x?'data-action="swPick'+(i+1)+'"':'disabled')+' aria-label="Layer count '+(i+1)+'" title="'+(i+1)+' · '+(x?cFmt(x[k]):'excluded')+'"><i style="height:'+high(x)+'%"></i></button>').join('')+'</div>'+
+  '<div class="spread small muted"><span>1</span><span>12</span><span>24</span><span>36</span><span>48</span></div>'+
+  '<p class="small muted"><b class="swOdd">Odd</b> · <b class="swEven">Even</b> · Gray excluded · Zero has no bar. Select a bar to inspect its signed value. Zero rows show the first eligible gap.</p>'+
+  '<div id="swFocus" class="swContext"></div>'+
+  '<p class="small">Use loads the tested layout, count, gaps, voltage, bend and charge settings. Your particle mix stays fixed. † marks a tag above 0.4.</p>'+
+  table(['Layers','Use','A mm','B mm','C signed','Pressure µN','Bath trial µN','Eligible'],by.map((x,i)=>x?[i+1,btn('swUse'+x.n,'Use'),d(x.a),d(x.b),cFmt(x.score)+(x.peakTag>.4000000001?' †':''),cFmt(x.pressure),cFmt(x.uniform),s.sets[i].filter(y=>y.state==='ok').length]:[i+1,'—','—','—','—','—','—',0]));
+ }else html+=hint('No eligible sample. Check the field cap and 255 mm envelope.','warn');
+ $('swResults').innerHTML=html+'</section>';
+ if(best)swPick(by[p.N-1]?p.N:best.n);
+}
+function swPick(n){
+ const x=sweep.winners[n-1];
+ $('swFocus').innerHTML='<div class="spread"><b>'+n+' layers · '+x.a+(x.b!==null?' / '+x.b:'')+' mm</b>'+btn('swUse'+n,'Use '+n)+'</div>C '+cFmt(x.score)+' · pressure '+cFmt(x.pressure)+' µN · '+fmt(x.height,5)+' mm high';
+}
+function sweepAction(act){
+ if(act==='openSweep'){move('sweep');return true}
+ if(act==='toDesign'){move('model');return true}
+ if(act==='swStop'){swClear('Stopped. Your design is unchanged.');return true}
+ if(act==='swReset'){
+  swClear('5 kV flat comparison loaded. Your particle mix and remaining design inputs are preserved.');
+  $('swV').value=5;$('swbend').value=0;$('swcollRange').value=1;$('swBudget').value='fixed';$('swGaps').value=TEST_SPACINGS.join(', ');return true;
+ }
+ if(act==='runSweep'){runSweep().catch(err=>{console.error(err);swClear('Could not complete this sweep. Check the inputs.')});return true}
+ const s=sweep;if(!s?.done)return false;
+ if(act==='swScale'){s.log=!s.log;swShow();return true}
+ if(act.startsWith('swMetric')){s.metric=act.endsWith('1')?'pressure':'score';swShow();return true}
+ if(act.startsWith('swPick')){swPick(+act.slice(6));return true}
+ if(act.startsWith('swUse')){
+  const x=s.winners[+act.slice(5)-1];if(!x)return true;
+  p=testStack(s.q,s.layout,x.n,x.a,x.b);sub='device';selectedGap=0;optimum=null;move('model');return true;
+ }
+ if(act==='swCSV'){
+  const tags=[s.layout,s.q.V,s.q.bend,s.q.collRange,s.q.collBudget].join(',');
+  const out=['layout,kV,bend_deg,range_mm,budget,'+studyHeader,...s.rows.map(x=>tags+','+studyFields.map(k=>x[k]).join(','))];
+  exportText('DM-CONVERGE-1-48.csv',out.join('\n')+'\n','text/csv');return true;
+ }
+ return false;
+}
+document.addEventListener('input',e=>{
+ if(e.target.closest('#swForm')){
+  if(e.target.id==='swLayout')$('layoutHint').textContent=layoutHint[e.target.value];
+  swClear('Settings changed. Run the sweep to compare them.');
+ }
+});
 
 function linksUI(){
  if(p.wiring!=='paired'||p.N<2)return '';
@@ -895,10 +1479,10 @@ function chargePanel(r){
 function parityPanel(r){
  const check=[...new Set([p.N-1,p.N,p.N+1,12,23,24,25,48])].filter(n=>n>=1&&n<=48).sort((a,b)=>a-b);
  const rows=check.map(n=>{
- const v=solve({...p,N:n},r.ctx,false);
- return [n+(n===p.N?' · here':''),n%2?'Odd':'Even',v.bank.length+1,v.bank.filter(b=>b.dir&&p.V>0).length,fmt(v.height,4),v.fit?fmt(v.F,8):!v.fitsBox?'Outside box':'Field cap',n===p.N?'—':btn('useCount'+n,'Use')];
+ const q={...p,N:n},v=solve(q,r.ctx,false),z=commonOrder(q,v);
+ return [n+(n===p.N?' · here':''),n%2?'Odd':'Even',v.bank.length+1,v.bank.filter(b=>b.dir&&p.V>0).length,fmt(v.height,4),v.fit?fmt(v.F,8):!v.fitsBox?'Outside box':'Field cap',cFmt(z?.score),n===p.N?'—':btn('useCount'+n,'Use')];
  });
- return '<details class="dims" id="parity"><summary>Compare even and odd counts · 23 / 24 / 25</summary><p class="small mt">Each layer is one within-layer gap. Shared plates use N + 1 plates. Separate pairs use 2N. The comparison keeps geometry per layer, wiring, mix and terminal voltage fixed. Extra layers repeat the first spacing when custom values run out. Truncated settings are dropped on Use.</p><div class="mt">'+table(['Layers','Parity','Plates','Biased gaps','Height mm','Force µN',''],rows)+'</div><p class="small mt">Adding layers changes total material and can change supply or voltage per gap. This response contains no built-in preference for pairs. Charge polarity and assumed force direction are independent.</p></details>';
+ return '<details class="dims" id="parity"><summary>Compare even and odd counts · 23 / 24 / 25</summary><p class="small mt">Each layer is one within-layer gap. Shared plates use N + 1 plates. Separate pairs use 2N. The comparison keeps geometry per layer, wiring, mix and terminal voltage fixed. Extra layers repeat the first spacing when custom values run out. Truncated settings are dropped on Use.</p><div class="mt">'+table(['Layers','Parity','Plates','Biased gaps','Height mm','Pressure µN','C signed',''],rows)+'</div><p class="small mt">Adding layers changes total material and can change supply or voltage per gap. The pressure law has no built-in parity preference. A mirror-symmetric sequence cancels in the collective equation. Edit the gap sequence to test it. Charge polarity and assumed force direction are independent.</p></details>';
 }
 function resizeLayers(n){
  p.N=n;
@@ -921,7 +1505,7 @@ function chargeAction(act){
   resizeLayers(+act.slice(8));optimum=null;render();return true;
  }
  if(act.startsWith('focusGap')){
-  const x=lastResult.bank[+act.slice(8)];
+  const x=lastResult.bank[+act.slice(8)];if(x)selectedGap=x.i;
   if(!x)return true;
   sub='device';pane='inputs';
   if(x.bridge)p.links=linksOf(p);else p.gaps=gapsOf(p);
@@ -975,7 +1559,7 @@ function dimensions(r){
  +row('Force vector [cross, length, axial]',r.fit?'[0, 0, '+dim(r.F)+'] µN':'Withheld')+'</details>';
 }
 function preview(r){
- const on=['model','inverse'].includes(page),stage=$('stage'),was=['dimensions','faces','parity'].filter(id=>$(id)?.open),sc=$('chargeScroll')?.scrollLeft||0;
+ const on=['model','inverse'].includes(page),stage=$('stage'),was=['dimensions','faces','parity','basis'].filter(id=>$(id)?.open),sc=$('chargeScroll')?.scrollLeft||0;
  stage.hidden=!on;$('bar').hidden=!on;$('grid').classList.toggle('with3d',on);
  if(on){
   $('boxok').textContent=!r.valid?'Invalid geometry':r.fitsBox?'Fits 255 mm cube':'Outside 255 mm cube';
@@ -987,9 +1571,9 @@ function preview(r){
   const proxy=r.ctx.mix.some(x=>x.proxy);
   $('purpose').textContent=proxy?'Analog proxy active. Ordinary lifetimes and masses are assumed. No calibrated thrust.':'Thermal pressure model · Uncalibrated force estimates';
   $('tag').textContent=proxy?'Exploratory proxy':'DM-CONVERGE';
-  stage.innerHTML=(r.valid?view3D(p,r)+chargePanel(r)+dimensions(r)+parityPanel(r):'')+(!r.fit?hint(r.reason+'Force withheld.','warn'):'');
+  drawStack(r,stage,sc);
   for(const k of was)if($(k))$(k).open=true;
-  if($('chargeScroll'))$('chargeScroll').scrollLeft=sc;
+
   $('optResult').innerHTML=optimum?optReport(optimum):'';
  }else {stage.innerHTML='';$('tag').textContent=page==='records'?'Synthetic data':'DM-CONVERGE';$('optResult').innerHTML=''}
  mount3D();requestAnimationFrame(thumb);
@@ -1042,6 +1626,7 @@ function designEdit(el){
    el.classList.add('bad');notice('Correct the highlighted value. Results retain the last valid inputs.');return true;
   }
   el.classList.remove('bad');notice('');optimum=null;
+  if(isGap)selectedGap=focusIndex(el);
   if('link' in d){p.links=p.links.map((x,i)=>i===+d.link?v:x);p.between=p.links[0]}
   else if(isGap){p.gaps=p.gaps.map((x,i)=>i===+d.gap?v:x);p.g=p.gaps[0]}
   else p.mix=p.mix.map((x,i)=>i===+d.weight?{...x,weight:v}:x);
@@ -1158,8 +1743,9 @@ function methods(){
  +'<div class="card pad bodycopy"><h2>External pressure scenario</h2><div class="formula">qⱼ = 1 − 2^(−(Emax,ⱼ / E₅₀)²)\nBⱼ = product of (1 − qᵢ) for i &lt; j\nS̄(d) = Σₖ fₖ Sₖ(d)\nF = n₀ kT G η μ Σⱼ sⱼ A qⱼ Bⱼ S̄(dⱼ)</div><p>n₀ counts bright particles. k is Boltzmann’s constant, T the assumed population temperature. A one-sided passive reflector transferring up to 2mv per incidence sets the thermal pressure scale n₀kT. The assumed directional efficiency η is between zero and one. G and μ are site factors. The sign s is the response orientation, independent of wiring. A passive gap has s = q = 0.</p><p>The saturating encounter probability and E₅₀ are exploratory assumptions. In shared mode a common projected inlet A₀ feeds one sequence of encounters. Bⱼ is the fraction not intercepted earlier and dⱼ = d + oⱼ. We assume ballistic transmission through intervening material, with no extra scattering. In fresh mode use Aⱼ, Bⱼ = 1 and dⱼ = d for each separate supply. With one inlet, changing layer count redistributes a fixed supply. The pressure ceiling uses the initial S̄(d) and counts the supplied inlet area once. It bounds this passive model only.</p></div>'
  +'<div class="card pad bodycopy"><h2>Site assumptions</h2><div class="formula">G = Rₑ/(Rₑ + h) exp(−h/λ)\nH = 15°(GST − RA) + longitude\nμ = axis · source</div><p>Uniform mode sets G = μ = 1. The alternative spherical diffusion scenario assumes Earth radius 6,371 km, altitude h and an unknown decay length λ = √(Dτ). The directional scenario projects a proposed sky vector onto the central device axis. In local east, north, up coordinates it is</p><div class="formula">east  = −cos δ sin H\nnorth = sin δ cos φ − cos δ sin φ cos H\nup    = sin δ sin φ + cos δ cos φ cos H</div><p>φ is latitude and δ declination. The signed projection is a trial first harmonic applied to the whole stack. Neither this nor altitude dependence is measured. One force may produce two longitudes, or no useful coordinate. The altitude search is restricted to 0–100 km. Do not infer a device location without matched site data.</p></div></div>'
  +'<div class="card pad bodycopy"><h2>Electrode faces and charge</h2><div class="formula">A = L × face arc width\nQⱼ = Cⱼ ΔVⱼ\nσfree = ±|Qⱼ| / A\nσbound = −(1 − 1/εᵣ) σfree</div><p>In each interval the higher-potential face is positive. In shared parallel wiring each gap reverses field direction. In a series stack the internal plate is neutral overall, with equal opposite charges on its two faces. Its thickness is a screened separation. Separate parallel pairs have an extra dielectric link between cells. Like-potential links have zero field. Unlike-potential links see the full bias and are included as additional encounters. This is a modeling assumption.</p><p>The nearest-face search compares charge signs across all interfaces. Free charge and induced bound charge are reported separately. No trapped-charge depth or fringing model is assumed. The trial response depends on field magnitude squared, so a polarity reversal by itself does not reverse the modeled thrust.</p></div>' 
+ +orderEquations()
  +'<div class="card pad bodycopy"><h2>Three-dimensional geometry</h2><div class="formula">D = Σ gⱼ + (M + 1)t\nRᵢ = W/θ − t     Rₒ = Rᵢ + D\nSpan = 2Rₒ sin(θ/2)\nHeight = D + 2Rᵢ sin²(θ/4)\nVolume = L θ (Rₒ² − Rᵢ²)/2</div><p>M counts all dielectric intervals, including spacers. The full length L extends perpendicular to the arc. Integration of a uniform normal load over the length and bend cancels the two transverse components by symmetry. The remaining force is axial. A flat stack has span W, height D and volume LWD. The rectangular envelope is limited to 255 mm per axis. The model neglects edge and end fields.</p></div>'
- +'<div class="card pad bodycopy"><h2>What Optimize maximizes</h2><div class="formula">B = 255 mm\nE* = min(field cap, max voltage / min gap)\nV* = E* × min gap</div><p>At fixed layer count, particle mix and external conditions, the largest model force occurs with full-width flat plates of length B, parallel wiring, minimum gaps and minimum plate thickness. Every gap points in the direction that makes the projected force positive. Curvature can raise the local field at fixed voltage. Under the allowed thickness bounds its projected-area loss offsets that gain. The proof covers both supply modes and unequal spacing. Separate pairs keep their chosen order. The minimum spacing applies to gaps and links alike.</p><p>Limits sets the allowed minima and voltage ceiling. Reverse design solves a different problem by sampling geometries for a target. Neither calculation includes a breakdown margin or establishes net lift.</p></div>'
+ +'<div class="card pad bodycopy"><h2>What Optimize pressure maximizes</h2><div class="formula">B = 255 mm\nE* = min(field cap, max voltage / min gap)\nV* = E* × min gap</div><p>At fixed layer count, particle mix and external conditions, the largest model force occurs with full-width flat plates of length B, parallel wiring, minimum gaps and minimum plate thickness. Every gap points in the direction that makes the projected force positive. Curvature can raise the local field at fixed voltage. Under the allowed thickness bounds its projected-area loss offsets that gain. The proof covers both supply modes and unequal spacing. Separate pairs keep their chosen order. The minimum spacing applies to gaps and links alike.</p><p>Limits sets the allowed minima and voltage ceiling. Reverse design solves a different problem by sampling geometries for a target. Neither calculation includes a breakdown margin or establishes net lift.</p></div>'
  +'<div class="card pad bodycopy"><h2>Inverse calculations and boundaries</h2><div class="formula">Lrequired = L × Ftarget / F\nFlat parallel minimum g = V / Eguard\nCurved parallel minimum g = r₀ expm1[V/(r₀ Eguard)]</div><p>Length, density and efficiency each enter linearly when every other input stays fixed. The inverse search uses 21 gap values including the endpoints, the current gap when in range and the field boundary when possible. It tests 0°, 30°, 60°, 90°, 120°, 150° and the current angle for every requested layer count. It minimizes the enclosing box volume among those samples, holding the layer pattern and wiring fixed. No cost, structural strength, thermal limit, support hardware or insulation margin is included.</p><p>Use Pin before changes. Export saves a JSON scenario for later loading. A design CSV records the ranked combinations for the current assumptions. The application runs locally. The pinned reference uses Fscaled = Fmeasured × Fcurrent / Fpin with a common nonzero unit supply and efficiency for the ratio. This cancels a common unknown normalization while retaining assumptions about field dependence, geometry and survival. A null, negative or missing result should be retained.</p></div>'
  +'<div class="card pad bodycopy"><h2 class="mb">DM-CONVERGE model inputs</h2><p>The 132 Dark hydrogen variants form four model groups. The tables give transition energies, excited-state lifetimes and field caps. Six separate analog profiles use ordinary masses and field-free lifetimes as proxies. For those six only, 62.0612 MV/m is the upper end of a comparison range. Their physical weak-field limits are unknown. No profile establishes the existence of a dark species. M313256 sets the reference mass (1.80355 × 10⁻²⁷ kg) and weak-field limit (7.54884 MV/m). This limit describes where the approximation applies. It does not establish safe operating conditions.</p><ul>'+
  [['device-lab/README.md','Optimizer proof and model assumptions'],['device-lab/index.html','Calculator source and particle table']].map(([a,b])=>'<li>'+link(a,b)+'</li>').join('')+'</ul></div>';
@@ -1177,7 +1763,7 @@ function show(preserve=false){
  if($('cal'))$('cal').innerHTML=calText();
  const familyOpen=$('family') && $('family').open;
  $('pin').textContent=pinned?'Re-pin':'Pin';
- const html=page==='math'?methods():page==='records'?recordPanel():page==='inverse'?inversions(r):summary(r)+(r.valid?graph(r)+limits(r)+breakdown(r)+(familyOpen?allModels():familyShell()):'');
+ const html=page==='sweep'?sweepShell():page==='math'?methods():page==='records'?recordPanel():page==='inverse'?inversions(r):summary(r)+(r.valid?graph(r)+limits(r)+breakdown(r)+(familyOpen?allModels():familyShell()):'');
  if(preserve&&page==='inverse'){
   // Keep editable fields and focus while refreshing the computed rows.
   const next=document.createElement('div'); next.innerHTML=html;
@@ -1196,12 +1782,12 @@ function show(preserve=false){
 function render(){
  const setupOpen=$('setup')?.open;
  $('notice').textContent='';
- $('grid').style.display=page==='math'?'block':'grid';
- $('control').hidden=page==='math';
+ $('grid').style.display=['math','sweep'].includes(page)?'block':'grid';
+ $('control').hidden=['math','sweep'].includes(page);
  $('pin').disabled=!['model','inverse'].includes(page);
  $('purpose').textContent=page==='records'?'Synthetic examples only. These values are independent of the particle and device models.':'Field response, efficiency and site effects are assumptions. Force estimates are uncalibrated.';
  for(let b of document.querySelectorAll('[data-page]')){b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-pressed',b.dataset.page===page)}
- if(page==='records')$('control').innerHTML=benchControls();else if(page!=='math')controls();
+ if(page==='records')$('control').innerHTML=benchControls();else if(!['math','sweep'].includes(page))controls();
  if($('setup')&&setupOpen)$('setup').open=true;
  show();
 }
@@ -1218,9 +1804,9 @@ function thumb(){
 window.addEventListener('scroll',()=>requestAnimationFrame(thumb),{passive:true});
 function paintPane(r){
  
- $('mobileview').hidden=page==='math';
- $('grid').dataset.pane=page==='math'?'results':pane;
- $('quick').dataset.show=(page==='math'||page==='records')?'no':'yes';
+ $('mobileview').hidden=['math','sweep'].includes(page);
+ $('grid').dataset.pane=['math','sweep'].includes(page)?'results':pane;
+ $('quick').dataset.show=(['math','sweep'].includes(page)||page==='records')?'no':'yes';
  $('quick').classList.remove('mini');
  $('quick').innerHTML='<span>Model force</span><button data-action="layout" aria-label="Show full 3D layout"><canvas id="thumb" width="240" height="154"></canvas></button><b>'+(r.fit?fmt(r.F,3)+' µN':'Withheld')+'</b>'+btn('jump',pane==='inputs'?'View results':'Edit inputs','sm');
  const labels=page==='inverse'?['Device inputs','Solve for target']:page==='records'?['Choose run','Readings table']:['Edit inputs','Results'];
@@ -1231,7 +1817,7 @@ function paintPane(r){
  }
 }
 function switchPane(next){pane=next;paintPane(lastResult);if($('stage').hidden)window.scrollTo(0,0);else $('mobileview').scrollIntoView({block:'start'})}
-function move(to,focus){page=to;pane=focus||(to==='inverse'||to==='math'?'results':'inputs');render();window.scrollTo(0,0)}
+function move(to,focus){sweep=null;page=to;pane=focus||(to==='inverse'||to==='math'?'results':'inputs');render();window.scrollTo(0,0)}
 function notice(s){$('notice').textContent=s}
 function allowed(k,v){
  if(k==='mix'||k==='gaps'||k==='links')return Array.isArray(v);
@@ -1243,7 +1829,8 @@ function allowed(k,v){
 function exportText(name,text,type){
  const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
-function safeState(v,legacy=false,v2=false){
+function safeState(v,legacy=false,v2=false,old=false){
+ if(legacy||v2||old)v={...v,collRange:1,collBudget:'fixed'};
  if(v2)v={...v,links:[],between:5,startFace:'pos',pairOrder:'repeat'};
  if(legacy){
   const {first,second,share}=v;
@@ -1258,6 +1845,7 @@ function safeState(v,legacy=false,v2=false){
  const next={};for(const k of Object.keys(defaults)){if(!allowed(k,v[k]))throw Error(k);next[k]=v[k]}return next;
 }
 function change(el){
+ if(el.id==='oneGap'){editOne(el);return}
  if(designEdit(el))return;
  const k=el.dataset.key;
  if(!k)return;
@@ -1268,6 +1856,8 @@ function change(el){
  el.classList.remove('bad');notice('');p[k]=v;
  if(k!=='obs')optimum=null;
  if(k==='N')resizeLayers(v);
+ if(k==='g'||k==='between')selectedGap=focusIndex(el);
+ if(k==='wiring'||k==='pairOrder')selectedGap=0;
  for(const peer of document.querySelectorAll('[data-key="'+k+'"]'))if(peer!==el)peer.value=el.value;
  if(k==='run'){
  const run=readings[p.run];const picked=run[Math.floor(run.length/2)];
@@ -1296,12 +1886,12 @@ document.addEventListener('click',e=>{
  if(d.mobile!==undefined){switchPane(d.pane);return}
  if(d.sub){sub=d.sub;render();return}
  const act=d.action||el.id;
- if(chargeAction(act)||designAction(act))return;
+ if(sweepAction(act)||chargeAction(act)||designAction(act))return;
  if(act==='layout'){$('stage').scrollIntoView({block:'start'});return}
  if(!['save','load','jump','csv','pin','clear','solve','back'].includes(act))optimum=null;
  if(act==='save'){
  const r=solve(p);
- exportText('DM-CONVERGE-scenario.json',JSON.stringify({format:FORMAT,revision:REV,inputs:p,pin:pinned,conditional_uN:r.F,ceiling_uN:r.capF,field_MVm:r.peak,context:'DM-CONVERGE thermal pressure model. Field response, efficiency and site effects are assumptions.'},null,2),'application/json');return}
+ exportText('DM-CONVERGE-scenario.json',JSON.stringify({format:FORMAT,revision:REV,inputs:p,pin:pinned,conditional_uN:r.F,order_signed:commonOrder(p,r,'fine')?.score??null,alternate_bath_uN:commonOrder(p,r,'fine')?.uniform??null,ceiling_uN:r.capF,field_MVm:r.peak,context:'DM-CONVERGE. Pressure and driven bath are separate trials. Order is dimensionless. All estimates are uncalibrated.'},null,2),'application/json');return}
  if(act==='load'){$('file').click();return}
  if(act==='reset'){p={...defaults};pinned=null;axis='g';sub='device';move('model');return}
  if(act==='jump'){switchPane(pane==='inputs'?'results':'inputs');return}
@@ -1344,8 +1934,9 @@ $('file').onchange=async e=>{
  // Scenarios exported before the attribution correction use the same input schema.
  const legacy=(v.format==='Buhler-PT-device-1'&&v.revision==='public-1.1')||(v.format==='DM-CONVERGE-device-1'&&v.revision==='public-1.1.1');
  const v2=v.format===FORMAT&&v.revision==='public-2.0';
- if(!legacy&&!v2&&(v.format!==FORMAT||v.revision!==REV))throw Error('version');
- const next=safeState(v.inputs,legacy,v2),pin=v.pin?safeState(v.pin,legacy,v2):null;optimum=null;p=next;pinned=pin;sub='device';move('model');
+ const old=v.format===FORMAT&&v.revision==='public-2.1';
+ if(!legacy&&!v2&&!old&&(v.format!==FORMAT||v.revision!==REV))throw Error('version');
+ const next=safeState(v.inputs,legacy,v2,old),pin=v.pin?safeState(v.pin,legacy,v2,old):null;optimum=null;p=next;pinned=pin;sub='device';move('model');
  }catch(e){notice('This file is not a compatible DM-CONVERGE scenario. Current inputs were preserved.')}
  finally{$('file').value=''}
 };

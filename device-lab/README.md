@@ -4,14 +4,22 @@
 
 This browser calculator compares devices using a simplified thermal pressure model from DM-CONVERGE. It estimates how a hypothetical incident population could transfer momentum. No dark particle population or force response has been established. Sustained thrust requires a maintained imbalance and an external momentum partner.
 
+## Compare spacing across 1–48 layers
+
+**[Study, equations and all test results](study/README.md)** · [Summary CSV](study/summary.csv)
+
+Open **Sweep** to vary within-pair and inter-pair spacing independently or alternate gap sizes on shared plates. Set the grid, voltage, bend, overlap range and charge weighting. **Run 1–48** evaluates the whole grid, keeping the selected particle mix fixed. Switch the ranking between absolute collective response and pressure, inspect signed values and choose **Use** to load a result. The sweep can export every trial including rejected rows.
+
+The collective score C uses the squared bound charge densities and physical positions on the faces of each gap. The optional driven-bath scale and the original flight pressure are separate, uncalibrated trials. Never add them. The pressure optimizer and inverse tool retain the flight calculation.
+
 ## Design a stack
 
 1. In **Design**, enter 1–48 layers. N layers with shared plates use N + 1 plates. **Separate pairs** uses 2N plates with a spacer between consecutive pairs.
 2. Set the length, inner arc width, plate thickness and bend. Choose **Equal gaps** or **Set each gap** to edit the clear dielectric distance for each layer. In **Separate pairs**, use **Set each link** to vary the distances between adjacent pairs.
-3. Drag to rotate the 3D view. Use the front, side or top view for alignment. **Spread** exaggerates thin layers for visibility. Numerical dimensions always use the actual geometry.
+3. Drag to rotate the 3D view. Tap a gap or the ruler to highlight its exact face positions. Use the arrow buttons to step through every gap, **Detail** to magnify the ruler, or **Edit this gap only** to change a single distance. Use the front, side or top view for alignment. **Spread** exaggerates thin layers for visibility. Numerical dimensions always use the actual geometry.
 4. Open **Exact dimensions** to see and export plate positions, radii, arc lengths, chord widths, clearances and pitches. The CSV preserves the calculated values at browser floating-point precision. These dimensions have no manufacturing tolerances.
 5. Select **Edit mix**, choose a family and variant, and add more populations if desired. Relative parts of 3 and 1 represent 75% and 25% of a single total density.
-6. Select **Limits** to set the minimum gap, minimum plate thickness and maximum terminal voltage. **Optimize** applies the calculated maximum. **Undo** restores the previous design.
+6. Select **Limits** to set the minimum gap, minimum plate thickness and maximum terminal voltage. **Optimize pressure** applies the calculated pressure maximum. **Undo** restores the previous design.
 
 Use **Pin** to compare against a reference design. **Reverse design** samples a common spacing for all gaps and links, angles and layer counts to find compact matches to a target force. Unlike the fixed-count optimizer, this is a sampled search. One force alone cannot determine a unique design, population or location. **Readings** uses synthetic data. Scenario export, import and calculations run locally.
 
@@ -31,6 +39,8 @@ Open **Charge** in the 3D view. Red marks a positive electrode face, blue a nega
 The ideal free charge is Q = C ΔV for each biased interval. Free surface density is the signed charge divided by that face’s actual area. The adjacent bound dielectric surface carries −(1 − 1/εᵣ) times that density. These are calculated interface charges. The model has no measured distribution of injected or trapped charge inside the material.
 
 ## Do even counts win?
+
+The [full sweep](study/README.md) found cancellation for flat, mirror-symmetric profiles. A flat alternating sequence of two unequal gaps can have a nonzero collective response at 24 layers and zero at 23 and 25. This does not establish a unique optimum.
 
 **Compare even and odd counts** evaluates neighboring layer counts including 23, 24 and 25 for your current settings. On **Reset**, those three give approximately 127.02638 µN each because the shared inlet is almost exhausted. The model has no general parity bonus. Alternating contributions can cancel when their magnitudes match. Unequal fields or survival can break that cancellation. A field reversal alone leaves the trial encounter probability unchanged because it depends on the square of the field.
 
@@ -84,4 +94,4 @@ For r ≥ 250/3 mm, a²/(12r) ≤ 0.001 mm ≤ t₀, so c times the last bound i
 
 ## Numerical check
 
-With **Reset**, M313256 at 77 K retains 79.77% of incident pressure after 1 mm of field-free flight. At the default assumed density and 25% directional efficiency, the three-layer example gives 126.97 µN. **Optimize** with the default limits gives approximately 1,377.76 µN for the same mix and supply. Setting zero imbalance gives zero. These numbers illustrate the model. No thrust measurement is implied. The optimum uses idealized 1 µm gaps and plates. Breakdown, tolerances, mechanical feasibility and net lift remain unverified.
+With **Reset**, M313256 at 77 K retains 79.77% of incident pressure after 1 mm of field-free flight. At the default assumed density and 25% directional efficiency, the three-layer example gives 126.97 µN. **Optimize** with the default limits gives approximately 1,377.76 µN for the same mix and supply. Setting zero imbalance gives zero pressure thrust. The separate driven-bath trial assumes its own fixed drive. These numbers illustrate the model. No thrust measurement is implied. The optimum uses idealized 1 µm gaps and plates. Breakdown, tolerances, mechanical feasibility and net lift remain unverified.
