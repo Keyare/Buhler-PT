@@ -1,10 +1,12 @@
 # DM-CONVERGE Device Lab
 
-**[Open the 3D designer](https://keyare.github.io/Buhler-PT/)** · [Model and optimization proof](device-lab/README.md) · [Standalone HTML](device-lab/index.html)
+**[Open Device Lab 2.3](https://keyare.github.io/Buhler-PT/?v=2.3)** · [3D designer](https://keyare.github.io/Buhler-PT/?v=2.3#design) · [Equations and tests](device-lab/README.md) · [Standalone HTML](device-lab/index.html)
 
-Choose shared plates or separate pairs, edit spacings within and between layers, and inspect the nearest positive and negative faces in 3D. The [1–48 layer study](device-lab/study/README.md) tests how spacing and curvature affect the collective charge model. Use **Sweep** to compare both outputs. **Optimize pressure** finds the highest modeled axial force inside a 255 mm cube at fixed layer count, particle mix, external supply and response assumptions. The calculator includes 132 hypothetical dark-hydrogen variants and six separate analog profiles. Forces are uncalibrated and the example readings are synthetic.
+**Candidates** compares three dark hydroxyl profiles by their modeled level splittings. At equal density 1088491 leads on peak positive rotor force. With previously fitted densities 1055689 leads instead. The third profile is 1054689. All three are hypothetical. The velocity distribution, incident density and physical source remain open questions.
 
-The DM-CONVERGE pressure model and particle table have their own assumptions. The collective comparison adapts the aligned overlap equations below to the calculated face positions. Its score has no calibrated conversion to thrust.
+Choose **Corrected rotor** to compare six microscopic settings and solve for required density. Choose **Gap test** to vary voltage, spacing, flight speed and decay delay or to mix candidates. Each calculation has its own assumptions. Keep their forces separate.
+
+In **Design**, choose shared plates or separate pairs, edit spacings within and between layers, and inspect the nearest positive and negative faces in 3D. **Test this gap** copies one interval to the particle calculation. The [1–48 layer study](device-lab/study/README.md) tests how spacing and curvature affect collective charge overlap. **Optimize pressure** maximizes the separate pressure model at fixed layer count, particle mix and supply assumptions within a 255 mm cube. The collective score has no calibrated conversion to force. Readings are synthetic.
 
 ---
 

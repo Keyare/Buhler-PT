@@ -1,8 +1,108 @@
 # DM-CONVERGE Device Lab
 
-**[Open the 3D designer](https://keyare.github.io/Buhler-PT/)** · [View or download index.html](index.html)
+**[Compare particles](https://keyare.github.io/Buhler-PT/?v=2.3)** · [Open the 3D designer](https://keyare.github.io/Buhler-PT/?v=2.3#design) · [View or download index.html](index.html)
 
-This browser calculator compares devices using a simplified thermal pressure model from DM-CONVERGE. It estimates how a hypothetical incident population could transfer momentum. No dark particle population or force response has been established. Sustained thrust requires a maintained imbalance and an external momentum partner.
+Device Lab 2.3 compares three hypothetical polar doublets using two alternative momentum-transfer calculations. The 3D designer uses a separate pressure approximation. All results depend on an assumed external population. A sustained force would require an external momentum partner and a way to maintain the incident state. No candidate, source, or device force has been verified.
+
+## Test the three candidates
+
+| Profile | ID | Modeled mass in electron masses | Radius (pm) |
+|---|---:|---:|---:|
+| Dark hydroxyl · 1151.20 GHz | 1088491 | 6.2461 | 14.497 |
+| Dark hydroxyl · 106.88 GHz | 1054689 | 4.0000 | 9.284 |
+| Dark hydroxyl · 855.30 GHz | 1055689 | 4.0000 | 14.497 |
+
+All three have an OH-like pair of opposite-parity levels and use metastable hydrogen as the quenching analogy. The frequency label is the modeled splitting Δ/h. It does not imply a detectable spectral line, a chemical formula, or a specific number of constituent electrons. The two lighter profiles also have a mass comparable to dipositronium.
+
+1. Open **Candidates**. The default rotor comparison uses the same illustrative number density of 10²⁴ m⁻³ for each particle by itself. Select **Fitted at 220 km/s** to reproduce the original comparison with separate inferred densities. **Fitted at 77 K** transfers densities from the thermal calculation. These choices change density only. The rotor velocity distribution stays fixed.
+2. Choose one candidate to inspect all six settings, change the area, or enter a signed target to calculate the required number density. The initial 237 µN target changes only the inverse calculation. The two fitted density presets independently inherit this historical target, so their forward values are conditional.
+3. Switch to **Gap test** to vary voltage, face spacing, normal velocity law and terminal delay. Choose **Mix by relative parts** to divide one total incoming population. The three cards show pure populations. The table gives the weighted force and energy contributions. An out-of-domain positive-weight member invalidates the mixture.
+4. **Use particle in Design** or **Use mix in Design** replaces the pressure model’s population and total density. Geometry stays fixed. To test a gap in the other direction, select its faces in **Design**, then choose **Test this gap**. The gap receives its local voltage, separation and projected inner-face area. A design consisting entirely of the three supported candidates also transfers its mix and density. **Copy selected gap** in Candidates keeps the test population. These copies are snapshots.
+5. **Export** saves the scenario, including the selected gap and candidate controls. **Load** accepts earlier Device Lab scenarios. **Export comparison** downloads the current comparison as CSV.
+
+The projected area of a curved face equals its arc width times its length times sinc(θ/2). Gap test uses a one-dimensional, high-field-first coordinate convention. It ignores the pressure model’s efficiency, flight distance, geographic factors and polarity mask. Its single-gap output cannot be multiplied by the number of layers without tracking particle depletion, geometry and replenishment. Use **Optimize pressure** for the original stack objective. It does not optimize the rotor or first-event calculation.
+
+## Corrected rotor comparison
+
+The three featured IDs lead the original eleven on **largest positive force** in a six-point grid per candidate. Each uses its own previously inferred density, transferred from a 220 km/s calibration. The new normal velocity dispersion is 797.015 m/s. This is a sensitivity test. A different density assumption can change the ranking.
+
+| ID | Peak field (MV/m) | Region width (nm) | Transferred density (m⁻³) | Signed force (µN) | At equal 10²⁴ m⁻³ (µN) |
+|---|---:|---:|---:|---:|---:|
+| 1055689 | 25 | 581.006 | 3.1300 × 10²⁶ | +373.348 | +1.193 |
+| 1054689 | 9.5 | 581.006 | 1.5762 × 10²⁶ | +337.670 | +2.142 |
+| 1088491 | 25 | 372.076 | 8.4044 × 10²⁵ | +313.454 | +3.730 |
+
+Both force columns use 8 in² of active area and each candidate's best positive profile. At 25 MV/m and 581.006 nm, 1054689 instead gives −2667.768 µN at the transferred density. The sign records the modeled direction. Adding separate maxima would combine incompatible profiles.
+
+### Force and inverse
+
+Two regions have an attractive sine-squared potential envelope, with the second one quarter as deep. Each region and the empty space between them have width $L\hbar/(m\sigma)$, where $L$ is 1, 4 or 16. This scale describes localized field structure, separate from macroscopic plate spacing. The first field is either 9.5 or 25 MV/m. The speed scale is $\sigma=\sqrt{k_B(77\ {\rm K})/m_H}$. The assumed internal populations are $p=(3/4,1/4,0)$.
+
+For speed $x=|v_z|/\sigma$, the difference $D_j$ between left and right reflection probabilities for incident label $j$ includes all three outgoing labels. The browser uses precomputed dimensionless integrals for the 18 profiles and evaluates the signed force and its inverse for the selected area $A$ and number density $n$.
+
+$$
+\kappa=\sqrt{2/\pi}\int_0^\infty x^2 e^{-x^2/2}\sum_j p_j D_j(x)\,dx
+$$
+
+$$
+F=n A m\sigma^2\kappa,\qquad
+n_{\mathrm{required}}=\frac{F_{\mathrm{target}}}{A m\sigma^2\kappa}
+$$
+
+A negative inferred density means that the requested direction cannot be reached by adjusting density. The browser performs no interpolation between field or width choices.
+
+### Scattering and source assumptions
+
+In units of $m\sigma^2/2$, each region has a matrix potential $-q u(s I+P)\sin^2(\pi z/L)$ with local dimensionless coordinate $z$, depth ratio $q=1$ or $1/4$, $u=(2/3)(dE)^2/(\Delta m\sigma^2/2)$, and compulsory attractive scalar $s=6.18396226415$. The projectors select $(1,0,0)$ and $(1/2,\sqrt{3}/2,0)$. The six-port amplitudes include multiple reflections between the two regions. Tabulation used 256 midpoint slices per region and 48-point Gauss–Legendre integration per speed interval up to $x=12$.
+
+The Earth-bound fermion check uses $n_P=\pi v_{\mathrm{esc}}^2\sqrt{2\pi}\sigma(m/h)^3/(3/4)$ with $v_{\mathrm{esc}}=11186$ m/s. Its positive force ceiling uses $\max(0,\kappa)$. The separate stationary ideal Bose bound uses the thermal wavelength $\lambda=h/(\sqrt{2\pi}m\sigma)$ and the positive part of the reflection contrast.
+
+$$
+|F_B|\leq\frac{A m\sigma^2}{\lambda^3}\sqrt{2/\pi}\int_0^\infty x^2[-\ln(1-e^{-x^2/2})]\sum_j\max(0,D_j(x))\,dx
+$$
+
+These checks concern specific hypothetical populations. The required internal levels, preparation, particle supply and physical field profiles remain unverified. A rotor calculation and a quench calculation are alternative hypotheses for a population. Their forces should be kept separate.
+
+
+### Source sensitivity for 1054689
+
+For this profile at 9.5 MV/m, width multiplier 16, and area 5161.28 mm², the Maxwell calculation needs 1.106315 × 10²⁶ m⁻³ for +237 µN. Two alternative incident distributions keep the interaction fixed. An isotropic shell at 442.54 m/s uses κ = 0.0004458737174 and requires 4.449355 × 10²⁵ m⁻³. Equal, narrow incoherent beams at ±216.765 m/s use κ = 0.002208797995 and require 8.981584 × 10²⁴ m⁻³. Both values use the same reference velocity scale in the force formula. The ideal thermal source bounds apply only to their stated source classes. No sustained preparation or supply is known.
+
+The Maxwell susceptibility check scales the assumed single-particle polarizability with the required density. It gives χ ≈ 1.20305 × n/(1.106315 × 10²⁶ m⁻³). Values of order one flag the need to solve the fields and the population together. The model omits a phase-locked fixed-position example because its force can average away during motion.
+
+### First-event transport (086–088)
+
+An isolated gap of length `g` has two equal zones. The high field proxy is `|V|/g` and the low proxy is half as strong. Their integral is `0.75 |V|`. A measured field map would be needed to convert this profile into a device prediction. Equal populations enter from opposite directions and use the total number density `n`. This construction assumes an external supply of excited particles and free escape of converted products.
+
+For a splitting Δ, dipole μ and rate contrast Γ = γᵦ − γₘ, each zone has
+
+```text
+fᵢ = (μ Eᵢ)² / [Δ² + (ℏΓ/2)²]
+Uᵢ = Δ fᵢ               λᵢ = Γ fᵢ
+vᵢ = √(v² − 2Uᵢ/m)     Qᵢ = 2Uᵢ/(v+vᵢ)
+tᵢ = g/(2vᵢ)            aᵢ = λᵢtᵢ
+Mᵢ = exp(−aᵢ)           xᵢ = 1 − Mᵢ
+```
+
+For immediate conversion, a pair that traverses both zones contributes impulse `I = (Q_H − Q_L)x_H x_L`. When only the low side admits particles the pair contributes `x_L [m(v+v_L) + M_L Q_L]`. Both reflected contributions cancel when neither side admits particles. The single-speed force is `n A v I / 2`. For a common hydrogen-like axial velocity distribution, integrate `n A v I(v) f(v)` from zero to twelve standard deviations, with a normalized full-line Gaussian of width `√(k_B T/m_H)`. The calculation splits at both thresholds and uses 384-point Gauss–Legendre quadrature per nonempty interval. This uses a common velocity distribution across species.
+
+For a retained intermediate with lifetime τ, put `bᵢ = tᵢ/τ`, `Nᵢ = aᵢ [exp(−aᵢ) − exp(−bᵢ)]/(bᵢ−aᵢ)` using its continuous limit at equality, `Gᵢ = xᵢ−Nᵢ` and `Dᵢ = 1−exp(−bᵢ)`. The transmitting pair now contributes `Q_H (G_H x_L − N_L D_H) − Q_L (G_L x_H − N_H D_L)`. A partial reflection contributes `G_L m(v+v_L) + (M_L G_L + N_L D_L)Q_L`. Each trajectory contributes once.
+
+Gross eventual release assumes every first conversion ultimately reaches the ground branch. The in-zone release counts only those reaching it before exit. The local kinetic deficit weights these terminal events by their zone potential. These quantities overlap. None establishes electrical input or absorbed heat.
+
+The model checks point size, weak mixing, intrinsic losses and minimum flight time. Thermal geometry checks use a 220 km/s reference ray. Slow thermal rays, sharp turning points, recapture and a physical source remain unresolved. The original per-species inverse calibrations reproduce 237 µN by construction at 25 kV, 6.35 mm, 5161.28 mm² and 220 km/s. Agreement verifies arithmetic only.
+
+### Verify the calculations
+
+From the repository root, run these checks with Node.js. They extract the functions embedded in the HTML.
+
+```sh
+node device-lab/study/rotortest23.cjs
+node device-lab/study/eventtest23.cjs
+node device-lab/study/tests.cjs
+```
+
+The rotor test checks the 18 signed profiles against stored results and checks inverse densities, area scaling, both source ceilings and ranking. The first-event test exercises immediate and delayed release, the thermal integral, domain guards, and the zero-field limit. The third suite covers the collective calculation. The candidate tests check numerical consistency. They do not test whether the assumed particles exist.
 
 ## Compare spacing across 1–48 layers
 
@@ -46,7 +146,7 @@ The [full sweep](study/README.md) found cancellation for flat, mirror-symmetric 
 
 Mathematical response sites, charged surfaces, conductors and active layers are distinct counts. For example, 24 physical layers use 25 shared plates or 48 separate plates. Pair order does not establish an optimum count.
 
-## Particle inputs
+## Pressure model inputs
 
 | Selection | Variants | What the model uses |
 | --- | ---: | --- |
@@ -55,12 +155,15 @@ Mathematical response sites, charged surfaces, conductors and active layers are 
 | Dark hydrogen · G313313 | 32 | A third coupling choice |
 | Dark hydrogen · G754657 | 37 | A group with a 10 to 1 constituent mass ratio |
 | Dark hydrogen, dark helium, dark water, dark ammonia, dark hydroxyl and dark methylidyne | 6 | Separate exploratory analog profiles |
+| Dark hydroxyl · 1151.20, 106.88 and 855.30 GHz | 3 | Featured doublets with their modeled masses, splittings, lifetimes and weak-field caps |
 
-The first four groups supply hypothetical masses, transition energies, 2P lifetimes and weak-field limits. Different couplings in one mix are a hypothetical coexistence assumption. The independent profiles in the last row use **ordinary analog masses and field-free state lifetimes** as substitutes for unknown dark values. The word “dark” labels the hypothesis. It does not identify an observed species.
+The first four groups supply hypothetical masses, transition energies, 2P lifetimes and weak-field limits. Different couplings in one mix are a hypothetical coexistence assumption. The six independent analog profiles use **ordinary analog masses and field-free state lifetimes** as substitutes for unknown dark values. The word “dark” labels the hypothesis. It does not identify an observed species.
 
-For the analog profiles the lifetime is the reciprocal of the assumed zero-field rate, averaged over the upper magnetic states where applicable. Their 62.0612 MV/m cap is the upper end of an illustrative field comparison, calculated as 25 kV × 16 / [6.35 mm × (1 + 15 × 0.001)]. It has no standing as a physical weak-field or safety limit. Mixed cases take the lowest cap. See the embedded table in [index.html](index.html) for the inputs.
+For the six ordinary analog profiles the lifetime is the reciprocal of the assumed zero-field rate, averaged over the upper magnetic states where applicable. Their 62.0612 MV/m cap is the upper end of an illustrative field comparison, calculated as 25 kV × 16 / [6.35 mm × (1 + 15 × 0.001)]. It has no standing as a physical weak-field or safety limit. Mixed cases take the lowest cap. See the embedded table in [index.html](index.html) for the inputs.
 
-The model uses a common encounter curve for all populations. For very long lifetimes the pressure-survival factors can be nearly identical. Such ties follow from the model assumptions. The calculator does not solve the individual Hamiltonians or the complete scattering, quenching, decay and replenishment cycle.
+For the three new candidates the pressure trial uses τ = 1/γₘ and a weak-field cap of 0.1 min(√(Δ² + (ℏΓ/2)²), B)/μ, with B equal to half the difference between the terminal drop and the doublet splitting. This is a validity check for the assumed model. It is not an electrical safety rating.
+
+The pressure model uses a common encounter curve for all populations. For very long lifetimes the pressure-survival factors can be nearly identical. Such ties follow from the model assumptions. The calculator does not solve the individual Hamiltonians or the complete scattering, quenching, decay and replenishment cycle.
 
 ## Geometry and force
 
@@ -94,4 +197,4 @@ For r ≥ 250/3 mm, a²/(12r) ≤ 0.001 mm ≤ t₀, so c times the last bound i
 
 ## Numerical check
 
-With **Reset**, M313256 at 77 K retains 79.77% of incident pressure after 1 mm of field-free flight. At the default assumed density and 25% directional efficiency, the three-layer example gives 126.97 µN. **Optimize** with the default limits gives approximately 1,377.76 µN for the same mix and supply. Setting zero imbalance gives zero pressure thrust. The separate driven-bath trial assumes its own fixed drive. These numbers illustrate the model. No thrust measurement is implied. The optimum uses idealized 1 µm gaps and plates. Breakdown, tolerances, mechanical feasibility and net lift remain unverified.
+With **Reset** in Design, M313256 at 77 K retains 79.77% of incident pressure after 1 mm of field-free flight. At the default assumed density and 25% directional efficiency, the three-layer example gives 126.97 µN. **Optimize** with the default limits gives approximately 1,377.76 µN for the same mix and supply. Setting zero imbalance gives zero pressure thrust. The separate driven-bath trial assumes its own fixed drive. These numbers illustrate the model. No thrust measurement is implied. The optimum uses idealized 1 µm gaps and plates. Breakdown, tolerances, mechanical feasibility and net lift remain unverified.
